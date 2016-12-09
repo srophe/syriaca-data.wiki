@@ -1,5 +1,13 @@
-# Definition
-***A literary tradition (instance of syriaca:LiteraryTradition) is a type of work record which groups together multiple works so closely associated that they are often not distinguished from one another.*** This may include different recensions of a work or different tellings of a narrative, and so on. 
+A ***literary tradition*** (instance of syriaca:LiteraryTradition) is a type of work record which groups together multiple works so closely associated that they are often not distinguished from one another. This may include different recensions of a work or different tellings of a narrative, and so on. 
+
+- [Examples](#examples)
+- [Usage](#usage)
+	- [Requirements for Creating a Literary Tradition Record](#requirements-for-creating-a-literary-tradition-record)
+	- [Designating a Literary Tradition](#designating-a-literary-tradition)
+	- [Relating Literary Traditions to Other Works](#relating-literary-traditions-to-other-works)
+		- [Conceptual Issues](#conceptual-issues)
+		- [TEI Encoding](#tei-encoding)
+- [Expected Search and Browse Behavior](#expected-search-and-browse-behavior)
 
 # Examples
 * **[Alexandra (literary tradition)](http://syriaca.org/work/2057)** groups together four hagiographical works (http://syriaca.org/work/410, http://syriaca.org/work/633, http://syriaca.org/work/634, and http://syriaca.org/work/635) about the person [Alexandra](http://syriaca.org/person/1573), each of which has somewhat different incipits and explicits and is represented in different manuscripts and editions. 
@@ -7,24 +15,40 @@
 
 # Usage
 ## Requirements for Creating a Literary Tradition Record
-A record should be created for a literary tradition only when there are already one or more work records that will be related to it. (See [[Relating Works to Literary Traditions|relating-works-to-literary-traditions]] below.)
+A record should be created for a literary tradition only when there are already one or more work records that will be related to it. (See [[Relating Works to Literary Traditions|relating-literary-traditions-to-other-works]] below.)
 
 ## Designating a Literary Tradition
-@type
-title
+Work records of the literary tradition type should be designated in the record in both a human-readable and machine-readable way:
 
-## Relating Works to Literary Traditions
+**Human-Readable:** Add " (literary tradition)" to the end of the record title (`/TEI/teiHeader/fileDesc/titleStmt/title`) and the English headword work title (`/TEI/text/body/bibl/title[@xml:lang='en' and contains(@syriaca-tags,'#syriaca-headword')]`). For example, 
+```
+<title level="a" xml:lang="en">Alexandra (literary tradition) — <foreign xml:lang="syr">ܐܠܟܣܢܕܪܐ</foreign></title>
+```
+and
+```
+<title xml:id="name2057-2" xml:lang="en" source="#bib2057-1" syriaca-tags="#syriaca-headword">Alexandra (literary tradition)</title>
+```
+**Machine-Readable:** The main bibl node (`/TEI/text/body/bibl`) should have `@type='syriaca:LiteraryTradition'`. This allows it to be visualized correctly and to be serialized into RDF with the correct class. 
+For example, 
+```
+<bibl xml:id="work-2057" type="syriaca:LiteraryTradition">
+```
 
-## Search and Browse Behavior
+## Relating Literary Traditions to Other Works
+### Conceptual Issues
+Works may be related to literary traditions in one of two ways: as a specific text or narrower literary tradition exemplifying the literary tradition (syriaca:isExampleOfTradition) or as another literary tradition contained within the literary tradition (dct:isPartOf). This is well illustrated in the complex case of the Bible (see diagram below). 
 
-Literary Tradition
+![Literary Traditions and Works](https://docs.google.com/drawings/d/1_lX4A3by02zuSQhvDBIl01wy5hYNbnKts9drvCeA7gg/pub?w=602&h=668)
 
-Work B (text of whole manuscript) syriaca:isPartOfTradition Work A (tradition) 
-Work C (text of Paul's translation only) dct:isPartOf Work B
+### TEI Encoding
+Record the relationship between a literary tradition and other works using a `<relation>` element in the record defining the smaller, more specific, or narrower work -- thus, the work that is an example of the literary tradition or the literary tradition that is part of a larger literary tradition. 
 
-Cannot have a tradition without a constituent part
-Works and traditions can each contain each other 
-Biblical books could each get a tradition that groups P, LXX, etc.
-3 types of work URIs - literary traditions, texts part of literary traditions, and texts not part of lit. traditions. Default searches only hit on types 1 and 3. 
-use type="syriaca:LiteraryTradition"
-syriaca:isExampleOfTradition instead of syriaca:isPartOfTradition
+As with all relation elements, the `@ref` attribute should have an RDF property for which the entity in `@active` is the subject and the entity in `@passive` is the object. In this case the RDF property is either `syriaca:isExampleOfTradition` or `dct:isPartOf`, depending on the type of relation (see above). 
+
+For example,
+```
+<relation active="http://syriaca.org/work/410" ref="syriaca:isExampleOfTradition" passive="http://syriaca.org/work/2057" source="#bib410-1"/>
+```
+
+# Expected Search and Browse Behavior
+We anticipate that in most cases users looking for works will search for broad literary traditions (such as "Syro-Hexapla") rather than granular level texts. For this reason, search and browse results should default to showing top-level literary traditions, but not works that are contained in or exemplify them. Users should be provided the option of including these hidden works in the results. Works that do not have a `relation/@ref='dct:isPartOf'` or `relation/@ref='syriaca:isExampleOfTradition'` pointing to a literary tradition should still be displayed by default in search results. 
