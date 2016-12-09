@@ -15,7 +15,7 @@ A ***literary tradition*** (instance of syriaca:LiteraryTradition) is a type of 
 
 # Usage
 ## Requirements for Creating a Literary Tradition Record
-A record should be created for a literary tradition only when there are already one or more work records that will be related to it. (See [[Relating Works to Literary Traditions|relating-literary-traditions-to-other-works]] below.)
+A record should be created for a literary tradition only when there are already one or more work records that will be related to it. (See [Relating Literary Traditions to Other Works](#relating-literary-traditions-to-other-works) below.)
 
 ## Designating a Literary Tradition
 Work records of the literary tradition type should be designated in the record in both a human-readable and machine-readable way:
