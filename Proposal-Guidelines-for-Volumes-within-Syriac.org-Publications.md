@@ -1,4 +1,3 @@
-Call for Proposals
 Syriaca.org is pleased to invite proposals from scholars for new volumes within Syriaca.org's reference publications:
 
 - SPEAR: Syriac Persons Events and Relations
