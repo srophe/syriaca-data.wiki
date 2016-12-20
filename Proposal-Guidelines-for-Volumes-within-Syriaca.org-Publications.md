@@ -9,7 +9,7 @@ Individual volumes should be thematically organized and conform to the editorial
 
 Proposals should follow the guidelines below and be submitted electronically to the director,  Prof. Daniel L. Schwartz (daniel.schwartz{}tamu.edu). Scholars interested in preparing a proposal are encouraged to contact the director in advance of submission.
 
-# Guidelines for New Volumes:
+Guidelines for New Volumes:
 
 * New volumes should significantly add to the content or coverage of the reference publications of which they would be a part.
 * New volumes should cohere to or enhance the intellectual model of the reference publications of which they would be a part.
@@ -18,7 +18,7 @@ Proposals should follow the guidelines below and be submitted electronically to 
 * No content of Syriaca.org may engage in political or sectarian advocacy.
 * Proposals will be reviewed and approved by the Syriaca.org Editorial Board.
 
-# Proposals should be structured in the following order:
+Proposals should be structured in the following order:
 
 - Brief cover letter indicating:
  - List of editors or contributors for the volume with contact information.
