@@ -4,7 +4,7 @@
 - [Excluding Deprecated Records from Search or Analysis](#excluding-deprecated-records-from-search-or-analysis)
 - [Deprecating a Record](#deprecating-a-record)
 	- [Deprecating a Merged Record](#deprecating-a-merged-record)
-		- [Example Merged & Deprecated Record](#example-merged-deprecated-record)
+		- [Example Merged & Deprecated Record](#example-merged--deprecated-record)
 	- [Deprecating a Deleted Record](#deprecating-a-deleted-record)
 - [Expected App Behavior](#expected-app-behavior)
 
