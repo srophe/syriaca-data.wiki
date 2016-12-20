@@ -1,5 +1,13 @@
 **_Deprecated records_** are records for Syriaca.org entities that are no longer maintained, because they have either been merged into another record or deleted. Properly handling deprecated records is important for maintaining stable URIs and accurate data.
 
+- [Finding a Deprecated Record](#finding-a-deprecated-record)
+- [Excluding Deprecated Records from Search or Analysis](#excluding-deprecated-records-from-search-or-analysis)
+- [Deprecating a Record](#deprecating-a-record)
+	- [Deprecating a Merged Record](#deprecating-a-merged-record)
+		- [Example Merged & Deprecated Record](#example-merged-deprecated-record)
+	- [Deprecating a Deleted Record](#deprecating-a-deleted-record)
+- [Expected App Behavior](#expected-app-behavior)
+
 # Finding a Deprecated Record
 Deprecated TEI records are stored in the "[data/deprecated](https://github.com/srophe/srophe-app-data/tree/master/data/deprecated/)" folder for future reference, using the same relative directory path as the original directory it was stored in (e.g., "persons/tei/saints/tei").
 
