@@ -1,10 +1,10 @@
 Call for Proposals
 Syriaca.org is pleased to invite proposals from scholars for new volumes within Syriaca.org's reference publications:
 
-SPEAR: Syriac Persons Events and Relations
-The New Handbook of Syriac Literature (NHSL)
-The Syriac Biographical Dictionary (SBD)
-The Syriac Gazetteer
+- SPEAR: Syriac Persons Events and Relations
+- The New Handbook of Syriac Literature (NHSL)
+- The Syriac Biographical Dictionary (SBD)
+- The Syriac Gazetteer
 
 Individual volumes should be thematically organized and conform to the editorial standards of the parent reference publications.
 
