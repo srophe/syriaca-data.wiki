@@ -8,7 +8,7 @@ Syriaca.org is pleased to invite proposals from scholars for new volumes within 
 
 Individual volumes should be thematically organized and conform to the editorial standards of the parent reference publications.
 
-Proposals should follow the guidelines below and be submitted electronically to the director,  Prof. Daniel L. Schwartz (daniel.schwartz@tamu.edu). Scholars interested in preparing a proposal are encouraged to contact the director in advance of submission.
+Proposals should follow the guidelines below and be submitted electronically to the director,  Prof. Daniel L. Schwartz (daniel.schwartz{}tamu.edu). Scholars interested in preparing a proposal are encouraged to contact the director in advance of submission.
 
 Guidelines for New Volumes:
 
