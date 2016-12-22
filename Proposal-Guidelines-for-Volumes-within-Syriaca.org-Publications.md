@@ -12,7 +12,7 @@ Proposals should follow the guidelines below and be submitted electronically to 
 Guidelines for New Volumes:
 
 * New volumes should significantly add to the content or coverage of the reference publications of which they would be a part.
-* New volumes should cohere to or enhance the intellectual model of the reference publications of which they would be a part.
+* New volumes should cohere with or enhance the intellectual model of the reference publications of which they would be a part.
 * New volumes should utilize or enhance the digital structures of the reference publications of which they would be a part.
 * All publications must conform to the open access publication model of Syriaca.org, including use of the Creative Commons Attribution License.
 * No content of Syriaca.org may engage in political or sectarian advocacy.
@@ -25,5 +25,5 @@ Proposals should be structured in the following order:
  - Indication of the Syriaca.org reference publication to which the proposed volume would belong and any comment on how the volume might differ from or enhance this reference publication.
  - Intellectual property statement indicating the originality of the content and any permissions that need to be obtained.
  - Schedule for work on the volume including anticipated completion date.
-- Title and brief abstract of the proposed volume (200 words max.)
+- Title and brief abstract of the proposed volume (300 words max.)
 - C.V.(s) of the proposed volume editors and contributors, including any relevant digital skills (limit 3 pages each).
