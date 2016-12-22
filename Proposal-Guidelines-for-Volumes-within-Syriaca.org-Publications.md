@@ -1,17 +1,17 @@
 Syriaca.org is pleased to invite proposals from scholars for new volumes within Syriaca.org's reference publications:
 
-- _SPEAR: Syriac Persons Events and Relations_
-- _The New Handbook of Syriac Literature (NHSL)_
-- _The Syriac Biographical Dictionary (SBD)_
-- _The Syriac Gazetteer_
+- [_SPEAR: Syriac Persons Events and Relations_](http://wwwb.library.vanderbilt.edu/exist/apps/srophe/spear/index.html)
+- [_The New Handbook of Syriac Literature (NHSL)_](http://syriaca.org/nhsl/index.html)
+- [_The Syriac Biographical Dictionary (SBD)_](http://syriaca.org/persons/index.html)
+- [_The Syriac Gazetteer_](http://syriaca.org/geo)
 
 Individual volumes should be thematically organized and conform to the editorial standards of the parent reference publications. Examples of individual volumes already published by Syriaca.org include:
 
-Within _The Syriac Biographical Dictionary (SBD)_
+Within [_The Syriac Biographical Dictionary (SBD)_](http://syriaca.org/persons/index.html):
 - _Qadishe A Guide to the Syriac Saints_
 - _A Guide to Syriac Authors_
 
-Within _The New Handbook of Syriac Literature (NHSL)_
+Within [_The New Handbook of Syriac Literature (NHSL)_](http://syriaca.org/nhsl/index.html):
 - _Bibliotheca Hagiographica Syriaca Electronica_
 
 Proposals for new volumes should follow the guidelines below and be submitted electronically to the director, [Prof. Daniel L. Schwartz](history.tamu.edu/schwartz-2/) (daniel.schwartz{}tamu.edu). Scholars interested in preparing a proposal are encouraged to contact the director in advance of submission.
