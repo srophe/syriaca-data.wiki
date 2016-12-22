@@ -18,7 +18,7 @@ Guidelines for New Volumes:
 * New volumes should cohere with or enhance the intellectual model of the reference publications of which they would be a part.
 * New volumes should utilize or enhance the digital structures of the reference publications of which they would be a part.
 * All publications must conform to the open access publication model of Syriaca.org, including use of the Creative Commons Attribution License.
-* No content of Syriaca.org may engage in political or sectarian advocacy.
+* No publication of Syriaca.org may engage in political or sectarian advocacy.
 * Proposals will be reviewed and approved by the Syriaca.org Editorial Board.
 
 Proposals should be structured in the following order:
