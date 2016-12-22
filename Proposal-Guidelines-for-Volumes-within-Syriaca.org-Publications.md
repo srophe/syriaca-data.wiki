@@ -23,7 +23,7 @@ Guidelines for New Volumes:
 
 Proposals should be structured in the following order:
 
-- Brief cover letter indicating:
+- Brief cover letter including:
  - List of editors or contributors for the volume with contact information.
  - Indication of the Syriaca.org reference publication to which the proposed volume would belong and any comment on how the volume might differ from or enhance this reference publication.
  - Intellectual property statement indicating the originality of the content and any permissions that need to be obtained.
