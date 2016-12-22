@@ -10,7 +10,7 @@ Individual volumes should be thematically organized and conform to the editorial
  - [_A Guide to Syriac Authors_](http://syriaca.org/authors) (volume II of [_SBD_](http://syriaca.org/persons/index.html))
  - [_Bibliotheca Hagiographica Syriaca Electronica_](http://syriaca.org/bhse) (volume I of [_NHSL_](http://syriaca.org/nhsl/index.html))
 
-Proposals for new volumes should follow the guidelines below and be submitted electronically to the director, [Prof. Daniel L. Schwartz](history.tamu.edu/schwartz-2/) (daniel.schwartz{}tamu.edu). Scholars interested in preparing a proposal are encouraged to contact the director in advance of submission.
+Proposals for new volumes should follow the guidelines below and be submitted electronically to the director, [Prof. Daniel L. Schwartz](http://history.tamu.edu/schwartz-2/) (daniel.schwartz{}tamu.edu). Scholars interested in preparing a proposal are encouraged to contact the director in advance of submission.
 
 Guidelines for New Volumes:
 
