@@ -1,0 +1,1 @@
+Source citations contained in `<bibl>` elements have stable `@xml:id` attributes that can be cited. If a source needs to be deleted, do **not** delete the entire `<bibl>` element. Instead, delete only the content of the element and replace it with the message: "This source has been removed by the editors."
