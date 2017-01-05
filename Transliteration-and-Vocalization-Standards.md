@@ -17,7 +17,7 @@ _Anglicized Vocalized Transliteration_
 * [The _Hugoye: Journal of Syriac Studies_ Transliteration Scheme](http://www.bethmardutho.org/index.php/hugoye/submissions.html)
 * [The _ALA-LC Romanization Tables: Transliteration Schemes for Non-Roman Scripts_, s.v. "Syriac (2012)"](https://www.loc.gov/catdir/cpso/roman.html)
 
-_Bidirectional Unvocalized Machine-Reversible Transliteration_
+_Unvocalized Machine-Reversible Transliteration_
 * [The Sedra4 Transliteration Scheme](https://sedra.bethmardutho.org/about/fonts)
 
 In addition, Syriac.org incorporates some data using legacy or historical transliteration schemes including a Francophone scheme developed by Fr. Ugo Zanetti for the _Bibliotheca Hagiographica Syriaca_.
