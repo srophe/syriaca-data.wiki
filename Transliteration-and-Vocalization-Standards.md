@@ -24,7 +24,8 @@ In addition, Syriac.org incorporates some data using legacy or historical transl
 
 >_N.B. Users can also search and browse the majority of Syriac.org entries using non-Roman scripts (Syriac, Arabic, etc.), but searching using Roman characters is the only way to search all entries at once regardless of language since not all entries have data in Arabic or Syriac script. Compare the following search results: ["Mar"](http://syriaca.org/persons/search.html?coll=sbd&type=&q=&name=Mar&start-date=&end-date=&date-type=&gender=&state=&related-place=&place-type=&related-persons=&mentioned=) and ["ܡܪܝ"](http://syriaca.org/persons/search.html?coll=sbd&type=&q=&name=%DC%A1%DC%AA%DC%9D&start-date=&end-date=&date-type=&gender=&state=&related-place=&place-type=&related-persons=&mentioned=)"_
 
-# The GESDH Transliteration Scheme (Syriaca.org Implementation)
+# The GESDH Transliteration Scheme 
+##Syriaca.org Implementation
 >The following scheme is based on Sebastian P. Brock, Aaron M. Butts, George A. Kiraz, and Lucas Van Rompay, eds. _The Gorgias Encyclopedic Dictionary of the Syriac Heritage_. Piscataway, NJ: Gorgias Press, 2011. The following text is adapted with permission from page X of the introduction.
 
 The Syriac consonants are transliterated:
