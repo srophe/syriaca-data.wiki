@@ -57,7 +57,8 @@ The E.-Syr. transliteration system can be used with material prior to the East/W
 Schwa is not generally marked, except in certain proper names, for which the more common transliteration with schwa is used. 
 
 The Arabic consonants are transliterated:
-````ʾ, b, t, th, j, ḥ, kh, d, dh, r, z, s, š, ṣ, ḍ, ṭ, ẓ, ʿ, gh, f, q, k, l, m, n, h, w, and y.```
+
+```ʾ, b, t, th, j, ḥ, kh, d, dh, r, z, s, š, ṣ, ḍ, ṭ, ẓ, ʿ, gh, f, q, k, l, m, n, h, w, and y.```
 
 Arabic ```ḥamza (ʾ)``` is not indicated when it is word initial. 
 
