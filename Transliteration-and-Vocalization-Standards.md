@@ -26,7 +26,7 @@ In addition, Syriac.org incorporates some data using legacy or historical transl
 
 # The GESDH Transliteration Scheme 
 ##Syriaca.org Implementation
->The following scheme is based on Sebastian P. Brock, Aaron M. Butts, George A. Kiraz, and Lucas Van Rompay, eds. _The Gorgias Encyclopedic Dictionary of the Syriac Heritage_. Piscataway, NJ: Gorgias Press, 2011. The following text is adapted with permission from page X of the introduction.
+>The scheme is used in Sebastian P. Brock, Aaron M. Butts, George A. Kiraz, and Lucas Van Rompay, eds. _The Gorgias Encyclopedic Dictionary of the Syriac Heritage_. Piscataway, NJ: Gorgias Press, 2011. The following text is adapted with permission from page X of the introduction.
 
 The Syriac consonants are transliterated:
 
