@@ -7,7 +7,7 @@ Vocalization, in the sense used here, refers to marking of vowels in languages s
 # Use of Transliteration by Syriaca.org
 Syriaca.org publishes historical data using a variety of languages and scripts. For the aid of its users in searching, all entries in Syriaca.org can be browsed according to a ["headword"](http://syriaca.org/documentation/headwords.html) in Roman (Latin) characters. The romanized headword is usually related to the Syriac name for the entity, and in many cases it is a transliterated and vocalized name derived by Syriaca.org from a non-Roman script form. 
 
-Syriaca.org's preferred Anglicized transliteration system is that used by the [_Gorgias Encyclopedia of the Syriac Heritage_ (GEDSH)](http://syriaca.org/bibl/1). Nearly all entries provide transliteration according to this scheme which is described further below.
+Syriaca.org's preferred Anglicized transliteration system is that used by the [_Gorgias Encyclopedia of the Syriac Heritage_ (GEDSH)](http://syriaca.org/bibl/1). Nearly all entries provide transliteration according to this scheme which is described further [below](#the-gesdh-transliteration-scheme-syriacaorg-implementation).
 
 Syriaca.org may also provide additional data using other Syriac transliteration and vocalization systems.
 
