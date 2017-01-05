@@ -20,9 +20,9 @@ _Anglicized Vocalized Transliteration_
 _Unvocalized Machine-Reversible Transliteration_
 * [The Sedra4 Transliteration Scheme](https://sedra.bethmardutho.org/about/fonts)
 
-In addition, Syriac.org incorporates some data using legacy or historical transliteration schemes including a Francophone scheme developed by Fr. Ugo Zanetti for the _Bibliotheca Hagiographica Syriaca_.
+In addition, Syriaca.org incorporates some data using legacy or historical transliteration schemes including a Francophone scheme developed by Fr. Ugo Zanetti for the _Bibliotheca Hagiographica Syriaca_.
 
->_N.B. Users can also search and browse the majority of Syriac.org entries using non-Roman scripts (Syriac, Arabic, etc.), but searching using Roman characters is the only way to search all entries at once regardless of language since not all entries have data in Arabic or Syriac script. Compare the following search results: ["Mar"](http://syriaca.org/persons/search.html?coll=sbd&type=&q=&name=Mar&start-date=&end-date=&date-type=&gender=&state=&related-place=&place-type=&related-persons=&mentioned=) and ["ܡܪܝ"](http://syriaca.org/persons/search.html?coll=sbd&type=&q=&name=%DC%A1%DC%AA%DC%9D&start-date=&end-date=&date-type=&gender=&state=&related-place=&place-type=&related-persons=&mentioned=)"_
+>_N.B. Users can also search and browse the majority of Syriaca.org entries using non-Roman scripts (Syriac, Arabic, etc.), but searching using Roman characters is the only way to search all entries at once regardless of language since not all entries have data in Arabic or Syriac script. Compare the following search results: ["Mar"](http://syriaca.org/persons/search.html?coll=sbd&type=&q=&name=Mar&start-date=&end-date=&date-type=&gender=&state=&related-place=&place-type=&related-persons=&mentioned=) and ["ܡܪܝ"](http://syriaca.org/persons/search.html?coll=sbd&type=&q=&name=%DC%A1%DC%AA%DC%9D&start-date=&end-date=&date-type=&gender=&state=&related-place=&place-type=&related-persons=&mentioned=)"_
 
 # The GESDH Transliteration Scheme 
 ##Syriaca.org Implementation
