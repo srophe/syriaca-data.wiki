@@ -32,7 +32,7 @@ The Syriac consonants are transliterated:
 
     ʾ, b, g, d, h, w, z, ḥ, ṭ, y, k, l, m, n, s, ʿ, p, ṣ, q, r, š, and t. 
 
-Please note that the characters:  ```ʾ``` and ```ʿ``` are not inverted commas or apostrophes but should use the unicode “modifier letter right half ring” and “modifier letter left half ring” characters. Thus modifier letter left half ring ```ʿ``` is used to transliterate ```ʿayn``` and modifier letter right half ring ```ʾ``` is used to transliterate ```ālap```.
+Please note that the characters:  ```ʾ``` and ```ʿ``` are not inverted commas or apostrophes but should use the unicode “[modifier letter right half ring](unicode.org/cldr/utility/character.jsp?a=02BE)” and “[modifier letter left half ring](http://unicode.org/cldr/utility/character.jsp?a=02BF)” characters. Thus modifier letter left half ring ```ʿ``` is used to transliterate ```ʿayn``` and modifier letter right half ring ```ʾ``` is used to transliterate ```ālap```.
 
 In personal names and geographic names, ```šin``` is transliterated ``sh`` instead of ```š```.
 
