@@ -76,4 +76,6 @@ The unstated GEDSH practice is to not distinguish “a” from “ā” vowels 
 
 Russian is transliterated according to the ISO 9:1995 standard.
 
->_Postscript:_ This documentation page was prepared based on similar documentation prepared for [The Pleiades Gazetteer](https://pleiades.stoa.org/help/name-romanization-guide) published by the Ancient World Mapping Center at the University of North Carolina at Chapel Hill.
+### _Sources_
+1. Tom Elliott, David Michelson, Gabriel Bodard, Eli Weaverdyck, Valeria Vitale, and Sarah Bond. “Name Romanization Guide.” _Pleiades: A Gazetteer of Past Places_, November 23, 2016. https://pleiades.stoa.org/help/name-romanization-guide.
+2. Sebastian P. Brock, Aaron M. Butts, George A. Kiraz, and Lucas Van Rompay, eds. _The Gorgias Encyclopedic Dictionary of the Syriac Heritage_. Piscataway, NJ: Gorgias Press, 2011.
