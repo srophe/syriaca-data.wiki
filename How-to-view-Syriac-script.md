@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <div xmlns="http://www.w3.org/1999/xhtml" xmlns:xi="http://www.w3.org/2001/XInclude" data-template="templates:surround" data-template-with="templates/page.html" data-template-at="content">
     <xi:include href="../banner.html"/>
     <h1 class="banner">How to View Syriac Text on Syriaca.org</h1>
     <div class="container">
     <div class="row">
         <div class="col-md-8">
-            <p>If you cannot see Syriac text in this box, your device is not displaying Syriac properly:</p>
+            <p>If you cannot see Syriac text below, your device is not displaying Syriac properly:</p>
             <div class="well well-small">
                 <p>
                     <bdi dir="ltr" lang="en" xml:lang="en">Test:</bdi>
