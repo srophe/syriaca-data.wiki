@@ -3,7 +3,7 @@
     <div class="container">
     <div class="row">
         <div class="col-md-8">
-<p>Syriaca.org uses [CSS3 Web Fonts](http://www.w3schools.com/css/css3_fonts.asp) to display Syriac fonts. This allows users to view the correct Syriac fonts
+<p>Syriaca.org uses <a href="http://www.w3schools.com/css/css3_fonts.asp">CSS3 Web Fonts</a> to display Syriac fonts. This allows users to view the correct Syriac fonts
 when viewing Syriaca.org content without requiring any font installations. 
 </p>
 <p>If you would like to work with Syriaca.org content offline it may still be necessary to install Syriac fonts. 
