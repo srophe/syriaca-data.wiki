@@ -8,7 +8,7 @@ when viewing Syriaca.org content, without requiring any font installations.
 </p>
 <p>If you would like to work with Syriaca.org content offline it may still be necessary to install Syriac fonts. 
 Please follow the steps below to install fonts locally. </p>
-<hr/>
+<!--
             <p>If you cannot see Syriac text below, your device is not displaying Syriac properly:</p>
             <div class="well well-small">
                 <p>
@@ -22,6 +22,7 @@ Please follow the steps below to install fonts locally. </p>
                 <li>lack of <a href="http://www.unicode.org/standard/WhatIsUnicode.html">unicode</a> fonts</li>
                 <li>incompatible operating system</li>
             </ul>
+-->
             <h2>Recommended Web Browsers</h2>
             <p>
                 Syriaca.org is best viewed using either the <a href="http://www.mozilla.org/en-US/firefox/new/">Firefox</a> or 
