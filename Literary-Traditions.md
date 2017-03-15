@@ -36,19 +36,19 @@ For example,
 
 ## Relating Literary Traditions to Other Works
 ### Conceptual Issues
-Works may be related to literary traditions in one of two ways: as a specific text or narrower literary tradition exemplifying the literary tradition (syriaca:isExampleOfTradition) or as another literary tradition contained within the literary tradition (dct:isPartOf). This is well illustrated in the complex case of the Bible (see diagram below). 
+Works may be related to literary traditions in one of two ways: as a specific text or narrower literary tradition exemplifying the literary tradition (skos:broadMatch) or as another literary tradition contained within the literary tradition (dct:isPartOf). This is well illustrated in the complex case of the Bible (see diagram below). 
 
 ![Literary Traditions and Works](https://docs.google.com/drawings/d/1_lX4A3by02zuSQhvDBIl01wy5hYNbnKts9drvCeA7gg/pub?w=602&h=668)
 
 ### TEI Encoding
 Record the relationship between a literary tradition and other works using a `<relation>` element in the record defining the smaller, more specific, or narrower work -- thus, the work that is an example of the literary tradition or the literary tradition that is part of a larger literary tradition. 
 
-As with all relation elements, the `@ref` attribute should have an RDF property for which the entity in `@active` is the subject and the entity in `@passive` is the object. In this case the RDF property is either `syriaca:isExampleOfTradition` or `dct:isPartOf`, depending on the type of relation (see above). 
+As with all relation elements, the `@ref` attribute should have an RDF property for which the entity in `@active` is the subject and the entity in `@passive` is the object. In this case the RDF property is either `skos:broadMatch` or `dct:isPartOf`, depending on the type of relation (see above). 
 
 For example,
 ```
-<relation active="http://syriaca.org/work/410" ref="syriaca:isExampleOfTradition" passive="http://syriaca.org/work/2057" source="#bib410-1"/>
+<relation active="http://syriaca.org/work/410" ref="skos:broadMatch" passive="http://syriaca.org/work/2057" source="#bib410-1"/>
 ```
 
 # Expected Search and Browse Behavior
-We anticipate that in most cases users looking for works will search for broad literary traditions (such as "Syro-Hexapla") rather than granular level texts. For this reason, search and browse results should default to showing top-level literary traditions, but not works that are contained in or exemplify them. Users should be provided the option of including these hidden works in the results. Works that do not have a `relation/@ref='dct:isPartOf'` or `relation/@ref='syriaca:isExampleOfTradition'` pointing to a literary tradition should still be displayed by default in search results. 
+We anticipate that in most cases users looking for works will search for broad literary traditions (such as "Syro-Hexapla") rather than granular level texts. For this reason, search and browse results should default to showing top-level literary traditions, but not works that are contained in or exemplify them. Users should be provided the option of including these hidden works in the results. Works that do not have a `relation/@ref='dct:isPartOf'` or `relation/@ref='skos:broadMatch'` pointing to a literary tradition should still be displayed by default in search results. 
