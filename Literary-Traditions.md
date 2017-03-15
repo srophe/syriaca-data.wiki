@@ -1,4 +1,5 @@
 A ***literary tradition*** (instance of syriaca:LiteraryTradition) is a type of work record which groups together multiple works so closely associated that they are often not distinguished from one another. This may include different recensions of a work or different tellings of a narrative, and so on. 
+(See also [Composite URIs](https://github.com/srophe/srophe-app-data/wiki/Composite-URIs).)
 
 - [Examples](#examples)
 - [Usage](#usage)
