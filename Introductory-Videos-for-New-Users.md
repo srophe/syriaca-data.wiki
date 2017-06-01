@@ -1,6 +1,6 @@
 This page offers links to tutorial videos which explain basic features of Syriaca.org.
 
-The following two part introduction is available on youtube.com for new users:
+The following two part introduction is available on youtube.com:
 
 [Part One: Navigating the Syriaca.org Modules](https://www.youtube.com/watch?v=Uh9rrgyPwWA&t=3s)
 
