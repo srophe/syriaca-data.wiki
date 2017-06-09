@@ -41,7 +41,7 @@ For example,
 
 ## Relating Literary Traditions to Other Works
 ### Conceptual Issues
-Works may be related to literary traditions in one of two ways: as a specific text or narrower literary tradition exemplifying the literary tradition (skos:broadMatch) or as another literary tradition contained within the literary tradition (dct:isPartOf). This is well illustrated in the complex case of the Bible (see diagram below). 
+Works may be related to literary traditions in one of two ways: as a specific text exemplifying the literary tradition (skos:broadMatch) or as another literary tradition contained within the literary tradition (dct:isPartOf). This is well illustrated in the complex case of the Bible (see diagram below). A literary tradition should be shown to exemplify another literary tradition (i.e., belong to a broader literary tradition) only when this is really necessary, as in the case of Ezra (http://syriaca.org/work/9532).
 
 ![Literary Traditions and Works](https://docs.google.com/drawings/d/1_lX4A3by02zuSQhvDBIl01wy5hYNbnKts9drvCeA7gg/pub?w=602&h=668)
 
@@ -56,4 +56,4 @@ For example,
 ```
 
 # Expected Search and Browse Behavior
-We anticipate that in most cases users looking for works will search for broad literary traditions (such as "Syro-Hexapla") rather than granular level texts. For this reason, search and browse results should default to showing top-level literary traditions, but not works that are contained in or exemplify them. Users should be provided the option of including these hidden works in the results. Works that do not have a `relation/@ref='dct:isPartOf'` or `relation/@ref='skos:broadMatch'` pointing to a literary tradition should still be displayed by default in search results. 
+We anticipate that in most cases users looking for works will search for broad literary traditions (such as "Prior Analytics") rather than granular level texts. For this reason, search and browse results should default to showing top-level literary traditions with exemplified works as a sub-item. (Contained works should not be shown in search and browse.) Works that do not have a `relation/@ref='dct:isPartOf'` or `relation/@ref='skos:broadMatch'` pointing to a literary tradition should still be displayed by default in search results. 
