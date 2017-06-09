@@ -16,11 +16,11 @@ On a practical level, listing entries for specific texts under broader literary 
 
 # Examples
 * **[Alexandra (literary tradition)](http://syriaca.org/work/2057)** groups together four hagiographical works (http://syriaca.org/work/410, http://syriaca.org/work/633, http://syriaca.org/work/634, and http://syriaca.org/work/635) about the person [Alexandra](http://syriaca.org/person/1573), each of which has somewhat different incipits and explicits and is represented in different manuscripts and editions. 
-* **The Bible** is a literary tradition containing the Peshitta and Syro-Hexapla translations, which are themselves literary traditions.
+* **The New Testament** is a literary tradition containing the Peshitta and Harqlean translations.
 
 # Usage
 ## Requirements for Creating a Literary Tradition Record
-A record should be created for a literary tradition only when there are already one or more work records that will be related to it. (See [Relating Literary Traditions to Other Works](#relating-literary-traditions-to-other-works) below.)
+Typically, a record should be created for a literary tradition only when there are already two or more work records that will be related to it. (See [Relating Literary Traditions to Other Works](#relating-literary-traditions-to-other-works) below.) Editions, translations, manuscript witnesses, and so on should always be placed in the more specific record for the text when possible. An exception may be made when the literary tradition cannot yet be adequately disambiguated, in which case the record and its URI serve to provide preliminary identification until specific texts can be related to the literary tradition. For example, the creator of a record for "Matthew in Arabic translation according to the Peshitta Version" may not have sufficient information to distinguish the different versions appearing in manuscripts and should therefore create this as a literary tradition that directly contains the manuscript citations and does not point to more specific work records.
 
 ## Designating a Literary Tradition
 Work records of the literary tradition type should be designated in the record in both a human-readable and machine-readable way:
