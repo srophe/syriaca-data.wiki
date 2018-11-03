@@ -1,5 +1,5 @@
 # Overview
-_The Syriac Gazetteer_ is a geographical reference work of [Syriaca.org](http://www.syriaca.org/) for places relevant to Syriac studies. For each place there is a brief description; other, optional, features include Events and Attestations. Each place record is encapsulated in a <place> element within a <listPlace> element within the <body> of a TEI document.  The majority of the content of the <teiHeader> will be standard across all places, but some elements will be specific to this place or this TEI file.  The structure of every TEI file for Syriaca.org places should look as follows, with the parts relevant to individual places indicated by ....
+_The Syriac Gazetteer_ is a geographical reference work of [Syriaca.org](http://www.syriaca.org/) for places relevant to Syriac studies. For each place there is a brief description; other, optional, features include Events and Attestations. Each place record is encapsulated in a `<place>` element within a `<listPlace>` element within the `<body>` of a TEI document.  The majority of the content of the `<teiHeader>` will be standard across all places, but some elements will be specific to this place or this TEI file.  The structure of every TEI file for Syriaca.org places should look as follows, with the parts relevant to individual places indicated by ....
 
 ``` <?xml version="1.0" encoding="UTF-8"?>
 <?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
@@ -89,4 +89,10 @@ http://syriaca.org/documentation/headwords</ref>.</catDesc>
 </TEI>
 ```
 
-In addition to the core elements described above, a place record may optionally contain additional information indicating events which happened in or to that place, religious affiliations, attestations of a name in a primary source, indications that a name is erroneous, or relationships to other places.  Confessional affiliations and events will be indicated by elements within a <place> element, respectively by <state> and <event> elements.  Attestations will be encapsulated within an <event> which is linked to the <placeName> by a <link> element, while erroneous names will be indicated by a <note> which is linked to the name.  Relationships can be encoded using a sibling of the <place> element within the <listPlace> element, namely <relation>.
+In addition to the core elements described above, a place record may optionally contain additional information indicating events which happened in or to that place, religious affiliations, attestations of a name in a primary source, indications that a name is erroneous, or relationships to other places.  Confessional affiliations and events will be indicated by elements within a `<place>` element, respectively by `<state>` and `<event>` elements.  Attestations will be encapsulated within an `<event>` which is linked to the `<placeName>` by a `<link>` element, while erroneous names will be indicated by a `<note>` which is linked to the name.  Relationships can be encoded using a sibling of the `<place>` element within the `<listPlace>` element, namely `<relation>`.
+
+# The TEI Header
+The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).  
+
+## <fileDesc>
+Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
