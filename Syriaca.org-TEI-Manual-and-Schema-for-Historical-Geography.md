@@ -430,21 +430,88 @@ Example 2: The description of Edessa on page 516 of the Arabic translation of Af
    		 <citedRange unit="pp">516</citedRange>
    	</bibl>``
 
-In an actual place TEI file, other elements will come between this <desc> and this <bibl>, such as any locations and the URIs for this place, as well as the three earlier <bibl> elements in this place.
+In an actual place TEI file, other elements will come between this `<desc>` and this `<bibl>`, such as any locations and the URIs for this place, as well as the three earlier `<bibl>` elements in this place.
 
+### `<location>`
+If there is location information for this place, it should be encoded within one or more `<location>` items.  Each `<location>` item should have a @source attribute whose value points to the bibliographic item from which this location information was taken.  Depending on the nature of the location description, the `<location>` item can have different contents.  If the location is specified as a latitude-longitude coordinate pair, these numbers should be separated by a space with the latitude preceding the longitude and the pair encapsulated within a `<geo>` element within the `<location>` element.  It is possible to use different earth-coordinate systems, but the default one is the typical latitude and longitude system WGS-1984.  For example, a latitude-longitude pair for Edessa, taken from the GEDSH map data, could be represented as follows:
 
+``<location type="gps" source="bib78-1">
+   		 <geo>37.15 38.8</geo>
+   	</location>``
 
+	If the location is relative to another location, for example contained in the description of the place given by Barsoum, then the location description should be marked up.  First, the place name relative to which this current place is located should be encapsulated within a `<placeName>` element; this `<placeName>` element should have a @ref attribute whose value is the Syriaca.org URI of the place.  A measured distance (both the number and the units) should be encapsulated within a `<measure>` element, which can also take @unit and @quantity attributes whose values match the encapsulated text.  An indication of direction or other terms of relative location (e.g. “near”, “overlooking”) should be encapsulated in an `<offset>` tag.  
 
+	To give an example of a relative location extracted from a prose description, the English translation of Barsoum describes Edessa as “a famous city, five day journey eastward from Aleppo, now called Urfa.”  The fame of the city and its modern name are not relevant to the location, but “five day journey eastward from Aleppo” is a relative location.  This information is encoded twice.  In the first place, Barsoum’s description is encoded as a `<desc>` element as described above:
 
+``<desc xml:lang="en">
+	<quote source="#bib78-2">a famous city, five day journey eastward from
+	Aleppo, now called Urfa.</quote>
+</desc>``
 
+	Then the relative location is added to the TEI based on this description.  Step 1 is to mark up the name of the other place:
 
+``<location type="relative" source="#bib78-2">
+five day journey eastward from 
+	<placeName ref="http://syriaca.org/place/18">Aleppo</placeName>
+</location>``
 
+	The next step is to mark up the unit of distance.  In this case, the quantity is five, and the unit is the amount of distance one can travel in a day (a “day’s journey”, but since the value of the @unit attribute needs to exclude spaces, a “day-journey”).  This example becomes:
 
+``<location type="relative" source="#bib78-2">
+	<measure unit="days-journey" quantity="5">five day journey</measure>
+eastward from 
+	<placeName ref="http://syriaca.org/place/18">Aleppo</placeName>
+</location>``
 
+	The direction indicator “eastward from” can be encapsulated in an `<offset>` element, giving the final location encoding:
 
+``<location type="relative" source="#bib78-2">
+	<measure unit="days-journey" quantity="5">five day journey</measure>
+	<offset>eastward from</offset>
+	<placeName ref="http://syriaca.org/place/18">Aleppo</placeName>
+</location>``
 
+	Finally, in order to make explicit that this is a verbatim quotation from the cited source (and thus forestall requests for clarification about the mode of travel we envisage), we use an attribute @subtype=”quote”.  This will allow the production of human-readable records which wrap this location information in quotation marks, and will distinguish it from relative locations were are derived from cited resources without reproducing a verbatim quotation.  The final resultant encoding is:
 
+``<location type="relative" subtype="quote" source="#bib78-2">
+	<measure unit="days-journey" quantity="5">five day journey</measure>
+	<offset>eastward from</offset>
+	<placeName ref="http://syriaca.org/place/18">Aleppo</placeName>
+</location>``
 
+	Since this information is contained in Barsoum’s description of Aleppo, which is also included elsewhere, it is in effect included in the place entry twice, but marked up differently for two different purposes.  Thus a longer example showing this text encoded as both a `<desc>` and as a `<location>`, both citing the English translation of Barsoum, might look like this:
 
+``<desc xml:lang="en">
+<quote source="#bib78-2">a famous city, five day journey eastward 
+from Aleppo, now called Urfa.</quote>
+</desc>
+<location type="relative" subtype="quote" source="#bib78-2">
+	<measure unit="days-journey" quantity="5">five day journey</measure>
+	<offset>eastward from</offset>
+	<placeName ref="http://syriaca.org/place/18">Aleppo</placeName>
+</location>
+<bibl xml:id="bib78-2">
+	<ptr target="http://syriaca.org/bibl/4"/>
+	<citedRange unit="pp">553</citedRange>
+</bibl>``
 
+	If there are different GPS coordinates based on different sources, these should be put in different `<location>` elements rather than in multiple `<geo>` elements within a single `<location>` (which would imply they are “really the same place in the universe, but with different systems used to refer to it” according to TEI Guidelines 13.3.4.1).  The TEI guidelines recommend using a @type attribute when multiple locations are different ways of describing the same place.
+
+	In the data from Wilmshurst’s geographic index, a place is often indicated in the context of larger places which contain it.  For example, “Beni Shmūni, Arāden, Ṣapnā district, ʿAmādīyā region, 138” in the list of churches indicates the city containing this church of Beni Shmūni, the name of the smaller region containing that city, and the name of the larger region containing that city.  This information can be encoded in a `<location>` element of @type=”nested” as follows:
+
+	``<location type="nested" source="#bibX-1">
+		<settlement>Arāden</settlement>
+		<region>Ṣapnā</region>
+		<region>ʿAmādīyā</region>
+	</location>``
+
+Note that the `<district>` element in TEI is defined to be a portion of a city, not a small region surrounding a city, as the term is used by Wilmshurst.  Note also that the order of the containing places is from smallest to largest, which implies that the first `<region>` element is smaller than the second, and contained therein.
+
+	Both the `<region>` and `<settlement>` elements in this `<location>` element can have a @ref attribute which points to the Syriaca.org URI for these places.  This is useful for indicating relationships between places, and helps quickly disambiguate places of the same name.  With the URIs added, this example looks like:
+
+	``<location type="nested" source="#bibX-1">
+		<settlement ref="http://syriaca.org/place/256">Arāden</settlement>
+		<region ref="http://syriaca.org/place/783">Ṣapnā</region>
+		<region ref="http://syriaca.org/place/703">ʿAmādīyā</region>
+	</location>``
 
