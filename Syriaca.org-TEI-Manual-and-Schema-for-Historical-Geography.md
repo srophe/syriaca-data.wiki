@@ -224,3 +224,108 @@ Finally, the date of the record indicates its most recent modification, giving t
 	<date>2014-01-14-05:00</date>
 </publicationStmt>``
 
+### `sourceDesc`
+The `<sourceDesc>` element is also a mandatory component of the `<fileDesc>` element.  Its purpose is to indicate the source of the text which is encoded in this file, for library cataloging among other uses.  For _The Gazetteer_, which is not marking up text from a source, the option of indicating that this TEI is “born digital,” should be used:
+
+``<sourceDesc>
+ 		<p>Born digital.</p>
+	</sourceDesc>``
+
+## `<encodingDesc>`
+The `<encodingDesc>` element of the `<teiHeader>` is used for indicating aspects of the process of encoding the text.  Although our person and place data are “born digital,” they nevertheless have certain editorial decisions regarding how they have used data derived from print resources, and certain tags available for use in our @syriaca-tags attribute.  Those sorts of details are encoded here.
+
+### `<editorialDecl>`
+The first element within an `<encodingDesc>` is the `<editorialDecl>`, which indicates editorial decisions regarding how the source documents were handled.  An `<editorialDecl>` cannot directly contain prose, so a prose description of each editorial decision should be wrapped in a `<p>` element.  References to particular bibliographic entries can have their Syriaca.org URIs wrapped in an `<idno>` for specificity.  The first `<p>` element should contain a pointer to the Syriaca.org documentation.  For example:
+
+``<encodingDesc>
+	<editorialDecl>
+		<p>This record created following the Syriaca.org guidelines. Documentation available at: <ref target="http://syriaca.org/documentation">
+http://syriaca.org/documentation</ref>.</p>
+<p>The capitalization of names from GEDSH (<idno type="URI">http://syriaca.org/bibl/1</idno>) was normalized (i.e. names in ALL-CAPS were replaced by Proper-noun capitalization).</p>
+<p>The unchanging parts of alternate names from Barsoum (<idno type="URI">http://syriaca.org/bibl/2</idno>, <idno type="URI">http://syriaca.org/bibl/3</idno>, or <idno type="URI">http://syriaca.org/bibl/4</idno>) have been supplied to each alternate.</p>
+<p>Names from the English translation of Barsoum (<idno type="URI">http://syriaca.org/bibl/4</idno>) were put in sentence word order rather than fronting a dictionary headword.  Any commas in the Barsoum name in English were removed.</p>
+<p>The <gi>state</gi> element of @type="existence" indicates the period for which this place was in use as a place of its indicated type (e.g. an inhabited settlement, a functioning monastery or church, an administrative province).  Natural features always in existence have no <gi>state</gi> element of @type="existence".</p>
+		...
+	</editorialDecl>
+	...
+</encodingDesc>``
+
+### `<classDesc>`
+The class declaration contains one or more taxonomies defining any classificatory codes used elsewhere in the text. There are various tags which Syriaca.org uses to mark elements for a variety of purposes.   Syriaca.org’s preferred name forms are tagged with “syriaca-headword”, for example.  These tags are represented by `<category>` elements within a `<taxonomy>` element within a `<classDecl>` element after the `<editorialDecl>` element within the `<encodingDesc>`.  Each `<category>` has an @xml:id attribute whose value is the tag.  Within the `<category>` element is a `<catDesc>` element which contains a brief prose description of the category’s purpose.
+	For example, the encoding of “syriaca-headword” might look as follows:
+
+``<classDecl>
+	<taxonomy>
+		<category xml:id="syriaca-headword">
+			<catDesc>The name used by Syriaca.org for document titles, citation, and disambiguation. These names have been created according to the Syriac.org guidelines for headwords: <ref target="http://syriaca.org/documentation/headwords.html">http://syriaca.org/documentation/headwords.html</ref>.</catDesc>
+		</category>
+	</taxonomy>
+</classDecl>``
+
+## `<revisionDesc>`
+After the `<fileDesc>` element, the final part of the TEI header is the `<revisionDesc>` element, which is used to include a detailed log of which changes have been made to this file, when, and by whom.  Each revision is encapsulated in a `<change>` element, ordered from newest to oldest.  The `<change>` element takes attributes @when and @who which indicate the date of the change and the person who made the change.  The value of @when is a date in “yyyy-mm-dd” format, whereas @who will have the value of an @xml:id attribute from “http://syriaca.org/editors.xml” - the list of editors.  An optional @n attribute whose value is a version number can indicate that this change advanced the version number (given in the `<editionStmt>` within the `<fileDesc>` element).  An optional @target attribute can point to the @xml:id of the particular entry modified.  The contents of the `<change>` element describe the revision that was made.  While there are no TEI requirements for the content, Syriaca.org could adopt a controlled vocabulary of what was done to the modified entry.  A fictional `<revisionDesc>` for Edessa might look as follows:
+
+``<revisionDesc>
+   	<change when="2013-04-15" who="http://syriaca.org/editors.xml#ngibson"
+		n="1.1" target="#ng">
+ADDED: Pleiades coordinates</change>
+   	<change when="2013-04-01"
+		 who="http://syriaca.org/editors.xml#dmichelson" target="#dam">
+FIXED: Ufra to Urfa</change>
+   	<change when="2013-03-16" who="http://syriaca.org/editors.xml#tcarlson"
+		 n="1.0">
+ADDED: teiHeader/revisionDesc</change>
+   	<change when="2013-03-15" who="http://syriaca.org/editors.xml#tcarlson">
+		ADDED: teiHeader</change>
+   	<change when="2013-03-01" who="http://syriaca.org/editors.xml#tcarlson"
+		 n="0.1">
+CREATED: place</change>
+</revisionDesc>``
+
+In this example, later in the document the `<place>` element would contain the following elements with the @xml:id attributes pointed to here:
+
+``<place>
+	<!-- … -->
+	<placeName xml:id="dam" xml:lang="en" source="#bib78-1">Urfa</placeName>
+	<!-- … -->
+	<location xml:id="ng" type="gps"
+		 source="http://pleiades.stoa.org/places/658457/dare-location">
+   		<geo>37.14863 38.786696</geo>
+   	 </location>
+	<!-- … -->
+</place>``
+
+A single change which affected multiple XML elements can include space-separated pointers to multiple @xml:id attributes.  For example:
+
+``<change when="2013-03-16" who="http://syriaca.org/editors.xml#tcarlson" 
+		target="#tac1 #tac2 #tac3">
+	FIXED: typos in <gi>title</gi> entries within <gi>bibl</gi> elements
+</change>``
+
+## Planned Revisions using `<change type=”planned”>` (optional)
+In some cases there is work which is planned but not yet completed.  In order to leave a note to future editors that some aspect of the markup has not been completed, but is planned, a `<change>` element is inserted at the beginning of the `<revisionDesc>` in the `<teiHeader>` with @type=”planned”.  A @subtype attribute will be used to provide a machine-extractable identification of this planned revision across multiple place records.
+
+For example, a plan to include Armenian names for those places mentioned in the Armenian translation of the Chronicle of Michael the Great might be represented:
+
+``<change type="planned" subtype="armenian">
+	Add Armenian place names from Armenian Michael the Great (Langlois ed.)
+</change>``
+
+As a second example, an intention to identify the personal and place names mentioned in the Barsoum descriptions of each place, adding pointers to the Syriaca.org URIs for those people or places, might be indicated as follows:
+
+``<change type="planned" subtype="Barsoum-desc-markup">
+	Identify person/place names in Barsoum descriptions, with Syriaca URIs
+</change>``
+
+In the future, when a planned revision is executed, the @type and @subtype can be deleted, and the information indicating who completed the revision when (@who, @when) added, to turn the planned revision into a past revision.
+
+
+
+
+
+
+
+
+
+
+
