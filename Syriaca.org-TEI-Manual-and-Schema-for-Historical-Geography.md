@@ -319,6 +319,125 @@ As a second example, an intention to identify the personal and place names menti
 
 In the future, when a planned revision is executed, the @type and @subtype can be deleted, and the information indicating who completed the revision when (@who, @when) added, to turn the planned revision into a past revision.
 
+# The Body of the Text: `<listPlace>`
+## `<place>`
+Within the `<listPlace>` element within the `<body>` element of the `<text>` element, each `<place>` element will have an @xml:id attribute set with the value “place-{\d+}” where the final digits are the SRP id # for the place (i.e. the final element in the URI).  The “{\d+} is a regular expression which signals that one or more (+) digits (d) be found. Each `<place>` element will also have a @type attribute indicating what type of place it is.  For places derived from GEDSH (Gorgias Encyclopedic Dictionary of the Syriac Heritage) map data, the value of the @type attribute will be related to the map type, although perhaps generalized (e.g. “medium city” -> “settlement”), and in any case the values of the @type attribute will be taken from a controlled vocabulary.  See the Syriaca.org controlled vocabulary for acceptable values of the @type attribute here.  So the skeleton of a `<place>` element for Edessa might look as follows:
+
+``<place xml:id="place-78" type="settlement">
+	</place>``
+
+Within each `<place>` element will be:
+1. a series of `<placeName>` elements
+2.  one or more `<desc>` description elements
+3. zero or more `<location>` elements
+4. one or more `<idno>` elements
+5. one or more `<bibl>` elements
+
+Each category of elements will be described in order with the exception of the `<bibl>` elements, which will be discussed first so that they can be referenced by other elements.
+
+### `<bibl>`
+The `<bibl>` elements are used to indicate bibliographic items cited elsewhere within this record.  These `<bibl>` elements will be referred to by @source attributes in the `<placeName>`, `<quote>`, and `<location>` elements contained in the same `<place>` element.
+
+Each `<bibl>` element will have an attribute @xml:id whose value is set to bib{\d+}-{\d+}, where the first number is the SRP id # for the place (i.e. the final element in the URI) and the second number is the consecutive number of this `<bibl>` element in the series of `<bibl>` elements contained in this place, counting from 1.  For example, the first `<bibl>` element within the place record describing Edessa (http://syriaca.org/place/78) will be `<bibl xml:id="bib78-1"/>`.
+
+Contained within the `<bibl>` element is a `<ptr>` element whose @target attribute has the value of a URI pointing to the bibliographic item.  URIs for bibliographic items have been assigned in [this document](https://docs.google.com/spreadsheets/d/1R-UKFuEAqH2TIsWEC7sAOT5gbd-INc9vsH5axZiiDPg/edit#gid=0).  For example, if the first `<bibl>` element in the place record for Edessa encodes a reference to GEDSH, it might look like the following:
+
+``<bibl xml:id="bib78-1">
+   		 <ptr target="http://syriaca.org/bibl/1"/>
+</bibl>``
+
+If a page number is included in the citation, it is contained in a `<citedRange>` element whose @unit attribute has the value “pp”.  If the third `<bibl>` element in the place record for Edessa represents a reference to page 556 of the Syriac translation of Afram Barsoum’s Scattered Pearls, it could be encoded like this:
+
+``<bibl xml:id="bib78-3">
+   		 <ptr target="http://syriaca.org/bibl/3"/>
+   		 <citedRange unit="pp">556</citedRange>
+</bibl>``
+
+Once the Syriaca.org bibliographic system is working, this information will be sufficient to generate complete footnotes for every assertion of the XML.  It is, however, opaque to human readers which entity is cited in this `<bibl>` entry without consulting the list of Syriaca.org bibl URIs.  To aid human readability, therefore, and as a temporary measure to aid with generating a human readable bibliography, a `<title>` element is added to each <bibl> with an @xml:lang attribute indicating the language of the title.  Thus the previous two examples of `<bibl>` usage in the record for Edessa would be completed as follows:
+
+``<bibl xml:id="bib78-1">
+		<title xml:lang="en">
+			The Gorgias Encyclopedic Dictionary of the Syriac Heritage
+		</title>
+		<ptr target="http://syriaca.org/bibl/1"/>
+		<citedRange unit="pp">138-139</citedRange>
+	</bibl>
+	<bibl xml:id="bib78-3">
+		<title xml:lang="syr">ܒܪ̈ܘܠܐ ܒܕܝܪ̈ܐ ܕܥܠ ܡܪܕܘܬ ܝܘܠܦܢ̈ܐ ܣܘܪ̈ܝܝܐ ܗܕܝܪ̈ܐ
+		</title>
+		<ptr target="http://syriaca.org/bibl/3"/>
+		<citedRange unit="pp">556</citedRange>
+	</bibl>``
+
+### `<placeName>`
+Each `<placeName>` element will contain the text of a name for this place as recorded in the source from which the name is taken, with certain exceptions (see below). Each `<placeName>` element should have an @xml:id whose value is the concatenation of “name”, the Syriaca.org ID number of this place (i.e. the last element of the URI), a ‘-’, and the number of this name element in order.  Thus the fourth `<placeName>` element for Edessa (place/78) will have @xml:id=”name78-4”.  This @xml:id will be used to indicate which names have attestations encoded in the TEI file or are marked as dubious in some way.
+
+#### @xml:lang
+The language of the name should be indicated in an @xml:lang attribute of the `<placeName>` element, whose value is derived from the [the ISO-639-1 or ISO-639-2 standards](http://www.loc.gov/standards/iso639-2/php/code_list.php).  In particular, “en” should be used for “English”, “ar” for “Arabic”, and “syr” for Syriac.  Syriaca.org is not using “syc” for Syriac to avoid the judgment of what constitutes “classical.”  In the case of vocalized Syriac, the @xml:lang attribute should be augmented with a script indication: either “-Syrj” to indicate West Syrian vocalization or “-Syrn” to indicate East Syrian vocalization.  Thus the @xml:lang attribute will have a value of “syr-Syrj” for vocalized Western Syriac and “syr-Syrn” for vocalized Eastern Syriac.  The @xml:lang attribute for an unvocalized Syriac name form, such as Syriaca.org’s headword form, should be simply “syr”.
+
+#### @source
+The source of a place name is indicated by a @source attribute of the `<placeName>` element, whose value is a pointer to an xml:id of one of the `<bibl>` elements at the foot of the <place> element (i.e. an xml:id preceded by a ‘#’ character).  For example, Edessa’s modern name “Urfa” is given on the authority of GEDSH (which is represented by the `<bibl>` element whose @xml:id is “bib78-1”) in the following way:
+
+``<placeName xml:id="name78-2" xml:lang="en" source="#bib78-1">
+		Urfa
+	</placeName>``
+
+If an identical name is contained in multiple sources, the value of the @source attribute is the list of all sources delimited by spaces.  The name “Edessa” is contained in four separate sources, so it is encoded as follows:
+
+``	<placeName xml:id="name78-1" xml:lang="en"
+			source="#bib78-1 #bib78-2 #bib78-5 #bib78-6">
+		Edessa
+	</placeName>``
+
+Syriaca.org designates one English name and (where available) one Syriac name as preferred name forms for use in headers, search result lists, etc.  These Syriaca.org preferred name forms are indicated by an attribute @syriaca-tags of the `<placeName>` element whose value is “#syriaca-headword”.  Since “Edessa” is also the Syriaca.org headword for this place, the markup for this place name looks as follows:
+
+``<placeName xml:id="name78-1" xml:lang="en"
+			syriaca-tags="#syriaca-headword"
+			source="#bib78-1 #bib78-2 #bib78-5 #bib78-6">
+		Edessa
+	</placeName>``
+
+It sometimes happens that a place name was generated by Syriaca.org for consistency of transcription, without having been derived from a print resource.  In that case alone, no @source attribute may be given.  Instead, a @resp attribute should be included with the value “http://syriaca.org”.  For example, the English headword of http://syriaca.org/place/518 is “Mount Qāsiyūn”, which was not found in any of the reference sources so far consulted.  This place name is therefore marked up as follows:
+
+``<placeName xml:id="name518-1" xml:lang="en" resp="http://syriaca.org">
+		Mount Qāsiyūn
+	</placeName>``
+
+In the future, it may be a desirable feature to annotate each place name by time of usage, either by some indication of (potentially multiple) periods of use or through some other means.  This is not a feature we are pursuing for our initial release, however.
+
+#### Normalizations
+GEDSH maps presented certain names in ALL-CAPS; the capitalization of these names has been normalized.  In places where Barsoum gives alternate name forms, these names have been split into multiple `<placeName>` elements, and unchanging elements of the name have been populated in each element.  For two examples, for Dayro d-Boʿut (place/344) Barsoum gave the name as "دير باعوث او بني باعوث," which was encoded as <placeName>دير باعوث</placeName> and <placeName>دير بني باعوث</placeName>, and Qidr Monastery (place/376) was listed as "Qidr (or Qidar) Monastery," which was encoded as `<placeName>Qidr Monastery</placeName>` and `<placeName>Qidar Monastery</placeName>`.  Finally, names from Matti Moosa’s English translation of Barsoum’s Scattered Pearls sometimes needed to be re-ordered to be placed in sentence word order rather than dictionary headword order.  So for Kallinikos (place/109), Moosa’s heading "Raqqa, al-" was entered as `<placeName>al-Raqqa</placeName>`, and for Dayr al-Ṣalīb (place/68) the heading "Cross, Monastery of the" was entered as `<placeName>Monastery of the Cross</placeName>`.  Any commas which occurred in Moosa’s English translation of Barsoum’s Arabic name have been removed as superfluous.
+
+### `<desc>`
+Each place should have a brief (1-2 line) prose description which could be used to pick this place out of a lineup of search results.  These should be encapsulated within a <desc> element with the @xml:id attribute set to “abstract-en-” followed by the Syriaca.org id # (i.e. the final digits in the URI).  It should also have an @xml:lang attribute set to the language of this abstract.  If the abstract comes from a print source, then it should be encapsulated by a <quote> element within the `<desc>` element, just as for prose descriptions from Barsoum or GEDSH as described below.
+
+If there are other prose descriptions (from Barsoum, for example, or the GEDSH entry heading), these are encapsulated within a `<quote>` element contained within a `<desc>` element.  The `<quote>` element should have a @source attribute whose value points to the bibliographic item from which this prose description is taken, while the `<desc>` element should have an @xml:lang attribute whose value identifies the language of the description.
+
+Example 1: The GEDSH entry heading for Edessa:
+
+``<desc xml:lang="en">
+   		 <quote source="#bib78-1">183. Edessa</quote>
+   	</desc>``
+
+Example 2: The description of Edessa on page 516 of the Arabic translation of Afram Barsoum’s Scattered Pearls, with its accompanying bibliographic item:
+
+``<desc xml:lang="ar">
+   		 <quote source="#bib78-4">مدينة مشهورة خمسة ايام عن
+ حلب شرقا وتسمى اليوم اورفه.</quote>
+   	</desc>
+<bibl xml:id="bib78-4">
+   		 <ptr target="http://syriaca.org/bibl/2"/>
+   		 <citedRange unit="pp">516</citedRange>
+   	</bibl>``
+
+In an actual place TEI file, other elements will come between this <desc> and this <bibl>, such as any locations and the URIs for this place, as well as the three earlier <bibl> elements in this place.
+
+
+
+
+
+
+
 
 
 
