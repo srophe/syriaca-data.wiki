@@ -173,6 +173,8 @@ Other parties who are responsible for the creation of this TEI place record are 
 </titleStmt>``
 
 ### `<editionStmt>`
+The `<editionStmt>` allows the specification of an edition or version number.  When a TEI file is first published online, that edition should be “1.0”.  Subsequent revisions may bump the revision number, either by a whole new version (i.e. to “2.0”) or by a minor version (i.e. to “1.1”).  This is encoded as follows:
+
 ``<editionStmt>
        <edition n="1.0"/>
 </editionStmt>``
@@ -188,7 +190,7 @@ The URI for this particular file, as distinct from the URI for the entity descri
 
 The `<license>` element within the `<availability>` element is used to specify the Creative Commons CC-BY license under which this record is made available.  Some records incorporate information from works under copyright (with permission), a fact which is also indicated in the `<license>` element.  For example, in the case of Edessa, with pointers to the citations of these copyrighted works (see `<bibl>` below):
 
-``<licence target="http://creativecommons.org/licenses/by/3.0/">
+``<license target="http://creativecommons.org/licenses/by/3.0/">
   <p>Distributed under a Creative Commons Attribution 3.0 Unported License.</p>
   <p>This entry incorporates copyrighted material from the following work(s):
 	<listBibl>
