@@ -100,12 +100,16 @@ Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>
 ### `<titleStmt>`
 The purpose of the title statement `<titleStmt>` is not only to provide the title of the place, but also to identify parties responsible for the creation of a file.  The `<titleStmt>` must contain a `<title>` element which contains the title for this place, with an @xml:lang attribute specifying the language of the title.  The title for each individual place record also has an attribute @level with value “a” to distinguish it from the title of the entire project (e.g. _The Syriac Gazetteer_). The “a” value stands for analytic, which means that the title is part of a larger publication. Every place entry should have a title which includes an English and Syriac place name as a headword. (Headwords are discussed in detail below. These headwords are not necessarily a preferred name for the place. Syriaca.org designates one Syriac and one English “headword” for each place, as a convention to allow users to browse and search entries by alphabetical order.)  This title will not always be unique (e.g. multiple cities named "Seleucia," multiple monasteries of "Mor Zakkay"), but that will not matter since the filename is based on the unique URI.  Thus, the `<title>` for Edessa would be:
 
-``<title level="a" xml:lang="en">Edessa — 
-       <foreign xml:lang="syr">ܐܘܪܗܝ</foreign></title>``
+```
+<title level="a" xml:lang="en">Edessa — 
+       <foreign xml:lang="syr">ܐܘܪܗܝ</foreign></title>
+```
 
 Every place record should also have a title specifying that it is part of _The Syriac Gazetteer_, which should look as follows:
 
-``<title level="m" xml:lang="en">The Syriac Gazetteer</title>``
+```
+<title level="m" xml:lang="en">The Syriac Gazetteer</title>
+```
 
 The “m” value indicates that this level is monographic (at the level of the entire project).
 
@@ -190,7 +194,8 @@ The URI for this particular file, as distinct from the URI for the entity descri
 
 The `<license>` element within the `<availability>` element is used to specify the Creative Commons CC-BY license under which this record is made available.  Some records incorporate information from works under copyright (with permission), a fact which is also indicated in the `<license>` element.  For example, in the case of Edessa, with pointers to the citations of these copyrighted works (see `<bibl>` below):
 
-``<license target="http://creativecommons.org/licenses/by/3.0/">
+```
+<license target="http://creativecommons.org/licenses/by/3.0/">
   <p>Distributed under a Creative Commons Attribution 3.0 Unported License.</p>
   <p>This entry incorporates copyrighted material from the following work(s):
 	<listBibl>
@@ -208,7 +213,8 @@ The `<license>` element within the `<availability>` element is used to specify t
 		<ref target="http://creativecommons.org/licenses/by/3.0/"/>
 	</note>
   </p>
-</licence>``
+</licence>
+```
 
 Finally, the date of the record indicates its most recent modification, giving the current date within a `<date>` element.  With the exception of the record URI, the date, and the possible inclusion of a notice regarding other copyrighted material, the `<publicationStmt>` should be identical in all Syriaca.org records.  Here is a complete example for Acre (place/14), which does not incorporate material under copyright elsewhere:
 
