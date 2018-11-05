@@ -132,7 +132,8 @@ Next the principal researcher is identified using the <principal> element:
 
 The general editors for this domain of Syriaca.org are then listed in successive `<editor>` elements, each with a @role attribute with value “general” and a @ref attribute which points to the @xml:id of the editor within the “editors.xml” document.  The name of the general editor is the content of the `<editor>` element.  The parties responsible for the creation of the initial TEI for this entry are then listed in `<editor>` elements similarly with a @role attribute having value “creator”.  Editors who modify the TEI for a place after it has been created should be listed in `<editor>` elements with @role=”entry-editor”.  There may be duplicates between general editors and either creators or entry editors.  So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
 
-```<editor role="general" ref="http://syriaca.org/editors.xml#tcarlson">
+```
+<editor role="general" ref="http://syriaca.org/editors.xml#tcarlson">
 		Thomas A. Carlson</editor>
 	<editor role="general" ref="http://syriaca.org/editors.xml#dmichelson">
 		David A. Michelson</editor>
@@ -250,8 +251,8 @@ The `<sourceDesc>` element is also a mandatory component of the `<fileDesc>` ele
 
 ```
 <sourceDesc>
- 		<p>Born digital.</p>
-	</sourceDesc>
+ 	<p>Born digital.</p>
+</sourceDesc>
 ```
 
 ## `<encodingDesc>`
