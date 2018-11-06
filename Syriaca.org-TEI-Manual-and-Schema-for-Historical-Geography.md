@@ -780,11 +780,13 @@ Finally, each place record needs one or more `<idno>` elements to indicate the U
 
 The five URIs of Edessa (one from Syriaca.org, one from Pleiades, two different Wikipedia articles, and on CBSC URL) can be represented as follows:
 
+```
 <idno type="URI">http://syriaca.org/place/78</idno>
 <idno type="URI">http://pleiades.stoa.org/places/658457</idno>
 <idno type="URI">http://en.wikipedia.org/wiki/Edessa</idno>
 <idno type="URI">http://en.wikipedia.org/wiki/Şanlıurfa</idno>
 <idno type="URI">http://www.csc.org.il/db/browse.aspx?db=SB&amp;sL=E&amp;sK=Edessa&amp;sT=keywords</idno>
+```
 
 ## Relationships using `<relation>`
 Relationships between places or between places and other entities can be represented both by RDF triples asserting a relationship given the two URIs, or within TEI using the `<relation>` element.  The `<relation>` element cannot be contained within a `<place>` element, but may be contained within a `<listPlace>` element.  Since a TEI document’s `<body>` cannot directly contain a `<place>` element, a `<listPlace>` element will always be used as an intermediary between the `<body>` and the `<place>` elements within a document.  After the `<place>` element, a `<relation>` element may document this place’s relationship with other places or other entities.
