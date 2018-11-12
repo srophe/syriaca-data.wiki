@@ -31,9 +31,9 @@
 
 [`<placeName>`](#placename)
 
-[`<@xml:lang>`](#xmllang)
+[`@xml:lang`](#xmllang)
 
-[`<@source>`](#source)
+[`@source`](#source)
 
 [Normalizations](#normalizations)
 
