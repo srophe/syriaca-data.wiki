@@ -434,7 +434,7 @@ Within each `<place>` element will be:
 2. one or more `<desc>` description elements
 3. zero or more `<location>` elements
 4. zero or more `<event` elements
-5. zero or more `state>` elements
+5. zero or more `<state>` elements
 6. zero or more `<note>` elements
 7. one or more `<idno>` elements
 8. one or more `<bibl>` elements
