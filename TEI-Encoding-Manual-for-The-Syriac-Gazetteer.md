@@ -1,3 +1,64 @@
+# Table of Contents
+[Overview](#overview)
+
+[The TEI Header](#the-tei-header)
+
+[`<fileDesc>`](filedesc)
+
+[`<titleStmt>`](#titlestmt)
+
+[`<editionStmt>`](#editionstmt)
+
+[`<publicationStmt>`](#publicationstmt)
+
+[`<sourceDesc>`](#sourcedesc)
+
+[`<encodingDesc>`](#encodingdesc)
+
+[`<editorialDecl>`](#editorialdecl)
+
+[`<classDecl>`](#classdesc)
+
+[`<revisionDesc>`](#revisiondesc)
+
+[Planned Revisions using `<change type=”planned”>` (optional)](#planned-revisions-using-change-typeplanned-optional)
+
+[The Body of the Text: `<listPlace>`](the-body-of-the-text-listplace)
+
+[`<place>`](#place)
+
+[`<bibl>`](#bibl)
+
+[`<placeName>`](#placename)
+
+[`<@xml:lang>`](#xmllang)
+
+[`<@source>`](#source)
+
+[Normalizations](#normalizations)
+
+[`<desc>`](#desc)
+
+[`<location>`](#location)
+
+[`<event>` (optional)](#event-optional)
+
+[Attestations using `<event>` (optional)](#attestations-using-event-optional)
+
+[Duration of place using `<state>`](#duration-of-place-using-state)
+
+[Confessions using `<state type=“confession”>` (optional)](#confessions-using-state-typeconfession-optional)
+
+[Erroneous Names using `<note>` (optional)](#erroneous-names-using-note-optional)
+
+[Erroneous and uncertain assertions using `<note>` (optional)](#erroneous-and-uncertain-assertions-using-note-optional)
+
+[Disambiguation using `<note>` (optional)](#disambiguation-using-note-optional)
+
+[`<idno>`](#idno)
+
+[Relationships using `<relation>`](#relationships-using-relation)
+
 # Overview
 _The Syriac Gazetteer_ is a geographical reference work of [Syriaca.org](http://www.syriaca.org/) for places relevant to Syriac studies. For each place there is a brief description; other, optional, features include Events and Attestations. Each place record is encapsulated in a `<place>` element within a `<listPlace>` element within the `<body>` of a TEI document.  The majority of the content of the `<teiHeader>` will be standard across all places, but some elements will be specific to this place or this TEI file.  The structure of every TEI file for Syriaca.org places should look as follows, with the parts relevant to individual places indicated by ellipses [...].
 
@@ -248,7 +309,7 @@ Finally, the date of the record indicates its most recent modification, giving t
 </publicationStmt>
 ```
 
-### `sourceDesc`
+### `<sourceDesc>`
 The `<sourceDesc>` element is also a mandatory component of the `<fileDesc>` element.  Its purpose is to indicate the source of the text which is encoded in this file, for library cataloging among other uses.  For _The Gazetteer_, which is not marking up text from a source, the option of indicating that this TEI is “born digital,” should be used:
 
 ```
@@ -370,10 +431,13 @@ Within the `<listPlace>` element within the `<body>` element of the `<text>` ele
 
 Within each `<place>` element will be:
 1. a series of `<placeName>` elements
-2.  one or more `<desc>` description elements
+2. one or more `<desc>` description elements
 3. zero or more `<location>` elements
-4. one or more `<idno>` elements
-5. one or more `<bibl>` elements
+4. zero or more `<event` elements
+5. zero or more `state>` elements
+6. zero or more `<note>` elements
+7. one or more `<idno>` elements
+8. one or more `<bibl>` elements
 
 Each category of elements will be described in order with the exception of the `<bibl>` elements, which will be discussed first so that they can be referenced by other elements.
 
