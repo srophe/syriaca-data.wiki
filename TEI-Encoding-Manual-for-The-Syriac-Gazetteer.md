@@ -531,7 +531,7 @@ eastward from
 </location>
 ```
 
-	The direction indicator “eastward from” can be encapsulated in an `<offset>` element, giving the final location encoding:
+The direction indicator “eastward from” can be encapsulated in an `<offset>` element, giving the final location encoding:
 
 ```
 <location type="relative" source="#bib78-2">
