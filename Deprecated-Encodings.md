@@ -49,8 +49,31 @@ A single change which affected multiple XML elements can include space-separated
 </change>
 ```
 ## `event/label`
-Previously an event could optionally be labeled using a `<label>` element, this was not used and is now deprecated in favor of `<desc>`.
+Previously an event could optionally be labeled using a `<label>` or `<desc>` element, this was not used and is now deprecated in favor of `<p>`.
+
+```
+<event notBefore="0079" notAfter="0116">
+	<desc xml:lang="en">Changed course to run between Kokhe and
+	Ctesiphon rather than between Kokhe and Seleucia</desc>
+</event>
+```
+
+On the other hand, the council of Chalcedon ran from Oct. 8 to Nov. 1, 451, so an `<event>` within the `<place>` for Chalcedon could read as follows:
+
+```
+<event from="0451-10-08" to="0451-11-01">
+		<desc xml:lang="en">Site of Ecumenical Council</desc>
+</event>
+```
+
+If the event took place before the common era, a negative sign should precede the four-digit year (e.g. “-0304” for 304 BCE).  For example, according to GEDSH, in 304 BCE the Macedonian general turned Mesopotamian ruler Seleucus I Nicator renamed the city of Urhoy “Edessa” after a Macedonian city of that name.  This event could be encoded:
+
+```
+<event when="-0304" source="#bib78-1">
+	<desc xml:lang="en">Renamed Edessa by Seleucus I Nicator.</desc>
+</event>
 
 Example: For name attestations, the contents of the `<event>` element should simply be ``<label>Attestation of name {placeName} in {Author}, {title-of-work}</label>``.  For confession attestations, the contents of the `<event>` element could similarly be ``<label>Attestation of confession {name} in {Author}, {title-of-work}</label>``.  Alternately the `<label>` element could provide more precise indication of what exactly is attested, which we are taking as evidence for a religious community.  For example, ``<label>Attestation of Chalcedonian author in Edessa according to the Chronicle of Edessa.</label>`` might be linked to the confession “Melkite.”  While this content is redundant and not machine-readable, it will facilitate human proofreading.
+
 
 
