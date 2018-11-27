@@ -634,7 +634,7 @@ Both the `<region>` and `<settlement>` elements in this `<location>` element can
 ```
 
 ### `<event>` (optional)
-The `<event>` element is used to indicate events which happened to a place, such as being founded, being destroyed, or anything else.  The event can be described using a `<desc>` element, within the `<event>` element.  The date of the event can be indicated by attributes (@when, @notBefore, @notAfter, @from, @to, all of which take arguments in yyyy-mm-dd format, according to the W3C [XML Schema Part 2: Datatypes Second Edition](https://www.w3.org/TR/xmlschema-2/#dateTime)).  As with other assertions in the place record, the source of this information must be given by including in a @source attribute a pointer to a `<bibl>` element later in the `<place>` element.
+The `<event>` element is used to indicate events which happened to a place, such as being founded, being destroyed, or anything else.  The event can be described using a `<p>` element, within the `<event>` element.  The date of the event can be indicated by attributes (@when, @notBefore, @notAfter, @from, @to, all of which take arguments in yyyy-mm-dd format, according to the W3C [XML Schema Part 2: Datatypes Second Edition](https://www.w3.org/TR/xmlschema-2/#dateTime)).  As with other assertions in the place record, the source of this information must be given by including in a @source attribute a pointer to a `<bibl>` element later in the `<place>` element.
 
 For example, the flood of the river Daysan which destroyed part of Edessa in 201 CE could be represented by the following `<event>` element:
 
@@ -649,8 +649,8 @@ When specifying the date, @when is a simple date.  If the precise date of the ev
 
 ```
 <event notBefore="0079" notAfter="0116">
-	<desc xml:lang="en">Changed course to run between Kokhe and
-	Ctesiphon rather than between Kokhe and Seleucia</desc>
+	<p xml:lang="en">Changed course to run between Kokhe and
+	Ctesiphon rather than between Kokhe and Seleucia</p>
 </event>
 ```
 
@@ -658,7 +658,7 @@ On the other hand, the council of Chalcedon ran from Oct. 8 to Nov. 1, 451, so a
 
 ```
 <event from="0451-10-08" to="0451-11-01">
-		<desc xml:lang="en">Site of Ecumenical Council</desc>
+		<p xml:lang="en">Site of Ecumenical Council</p>
 </event>
 ```
 
@@ -666,7 +666,7 @@ If the event took place before the common era, a negative sign should precede th
 
 ```
 <event when="-0304" source="#bib78-1">
-	<desc xml:lang="en">Renamed Edessa by Seleucus I Nicator.</desc>
+	<p xml:lang="en">Renamed Edessa by Seleucus I Nicator.</p>
 </event>
 ```
 ### Attestations using `<event>` (optional)
