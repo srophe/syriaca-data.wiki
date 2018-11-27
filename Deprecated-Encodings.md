@@ -48,3 +48,5 @@ A single change which affected multiple XML elements can include space-separated
 	FIXED: typos in <gi>title</gi> entries within <gi>bibl</gi> elements
 </change>
 ```
+## `event/label`
+Previously an event could optionally be labeled using a `<label>` element, this was not used and is now deprecated in favor of `<desc>`.
