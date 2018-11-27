@@ -1,7 +1,7 @@
-#Archive of Deprecated Encodings
+# Archive of Deprecated Encodings
 This wiki documents previous TEI encoding practices adopted by Syriaca.org which were subsequently deprecated and (hopefully!) purged from the data. These encoding rules are archived here to assist with understanding or transforming old versions of the Syriaca.org data set.
 
-#Deprecated Encodings from the TEI Encoding Manual for The Syriac Gazetteer
+# Deprecated Encodings from the TEI Encoding Manual for The Syriac Gazetteer
 
 ## `<revisionDesc>`
 The `<change>` element was previously allowed an optional @target attribute can point to the @xml:id of the particular entry modified. A fictional `<revisionDesc>` for Edessa might look as follows:
