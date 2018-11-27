@@ -3,7 +3,7 @@ This wiki documents previous TEI encoding practices adopted by Syriaca.org which
 
 # Deprecated Encodings from the TEI Encoding Manual for The Syriac Gazetteer
 
-## `<revisionDesc>`
+## `<revisionDesc> <change> @target`
 The `<change>` element was previously allowed an optional @target attribute can point to the @xml:id of the particular entry modified. A fictional `<revisionDesc>` for Edessa might look as follows:
 
 ```
