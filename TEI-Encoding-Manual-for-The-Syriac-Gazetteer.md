@@ -354,15 +354,15 @@ The class declaration contains one or more taxonomies defining any classificator
 ```
 
 ## `<revisionDesc>`
-After the `<fileDesc>` element, the final part of the TEI header is the `<revisionDesc>` element, which is used to include a detailed log of which changes have been made to this file, when, and by whom.  Each revision is encapsulated in a `<change>` element, ordered from newest to oldest.  The `<change>` element takes attributes @when and @who which indicate the date of the change and the person who made the change.  The value of @when is a date in “yyyy-mm-dd” format, whereas @who will have the value of an @xml:id attribute from “http://syriaca.org/editors.xml” - the list of editors.  An optional @n attribute whose value is a version number can indicate that this change advanced the version number (given in the `<editionStmt>` within the `<fileDesc>` element).  An optional @target attribute can point to the @xml:id of the particular entry modified.  The contents of the `<change>` element describe the revision that was made.  While there are no TEI requirements for the content, Syriaca.org could adopt a controlled vocabulary of what was done to the modified entry.  A fictional `<revisionDesc>` for Edessa might look as follows:
+After the `<fileDesc>` element, the final part of the TEI header is the `<revisionDesc>` element, which is used to include a detailed log of which changes have been made to this file, when, and by whom.  Each revision is encapsulated in a `<change>` element, ordered from newest to oldest.  The `<change>` element takes attributes @when and @who which indicate the date of the change and the person who made the change.  The value of @when is a date in “yyyy-mm-dd” format, whereas @who will have the value of an @xml:id attribute from “http://syriaca.org/editors.xml” - the list of editors.  An optional @n attribute whose value is a version number can indicate that this change advanced the version number (given in the `<editionStmt>` within the `<fileDesc>` element).  The contents of the `<change>` element describe the revision that was made.  While there are no TEI requirements for the content, Syriaca.org could adopt a controlled vocabulary of what was done to the modified entry.  A fictional `<revisionDesc>` for Edessa might look as follows:
 
 ```
 <revisionDesc>
    	<change when="2013-04-15" who="http://syriaca.org/editors.xml#ngibson"
-		n="1.1" target="#ng">
+		n="1.1">
 ADDED: Pleiades coordinates</change>
    	<change when="2013-04-01"
-		 who="http://syriaca.org/editors.xml#dmichelson" target="#dam">
+		 who="http://syriaca.org/editors.xml#dmichelson">
 FIXED: Ufra to Urfa</change>
    	<change when="2013-03-16" who="http://syriaca.org/editors.xml#tcarlson"
 		 n="1.0">
@@ -373,30 +373,6 @@ ADDED: teiHeader/revisionDesc</change>
 		 n="0.1">
 CREATED: place</change>
 </revisionDesc>
-```
-
-In this example, later in the document the `<place>` element would contain the following elements with the @xml:id attributes pointed to here:
-
-```
-<place>
-	<!-- … -->
-	<placeName xml:id="dam" xml:lang="en" source="#bib78-1">Urfa</placeName>
-	<!-- … -->
-	<location xml:id="ng" type="gps"
-		 source="http://pleiades.stoa.org/places/658457/dare-location">
-   		<geo>37.14863 38.786696</geo>
-   	 </location>
-	<!-- … -->
-</place>
-```
-
-A single change which affected multiple XML elements can include space-separated pointers to multiple @xml:id attributes.  For example:
-
-```
-<change when="2013-03-16" who="http://syriaca.org/editors.xml#tcarlson" 
-		target="#tac1 #tac2 #tac3">
-	FIXED: typos in <gi>title</gi> entries within <gi>bibl</gi> elements
-</change>
 ```
 
 ## Planned Revisions using `<change type=”planned”>` (optional)
