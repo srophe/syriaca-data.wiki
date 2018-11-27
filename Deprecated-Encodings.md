@@ -1,0 +1,50 @@
+#Archive of Deprecated Encodings
+This wiki documents previous TEI encoding practices adopted by Syriaca.org which were subsequently deprecated and (hopefully!) purged from the data. These encoding rules are archived here to assist with understanding or transforming old versions of the Syriaca.org data set.
+
+#Deprecated Encodings from the TEI Encoding Manual for The Syriac Gazetteer
+
+## `<revisionDesc>`
+The `<change>` element was previously allowed an optional @target attribute can point to the @xml:id of the particular entry modified. A fictional `<revisionDesc>` for Edessa might look as follows:
+
+```
+<revisionDesc>
+   	<change when="2013-04-15" who="http://syriaca.org/editors.xml#ngibson"
+		n="1.1" target="#ng">
+ADDED: Pleiades coordinates</change>
+   	<change when="2013-04-01"
+		 who="http://syriaca.org/editors.xml#dmichelson" target="#dam">
+FIXED: Ufra to Urfa</change>
+   	<change when="2013-03-16" who="http://syriaca.org/editors.xml#tcarlson"
+		 n="1.0">
+ADDED: teiHeader/revisionDesc</change>
+   	<change when="2013-03-15" who="http://syriaca.org/editors.xml#tcarlson">
+		ADDED: teiHeader</change>
+   	<change when="2013-03-01" who="http://syriaca.org/editors.xml#tcarlson"
+		 n="0.1">
+CREATED: place</change>
+</revisionDesc>
+```
+
+In this example, later in the document the `<place>` element would contain the following elements with the @xml:id attributes pointed to here:
+
+```
+<place>
+	<!-- … -->
+	<placeName xml:id="dam" xml:lang="en" source="#bib78-1">Urfa</placeName>
+	<!-- … -->
+	<location xml:id="ng" type="gps"
+		 source="http://pleiades.stoa.org/places/658457/dare-location">
+   		<geo>37.14863 38.786696</geo>
+   	 </location>
+	<!-- … -->
+</place>
+```
+
+A single change which affected multiple XML elements can include space-separated pointers to multiple @xml:id attributes.  For example:
+
+```
+<change when="2013-03-16" who="http://syriaca.org/editors.xml#tcarlson" 
+		target="#tac1 #tac2 #tac3">
+	FIXED: typos in <gi>title</gi> entries within <gi>bibl</gi> elements
+</change>
+```
