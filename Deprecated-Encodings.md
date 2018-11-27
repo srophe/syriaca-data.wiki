@@ -50,3 +50,7 @@ A single change which affected multiple XML elements can include space-separated
 ```
 ## `event/label`
 Previously an event could optionally be labeled using a `<label>` element, this was not used and is now deprecated in favor of `<desc>`.
+
+Example: For name attestations, the contents of the `<event>` element should simply be ``<label>Attestation of name {placeName} in {Author}, {title-of-work}</label>``.  For confession attestations, the contents of the `<event>` element could similarly be ``<label>Attestation of confession {name} in {Author}, {title-of-work}</label>``.  Alternately the `<label>` element could provide more precise indication of what exactly is attested, which we are taking as evidence for a religious community.  For example, ``<label>Attestation of Chalcedonian author in Edessa according to the Chronicle of Edessa.</label>`` might be linked to the confession “Melkite.”  While this content is redundant and not machine-readable, it will facilitate human proofreading.
+
+
