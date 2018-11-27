@@ -73,6 +73,7 @@ If the event took place before the common era, a negative sign should precede th
 	<desc xml:lang="en">Renamed Edessa by Seleucus I Nicator.</desc>
 </event>
 
+```
 Example: For name attestations, the contents of the `<event>` element should simply be ``<label>Attestation of name {placeName} in {Author}, {title-of-work}</label>``.  For confession attestations, the contents of the `<event>` element could similarly be ``<label>Attestation of confession {name} in {Author}, {title-of-work}</label>``.  Alternately the `<label>` element could provide more precise indication of what exactly is attested, which we are taking as evidence for a religious community.  For example, ``<label>Attestation of Chalcedonian author in Edessa according to the Chronicle of Edessa.</label>`` might be linked to the confession “Melkite.”  While this content is redundant and not machine-readable, it will facilitate human proofreading.
 
 
