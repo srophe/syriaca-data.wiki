@@ -634,7 +634,7 @@ Both the `<region>` and `<settlement>` elements in this `<location>` element can
 ```
 
 ### `<event>` (optional)
-The `<event>` element is used to indicate events which happened to a place, such as being founded, being destroyed, or anything else.  The event can be labeled using a `<label>` element, or described using a `<desc>` element, within the `<event>` element.  The date of the event can be indicated by attributes (@when, @notBefore, @notAfter, @from, @to, all of which take arguments in yyyy-mm-dd format, according to the W3C [XML Schema Part 2: Datatypes Second Edition](https://www.w3.org/TR/xmlschema-2/#dateTime)).  As with other assertions in the place record, the source of this information must be given by including in a @source attribute a pointer to a `<bibl>` element later in the `<place>` element.
+The `<event>` element is used to indicate events which happened to a place, such as being founded, being destroyed, or anything else.  The event can be described using a `<desc>` element, within the `<event>` element.  The date of the event can be indicated by attributes (@when, @notBefore, @notAfter, @from, @to, all of which take arguments in yyyy-mm-dd format, according to the W3C [XML Schema Part 2: Datatypes Second Edition](https://www.w3.org/TR/xmlschema-2/#dateTime)).  As with other assertions in the place record, the source of this information must be given by including in a @source attribute a pointer to a `<bibl>` element later in the `<place>` element.
 
 For example, the flood of the river Daysan which destroyed part of Edessa in 201 CE could be represented by the following `<event>` element:
 
