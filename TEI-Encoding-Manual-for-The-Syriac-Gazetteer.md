@@ -439,7 +439,7 @@ If a page number is included in the citation, it is contained in a `<citedRange>
 </bibl>
 ```
 
-Once the Syriaca.org bibliographic system is working, this information will be sufficient to generate complete footnotes for every assertion of the XML.  It is, however, opaque to human readers which entity is cited in this `<bibl>` entry without consulting the list of Syriaca.org bibl URIs.  To aid human readability, therefore, and as a temporary measure to aid with generating a human readable bibliography, a `<title>` element is added to each <bibl> with an @xml:lang attribute indicating the language of the title.  Thus the previous two examples of `<bibl>` usage in the record for Edessa would be completed as follows:
+As long as a `<ptr target>` with a Syriaca.org URI "http://syriaca.org/bibl/3" is present, such a short citation is sufficient to allow the Srophé app to generate complete footnotes for every assertion of the XML based on the TEI record in the bibliography module[http://syriaca.org/bibl/index.html], eg. http://syriaca.org/bibl/3/tei.  This short citation is, however, opaque to human editors of the XML place record.  To aid human readability, therefore, we recommend that each record add a `<title>` element to each <bibl> with an @xml:lang attribute indicating the language of the title.  Thus the previous two examples of `<bibl>` usage in the record for Edessa would be completed as follows:
 
 ```
 <bibl xml:id="bib78-1">
