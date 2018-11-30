@@ -725,7 +725,7 @@ The interpretation of this element varies with the type of place.  A settlement,
 For another example, Barsoum says that Mor Behnam Hermitage (place/658) was inhabited until the beginnings of the 17th century, which I have interpreted to mean it was abandoned by 1625:
 
 ```
-<state type="existence" to="1600">
+<state type="existence" to="1625">
 	<precision match="@to" notAfter="1625"/>
 </state>
 ```
