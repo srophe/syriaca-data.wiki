@@ -787,23 +787,43 @@ Such names are visually marked in the html display of the place record, taken ou
 Sometimes it is necessary to report in a place record information which is either known to be incorrect or which is contested.  In these cases it is good to signal this information with a `<note>` element before the `<idno>` element(s).  The content of the `<note>` is the description of the problematic assertion, using as non-combative a formulation as possible and avoiding naming living scholars who might be offended.  The `<note>` can have @type=“incerta” if it is reporting scholarly uncertainty or disagreement about an assertion, or @type=”corrigenda” for typographical errors or other equally mechanistic problems which can be easily fixed.  The @type=”errata” should only be used for `<note>` elements if there is a clear and undisputed error whose solution is not obvious.  Consider the examples below, drawn from different places:
 
 ```
-<note type="incerta">GEDSH article identifies its river as the <placeName ref="http://syriaca.org/place/43">Balikh</placeName>, but the identification is contested.</note>
+<note type="incerta">
+     GEDSH article identifies its river as the 
+     <placeName ref="http://syriaca.org/place/43">Balikh</placeName>,
+     but the identification is contested.
+</note>
 ```
 
 ```
-<note type="corrigenda">In Dolabani's translation of Barsoum's description ܡܕܝܰܢܬܐ should read ܡܕܺܝܢܬܐ.</note>
+<note type="corrigenda">
+     In Dolabani's translation of Barsoum's description ܡܕܝܰܢܬܐ should read ܡܕܺܝܢܬܐ.
+</note>
 ```
 
 ```
-<note type="corrigenda">GEDSH Map II displays the location too far to the south, east of <placeName ref="http://syriaca.org/place/91">Ḥama</placeName> rather than west of <placeName ref="http://syriaca.org/place/18">Aleppo</placeName>.</note>
+<note type="corrigenda">
+     GEDSH Map II displays the location too far to the south, east of 
+     <placeName ref="http://syriaca.org/place/91">Ḥama</placeName> 
+     rather than west of <placeName ref="http://syriaca.org/place/18">
+     Aleppo</placeName>.
+</note>
 ```
 
 ```
-<note type="corrigenda">Moosa's English translation of Barsoum's description was incorrectly published under the headword "Samosata," while his description under the headword "Arsamosata" in fact describes the village <placeName ref="http://syriaca.org/place/442">Kaʿbiya</placeName>.</note>
+<note type="corrigenda">
+     Moosa's English translation of Barsoum's description was incorrectly 
+     published under the headword "Samosata," while his description under 
+     the headword "Arsamosata" in fact describes the village 
+     <placeName ref="http://syriaca.org/place/442">Kaʿbiya</placeName>.
+</note>
 ```
 
 ```
-<note type="errata">Barsoum's description erroneously merges the information for this location with that of the other <placeName ref="http://syriaca.org/place/571">Mor Bosus</placeName>, which is located between Apamea and Ḥomṣ.</note>
+<note type="errata">
+     Barsoum's description erroneously merges the information for this 
+     location with that of the other <placeName ref="http://syriaca.org/place/571">
+     Mor Bosus</placeName>, which is located between Apamea and Ḥomṣ.
+</note>
 ```
 
 ### Disambiguation using `<note>` (optional)
@@ -837,7 +857,7 @@ Relationships between places or between places and other entities can be represe
 The `<relation>` element is very general.  It has a mandatory @name attribute whose value is the relationship (it can be thought of as the “verb” in the sentence, but it is not allowed to contain any spaces).  If the relationship is mutual, then pointers to the entities among which this relationship holds are given as space separated values in a @mutual attribute, as follows:
 
 ```
- <relation name="share-a-name" mutual="#place-10  http://syriaca.org/place/995"/>
+<relation name="share-a-name" mutual="#place-10  http://syriaca.org/place/995"/>
 ```
 
 Otherwise, if there is a subject and object in this relationship, pointer(s) to the subject(s) are given as space separated values in the @active attribute and pointer(s) to the object(s) are given in the @passive attribute.  These pointers can be URIs for the entity in question, or pointers to @xml:id values from elsewhere in this document.  Finally, a human-readable sentence describing the relationship, which is useful for proofreading and for having something to display to other humans, can be encapsulated in a `<desc>` child element with the language specified by an @xml:lang.
