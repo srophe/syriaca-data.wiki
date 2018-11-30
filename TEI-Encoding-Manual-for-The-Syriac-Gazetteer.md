@@ -848,7 +848,9 @@ The five URIs of Edessa (one from Syriaca.org, one from Pleiades, two different 
 <idno type="URI">http://pleiades.stoa.org/places/658457</idno>
 <idno type="URI">http://en.wikipedia.org/wiki/Edessa</idno>
 <idno type="URI">http://en.wikipedia.org/wiki/Şanlıurfa</idno>
-<idno type="URI">http://www.csc.org.il/db/browse.aspx?db=SB&amp;sL=E&amp;sK=Edessa&amp;sT=keywords</idno>
+<idno type="URI">
+     http://www.csc.org.il/db/browse.aspx?db=SB&amp;sL=E&amp;sK=Edessa&amp;sT=keywords
+</idno>
 ```
 
 ## Relationships using `<relation>`
