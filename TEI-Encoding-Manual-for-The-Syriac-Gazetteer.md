@@ -892,7 +892,7 @@ On the other hand, because the relation is the same, these two `<relation>` elem
 </relation>
 ```
 
-Note that the @name of the <relation> does not experience inflection to reflect the plural subject.
+Note that the value of the @name attribute on the <relation> element does not experience inflection to reflect the plural subject, i.e. the multiple values of the @active attribute.
 
 Example 2: in the TEI document describing Edessa, the relationship that Ephrem (http://syriaca.org/person/13) resided in Edessa might be represented as follows:
 
