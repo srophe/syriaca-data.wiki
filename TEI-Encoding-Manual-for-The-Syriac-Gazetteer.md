@@ -644,7 +644,7 @@ For example, the flood of the river Daysan which destroyed part of Edessa in 201
           Flood of the river
           <placeName ref="http://syriaca.org/place/191">Daiṣan</placeName>
           destroyed part of city.
-<     /p>
+     </p>
 </event>
 ```
 
