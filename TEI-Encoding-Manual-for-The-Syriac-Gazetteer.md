@@ -640,11 +640,11 @@ For example, the flood of the river Daysan which destroyed part of Edessa in 201
 
 ```
 <event when="0201" source="#bib78-1">
-<p xml:lang="en">
-Flood of the river
-<placeName ref="http://syriaca.org/place/191">Daiṣan</placeName>
-destroyed part of city.
-</p>
+     <p xml:lang="en">
+          Flood of the river
+          <placeName ref="http://syriaca.org/place/191">Daiṣan</placeName>
+          destroyed part of city.
+<     /p>
 </event>
 ```
 
