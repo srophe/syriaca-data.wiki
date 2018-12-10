@@ -3,7 +3,7 @@
 
 [The TEI Header](#the-tei-header)
 
-[`<fileDesc>`](filedesc)
+[`<fileDesc>`](#filedesc)
 
 [`<titleStmt>`](#titlestmt)
 
