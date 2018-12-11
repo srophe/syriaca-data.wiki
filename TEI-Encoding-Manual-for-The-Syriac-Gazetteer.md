@@ -751,6 +751,8 @@ For a third example, Karka d-Ledan (place/656) was a diocese of the Church of th
 
 As a final example, the Tigris (place/202), as a natural feature, `<state type=”existence”/>` without any temporal attributes, because it is presumed to have always existed throughout recorded history.
 
+**Note:** This use of the `<precision>` element was added to the TEI guidelines by the TEI consortium at the request of Syriaca.org for the specific use cases described above. Additional documentation can be found (as of 2018) at [TEI Feature Request #519](https://sourceforge.net/p/tei/feature-requests/519/) and [The TEI-L discussion list](https://listserv.brown.edu/archives/cgi-bin/wa?A2=tei-l;fc2bf4f.1307).
+
 ### Confessions using `<state type=“confession”>` (optional)
 Some places, such as churches or monasteries, have declared religious identities.  Other places, such as cities, may be home to representatives of multiple different religions.  Still other places, such as rivers or mountains, have no particular confessional identity in themselves, although they may be venerated particularly by adherents to one or more religions.
 
