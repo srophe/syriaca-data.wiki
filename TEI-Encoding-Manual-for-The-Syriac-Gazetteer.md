@@ -710,20 +710,27 @@ The attestation event could be indicated as follows:
 Note the `<link>` element within the `<event>`, which points to the `<placeName>`.
 
 ### Duration of place using `<state>`
-In order to permit users to search for places by centuries, each place should have at least one `<state>` element whose @type attribute has the value “existence”, with temporal attributes (@from, @to) indicating what we know of this place’s period of existence.  The value of these attributes needs to be a four-digit year (e.g. 0033 for 33), preceded by a ‘-’ if BCE, and optionally allowing month and day information to be appended in “-mm-dd” format.  In the many cases where the precise beginning or ending dates are not known, the range of possible beginning dates or ending dates can be given within a `<precision>` element within the `<state>`.  This precision element will have a @match attribute whose value is either “@from” or “@to” (depending on whether the beginning or ending date is uncertain), and will use @notBefore to indicate the _terminus post quem_ and @notAfter to indicate the _terminus ante quem_ of the range of uncertainty.  If, as is not uncommon, both the beginning and the end of the place’s existence are uncertain, these uncertainties should be represented by separate `<precision>` elements.  When a `<precision>` element is used, the value of the @from or @to elements on the parent `<state>` should be within the range specified by the `<precision>` element, but are not otherwise meaningful.
-
-For example, the Dayro d-Mor Abay (place/70) is a monastery in Ṭur ʿAbdin which, according to Barsoum, had disappeared by 1700.  We do not know when it ceased to exist other than this _terminus ante quem_.  We also do not know when the monastery was founded, but as an implausibly early _terminus post quem_, it cannot have been founded before 300.  This information could be represented as follows (note the arbitrary @from and @to values):
+In order to permit users to search for places by centuries, each place should have at least one `<state>` element whose @type attribute has the value “existence”, with temporal attributes (@from, @to) indicating what we know of this place’s period of existence.  The value of these attributes needs to be a four-digit year (e.g. 0033 for 33), preceded by a ‘-’ if BCE, and optionally allowing month and day information to be appended in “-mm-dd” format.  
 
 ```
-<state type="existence" from="0700" to="1200">
-	<precision match="@from" notBefore="0300"/>
-	<precision match="@to" notAfter="1700"/>
+<state type="existence" from="0270" to="0694">
 </state>
 ```
 
-The interpretation of this element varies with the type of place.  A settlement, (city) quarter, or fortification “exists” when it is occupied by a population, not when its ruins are dug up by archaeologists.  A church, monastery, or building “exists” when it is functioning as such, not when its ruins are all that remain, although some re-purposing is permitted.  A state or a province “exists” when it is an administrative or governmental unit, while a region “exists” in those periods in which it is considered a culturally recognizable geographic marker.  If the period of “existence” continues to the present, it does not need a @to attribute.
+In the many cases where the precise beginning or ending dates are not known, the range of possible beginning dates or ending dates can be given within a `<precision>` element within the `<state>`.  This precision element will have a @match attribute whose value is either “@from” or “@to” or both (depending on whether the beginning or ending date is uncertain). This precision element can take @notBefore to indicate the _terminus post quem_ and @notAfter to indicate the _terminus ante quem_ of the range of uncertainty.  If, as is not uncommon, **both** the beginning and the end of the place’s existence are uncertain, these uncertainties should be represented by separate `<precision>` elements.  When a `<precision>` element is used, the value of the @from or @to elements on the parent `<state>` should be within the range specified by the `<precision>` element.
 
-For another example, Barsoum says that Mor Behnam Hermitage (place/658) was inhabited until the beginnings of the 17th century, which I have interpreted to mean it was abandoned by 1625:
+For example, Kashkar ([place/111](http://syriaca.org/place/111.html)) is an ancient town in southern Iraq which disappeared sometime after 694 and is documented as abandoned by 1200.  We do not know when it ceased to exist other than this _terminus ante quem_.  We also do not know when the town was founded, but it was in existence by 270.  This information could be represented as follows (note that the @from and @to values are thus imprecise):
+
+```
+<state type="existence" from="0270" to="0694">
+<precision match="@from" notAfter="0270"/>
+<precision match="@to" notAfter="1200" notBefore="0694"/>
+</state>
+```
+
+The interpretation of this element varies with the type of place.  A settlement, (city) quarter, or fortification “exists” when it is inhabited, i.e. occupied by a population, not when its ruins are dug up by archaeologists.  A church, monastery, or building “exists” when it is functioning as such, not when its ruins are all that remain, although some re-purposing is permitted.  A state or a province “exists” when it is an administrative or governmental unit, while a region “exists” in those periods in which it is considered a culturally recognizable geographic marker.  If the period of “existence” continues to the present, it does not need a @to attribute.
+
+For another example, Barsoum says that Mor Behnam Hermitage (place/658) was inhabited until the beginnings of the 17th century, which we have interpreted to mean it was abandoned by 1625:
 
 ```
 <state type="existence" to="1625">
