@@ -340,8 +340,8 @@ http://syriaca.org/documentation</ref>.</p>
 ```
 
 ### `<classDesc>`
-The class declaration contains one or more taxonomies defining any classificatory codes used elsewhere in the text. There are various tags which Syriaca.org uses to mark elements for a variety of purposes.   Syriaca.org’s preferred name forms are tagged with “syriaca-headword”, for example.  These tags are represented by `<category>` elements within a `<taxonomy>` element within a `<classDecl>` element after the `<editorialDecl>` element within the `<encodingDesc>`.  Each `<category>` has an @xml:id attribute whose value is the tag.  Within the `<category>` element is a `<catDesc>` element which contains a brief prose description of the category’s purpose.
-	For example, the encoding of “syriaca-headword” might look as follows:
+The class declaration contains one or more taxonomies defining any classificatory codes used elsewhere in the text. There are various tags which Syriaca.org uses to mark elements for a variety of purposes.   Syriaca.org’s preferred name forms are tagged with "syriaca-headword", for example.  These tags are represented by `<category>` elements within a `<taxonomy>` element within a `<classDecl>` element after the `<editorialDecl>` element within the `<encodingDesc>`.  Each `<category>` has an @xml:id attribute whose value is the tag.  Within the `<category>` element is a `<catDesc>` element which contains a brief prose description of the category’s purpose.
+	For example, the encoding of "syriaca-headword" might look as follows:
 
 ```
 <classDecl>
