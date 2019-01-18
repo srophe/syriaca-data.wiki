@@ -688,7 +688,7 @@ For a real example, the place Nisibis (place/142) was sometimes known by the nam
 The `<bibl>` element for this edition of Abdisho’s Memra on Ecclesiastical Authors might look like this:
 
 ```
-<bibl xml:id="bibl142-6">
+<bibl xml:id="bib142-6">
 	<title xml:lang="syr-Syrn">
 	ܟܬܵܒܵܐ ܕܡܸܬܩܪܸܐ ܡܪܓܢܝܬܐ ܕܥܲܠ ܫܪܵܪܵܐ ܕܲܟܪܸܣܛܝܵܢܘܼܬܵܐ</title>
 	<ptr target="http://syriaca.org/bibl/6"/>
