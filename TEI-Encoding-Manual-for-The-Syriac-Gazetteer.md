@@ -290,7 +290,7 @@ The `<license>` element within the `<availability>` element is used to specify t
 		<ref target="http://creativecommons.org/licenses/by/3.0/"/>
 	</note>
   </p>
-</licence>
+</license>
 ```
 
 Finally, the date of the record indicates its most recent modification, giving the current date within a `<date>` element.  With the exception of the record URI, the date, and the possible inclusion of a notice regarding other copyrighted material, the `<publicationStmt>` should be identical in all Syriaca.org records.  Here is a complete example for Acre (place/14), which does not incorporate material under copyright elsewhere:
@@ -300,10 +300,10 @@ Finally, the date of the record indicates its most recent modification, giving t
 	<authority>Syriaca.org: The Syriac Reference Portal</authority>
 	<idno type="URI">http://syriaca.org/place/14/tei</idno>
 	<availability>
-		<licence target="http://creativecommons.org/licenses/by/3.0/">
+		<license target="http://creativecommons.org/licenses/by/3.0/">
 			<p>Distributed under a Creative Commons 
 			Attribution 3.0 Unported License.</p>
-		</licence>
+		</license>
 	</availability>
 	<date>2014-01-14-05:00</date>
 </publicationStmt>
