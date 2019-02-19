@@ -866,7 +866,7 @@ The five URIs of Edessa (one from Syriaca.org, one from Pleiades, two different 
 ```
 
 ## Relationships using `<relation>`
-Relationships between places or between places and other entities can be represented both by RDF triples asserting a relationship given the two URIs, or within TEI using the `<relation>` element.  The `<relation>` element cannot be contained within a `<place>` element, but may be contained within a `<listPlace>` element.  Since a TEI document’s `<body>` cannot directly contain a `<place>` element, a `<listPlace>` element will always be used as an intermediary between the `<body>` and the `<place>` elements within a document.  After the `<place>` element, a `<relation>` element may document this place’s relationship with other places or other entities.
+Relationships between places or between places and other entities can be represented both by RDF triples asserting a relationship given the two URIs, or within TEI using the `<relation>` element.  Any <relation> elements should be contained within a <listRelation> element.  The `<relation>` element cannot be contained within a `<place>` element, but may be contained within a `<listPlace>` element.  Since a TEI document’s `<body>` cannot directly contain a `<place>` element, a `<listPlace>` element will always be used as an intermediary between the `<body>` and the `<place>` elements within a document.  After the `<place>` element, a `<relation>` element may document this place’s relationship with other places or other entities.
 
 The `<relation>` element is very general.  It has a mandatory @name attribute whose value is the relationship (it can be thought of as the "verb" in the sentence, but it is not allowed to contain any spaces).  If the relationship is mutual, then pointers to the entities among which this relationship holds are given as space separated values in a @mutual attribute, as follows:
 
@@ -879,6 +879,7 @@ Otherwise, if there is a subject and object in this relationship, pointer(s) to 
 Example 1: according to GEDSH Map 1, Edessa was within the Roman province of Osrhoene (http://syriaca.org/place/145), within the Roman Empire (http://syriaca.org/place/166).  These relationships could be encoded as follows, in the file 78.xml, which identifies Edessa by the @xml:id "place-78":
 
 ```
+<listRelation>
 <relation name="contains" 
 		active="http://syriaca.org/place/145" 
 		passive="#place-78"
@@ -891,6 +892,7 @@ Example 1: according to GEDSH Map 1, Edessa was within the Roman province of Osr
 		source="#bib78-1">
        <desc xml:lang="en">Another place contains this place.</desc>
 </relation>
+</listRelation>
 ```
 
 On the other hand, because the relation is the same, these two `<relation>` elements could be condensed as follows:
