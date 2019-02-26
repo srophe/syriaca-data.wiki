@@ -430,7 +430,7 @@ Contained within the `<bibl>` element is a `<ptr>` element whose @target attribu
 </bibl>
 ```
 
-If a page number is included in the citation, it is contained in a `<citedRange>` element whose @unit attribute has the value "pp".  If the third `<bibl>` element in the place record for Edessa represents a reference to page 556 of the Syriac translation of Afram Barsoum’s Scattered Pearls, it could be encoded like this:
+If a page number is included in the citation, it is contained in a `<citedRange>` element whose mandatory @unit attribute has the value "pp".  If the third `<bibl>` element in the place record for Edessa represents a reference to page 556 of the Syriac translation of Afram Barsoum’s Scattered Pearls, it could be encoded like this:
 
 ```
 <bibl xml:id="bib78-3">
