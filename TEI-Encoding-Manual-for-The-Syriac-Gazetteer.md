@@ -507,7 +507,9 @@ GEDSH maps presented certain names in ALL-CAPS; the capitalization of these name
 ### `<desc>`
 Each place should have a brief (1-2 line) prose description which could be used to pick this place out of a lineup of search results.  These should be encapsulated within a `<desc>` element with the @xml:id attribute set to “abstract” followed by the Syriaca.org id # (i.e. the final digits in the URI), a hyphen, and a unique numeric value.  Visualized differently, the abstract xml:id is constructed as “{abstract}{numeric value portion of the URI}-{a unique numeric value}”.  It should also have an @xml:lang attribute set to the language of this abstract. The element will look as follows:
 
-	```<desc type="abstract" xml:id="abstract78-1" xml:lang="en">```
+```
+<desc type="abstract" xml:id="abstract78-1" xml:lang="en">
+```
 
 If the abstract comes from a print source, then it should be encapsulated by a <quote> element within the <desc> element, just as for prose descriptions from Barsoum or GEDSH as described below.
 
