@@ -49,6 +49,8 @@
 
 [Confessions using `<state type="confession">` (optional)](#confessions-using-state-typeconfession-optional)
 
+[General rule for use of `<note>` element](#general-rule-for-use-of-note-element)
+
 [Erroneous Names using `<note>` (optional)](#erroneous-names-using-note-optional)
 
 [Erroneous and uncertain assertions using `<note>` (optional)](#erroneous-and-uncertain-assertions-using-note-optional)
@@ -797,6 +799,9 @@ In the above example, note that the Muslim presence in Edessa (now Şanlıurfa) 
 
 Like with duration of place in `<state type=”existence”>`, a precision element can be used to indicate when the precise beginning or ending dates of the confession are not known. This precision element will have a @match attribute whose value is either “@from” or “@to” (depending on whether the beginning or ending date is uncertain), and will use @notBefore to indicate the terminus post quem and @notAfter to indicate the terminus ante quem of the range of uncertainty.  If, as is not uncommon, both the beginning and the end of the place’s existence are uncertain, these uncertainties should be represented by separate <precision> elements.  When a <precision> element is used, the value of the @from or @to elements on the parent <state> should be within the range specified by the <precision> element, but are not otherwise meaningful.
 
+### General rule for use of <note> element
+All `<note>` elements, including those employed for the next three sections, must have an @xml:lang.
+
 ### Erroneous Names using `<note>` (optional)
 Certain names in our database are patently erroneous (e.g. ܛܘܪܳܐ ܕܩܰܐܣܒܘܢ for "Mount Qāsiyūn" [place/518] instead of ܛܘܪܳܐ ܕܩܰܐܣܝܘܢ, based on mis-reading an Arabic ba for ya).  We need to preserve these names in our data for historical reasons, so that the right place can come up as a search result if someone searches on the basis of the erroneous print resource, but we do not want to assert implicitly or explicitly that this is an "acceptable alternate" form of the name.  In order to mark the `<placeName>` element as erroneous, we create a `<note>` element with an @xml:id which is the same as the `<placeName>` @xml:id with "-deprecation" appended.  The `<note>` also has @type="deprecation".  The content of the `<note>` is then a detailed description why this name is considered problematic.  In order to link the `<note>` to the appropriate `<placeName>`, a `<link>` element is used with a @target attribute whose value is the @xml:id values for the deprecated `<placeName>` and the `<note>` separated by a space.  TEI does not allow `<note>` and `<link>` elements before `<desc>`, `<location>`, `<event>`, or `<state>` elements, so the `<note>` and `<link>` indicating the deprecation should occur immediately before the `<idno>` section.  In the event that multiple names need to be deprecated for the same reason, the same `<note>` can be linked to multiple `<placeName>` elements.
 
@@ -844,7 +849,7 @@ Sometimes it is necessary to report in a place record information which is eithe
      Mor Bosus</placeName>, which is located between Apamea and Ḥomṣ.
 </note>
 ```
-
+ 
 ### Disambiguation using `<note>` (optional)
 If the encoder knows that two place entries which otherwise looks similar (for example due to a shared unusual name) are distinct, it is useful to insert a disambiguation note asserting this fact, to prevent the two places from being erroneously merged.  It is far easier to prevent a merge of records than to undo one.  A `<note type="disambiguation">` may be inserted, preferably containing a link to the URI of the other place which is known to be different.  For example:
 
