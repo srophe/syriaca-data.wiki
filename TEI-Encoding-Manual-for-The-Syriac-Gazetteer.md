@@ -45,7 +45,7 @@
 
 [Attestations using `<event>` (optional)](#attestations-using-event-optional)
 
-[Duration of place using `<state>`] (optional) (#duration-of-place-using-state)
+[Duration of place using `<state>`] (optional)](#duration-of-place-using-state)
 
 [Confessions using `<state type="confession">` (optional)](#confessions-using-state-typeconfession-optional)
 
@@ -799,7 +799,7 @@ In the above example, note that the Muslim presence in Edessa (now Şanlıurfa) 
 
 Like with duration of place in `<state type=”existence”>`, a precision element can be used to indicate when the precise beginning or ending dates of the confession are not known. This precision element will have a @match attribute whose value is either “@from” or “@to” (depending on whether the beginning or ending date is uncertain), and will use @notBefore to indicate the terminus post quem and @notAfter to indicate the terminus ante quem of the range of uncertainty.  If, as is not uncommon, both the beginning and the end of the place’s existence are uncertain, these uncertainties should be represented by separate <precision> elements.  When a <precision> element is used, the value of the @from or @to elements on the parent <state> should be within the range specified by the <precision> element, but are not otherwise meaningful.
 
-### General rule for use of <note> element
+### General rule for use of `<note>` element
 All `<note>` elements, including those employed for the next three sections, must have an @xml:lang.
 
 ### Erroneous Names using `<note>` (optional)
