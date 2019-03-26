@@ -4,7 +4,7 @@ This wiki documents previous TEI encoding practices adopted by Syriaca.org which
 # Deprecated Encodings from the TEI Encoding Manual for The Syriac Gazetteer
 
 ## `titleStmt/principal`
-Previously, the title statement identified the principal researcher.
+Previously, the title statement identified the principal researcher. 
 
 Next the principal researcher is identified using the `<principal>` element:
 
