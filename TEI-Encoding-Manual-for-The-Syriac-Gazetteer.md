@@ -79,7 +79,6 @@ _The Syriac Gazetteer_ is a geographical reference work of [Syriaca.org](http://
 			<title level="m" xml:lang="en">The Syriac Gazetteer</title>
             		<sponsor>Syriaca.org: The Syriac Reference Portal</sponsor>
             		<funder>...</funder>
-            		<principal>David A. Michelson</principal>
             		<editor role="general" ref="...">...</editor>
 			<editor role="creator" ref="...">...</editor>
 			...
@@ -189,12 +188,6 @@ Next within the `<titleStmt>` the funding bodies are identified by use of the `<
 <funder>The International Balzan Prize Foundation</funder>
 ```
 
-Next the principal researcher is identified using the <principal> element:
-
-```
-<principal>David A. Michelson</principal>
-```
-
 The general editors for this domain of Syriaca.org are then listed in successive `<editor>` elements, each with a @role attribute with value "general" and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the general editor is the content of the `<editor>` element.  The parties responsible for the creation of the initial TEI for this entry are then listed in `<editor>` elements similarly with a @role attribute having value "creator".  Editors who modify the TEI for a place after it has been created should be listed in `<editor>` elements with @role="entry-editor".  There may be duplicates between general editors and either creators or entry editors.  So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
 
 ```
@@ -216,7 +209,6 @@ Other parties who are responsible for the creation of this TEI place record are 
      	<sponsor>Syriaca.org: The Syriac Reference Portal</sponsor>
      	<funder>The National Endowment for the Humanities</funder>
      	<funder>The International Balzan Prize Foundation</funder>
-     	<principal>David A. Michelson</principal>
      	<editor role="general" ref="http://syriaca.org/editors.xml#tcarlson">
 		Thomas A. Carlson</editor>
         <editor role="general" ref="http://syriaca.org/editors.xml#dmichelson">
