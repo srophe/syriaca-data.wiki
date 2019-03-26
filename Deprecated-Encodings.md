@@ -3,6 +3,15 @@ This wiki documents previous TEI encoding practices adopted by Syriaca.org which
 
 # Deprecated Encodings from the TEI Encoding Manual for The Syriac Gazetteer
 
+## `titleStmt/principal`
+Previously, the title statement identified the principal researcher.
+
+Next the principal researcher is identified using the `<principal>` element:
+
+```
+<principal>David A. Michelson</principal>
+```
+
 ## `revisionDesc/change/@target`
 The `<change>` element was previously allowed an optional @target attribute can point to the @xml:id of the particular entry modified. A fictional `<revisionDesc>` for Edessa might look as follows:
 
