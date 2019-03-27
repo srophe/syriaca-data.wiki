@@ -33,4 +33,8 @@ In general, approximate dates will be encoded into TEI using the @not-before and
 | 4th century | 0300 | 0400 | Full century. |
 | 4th century? | 0250 | 0450 | Question mark shows greater uncertainty. |
 | probably 4th century | 0250 | 0450 | "Probably" shows greater uncertainty. |
+| first half of 5th century | 0400 | 0450 | |
+| second half of 6th century | 0550 | 0600 |
+| probably 2nd half of 9th cent. | 0825 | 0925 | "Probably" shows greater uncertainty. |
+| mid-7th century | 0625 | 0675 | |
 
