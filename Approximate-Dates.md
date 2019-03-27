@@ -68,7 +68,7 @@ In general, approximate dates will be encoded into TEI using the @not-before and
 | 200? | 2000 | 2009 | This use of the ? can be misleading. It does _not_ mean "perhaps 200" but rather "2000-something." This usage is rare, so contributors should consult with an editor on how to encode. |
 
 # Using `origin` for Dating Manuscripts
-Use the `<origin>` element to provide the date in which a manuscript was written and, when known, the place. The element `<origDate>` can be used in combination with the @calendar attribute.
+Use the `<origin>` element (fileDesc\sourceDesc\msDesc\history\origin​) to provide the date in which a manuscript was written and, when known, the place. The element `<origDate>` can be used in combination with the @calendar attribute.
 
 ```
 <history>
@@ -116,3 +116,18 @@ Example for `<origin>`:
 
 All dates shouls be rendered in an ISO format and approximate dates should be converted to numeric values following the Syriaca.org Dates Guidelines: http://htmlpreview.github.io/?https://github.com/srophe/syriaca/blob/Edits-to-Date-Policy/dates.html
 
+# Transliteration of Syriac Dates
+
+A. Gr. 1000 would be represented as follows:
+
+```
+<date notBefore=“0688-10” notAfter=“0689-09” calendar=“Gregorian”>A.D. 688/9</date>
+<date when-custom=“1000” datingMethod=“Seleucid”>A. Gr. 1000</date>
+```
+
+And 10 June 500 A. Gr. as follows:
+
+```
+<date when="0188-06-10" calendar="Gregorian">June 10, 188 A.D.</date>
+<date when-custom="0500-06-10" datingMethod="Seleucid-SyriacMonths">A. Gr. 500, in the month Ḥazirān, on the tenth day</date>
+```
