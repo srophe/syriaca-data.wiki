@@ -67,3 +67,52 @@ In general, approximate dates will be encoded into TEI using the @not-before and
 | 1887/1890 | 1887 | 1890 | |
 | 200? | 2000 | 2009 | This use of the ? can be misleading. It does _not_ mean "perhaps 200" but rather "2000-something." This usage is rare, so contributors should consult with an editor on how to encode. |
 
+# Using `origin` for Dating Manuscripts
+Use the `<origin>` element to provide the date in which a manuscript was written and, when known, the place. The element `<origDate>` can be used in combination with the @calendar attribute.
+
+```
+<history>
+   <origin>
+      <origDate notBefore="1600" notAfter="1700" calendar="Gregorian">xviith century</origDate>
+   </origin>
+</history>
+```
+
+Valid values for @calendar are:
+1. Gregorian [=A.D.]
+2. Julian
+3. AM
+4. Hijri-shamsi
+5. Hijri-qamari [=A.H.]
+6. Coptic-EoM
+7. Alexandrian
+8. Iranian-Yazdigird
+9. Iranian-Jalali
+10. Spanish
+11. Ilahi
+12. Hindu
+13. Seleucid [=A. Gr.]
+14. unknown
+15. other
+@calendar should always be used when specific, rather than estimated, dates are mentioned.
+
+Additionally, a number of attributes are used to qualify the `<origDate>` element:
+1. @notBefore specifies the earliest possible date in standard form (yyyy-mm-dd)
+2. @notAfter specifies the latest possible date in standard form (yyyy-mm-dd)
+3. @from indicates the starting point of the period in standard form (yyyy-mm-dd)
+4. @to indicates the ending point of the period in standard form (yyyy-mm-dd)
+5. @when supplies the value of the date or time in a standard form (yyyy-mm-dd)
+
+These attributes should ALWAYS contain Gregorian dates. If a non-Gregorian date is used, these attributes should be appended with "-custom" (@notBefore-custom, @notAfter-custom, @from-custom, @to-custom, @when-custom) and the element should include the @datingMethod attribute to clarify the non-Gregorian calendar:
+
+Example for `<origin>`:
+
+```
+<origin>
+     <origDate when="0615" calendar="Gregorian">A. D. 615</origDate>
+     <origDate when-custom="0926" datingMethod="Seleucid">A. Gr. 926</origDate>
+</origin>
+```
+
+All dates shouls be rendered in an ISO format and approximate dates should be converted to numeric values following the Syriaca.org Dates Guidelines: http://htmlpreview.github.io/?https://github.com/srophe/syriaca/blob/Edits-to-Date-Policy/dates.html
+
