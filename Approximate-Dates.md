@@ -28,9 +28,9 @@ These guidelines do not apply when a more precise range for a date is known (e.g
 In general, approximate dates will be encoded into TEI using the @not-before and @not-after attributes (which corresponds to _terminus ante/post quem_). In cases where specific dates are known or where a choice of date is more appropriate than a range, the @when attribute and multiple `<date>` elements may be used.
 
 # Examples:
-| Prose Description  | Not-Before Date | Not-After Date | Notes                                    |
-| ------------------ | --------------- | -------------- | -----------------------------------------|
-| 4th century        | 	0300           | 0400           | Full century.                            |
-| 4th century?       |  0250           | 0450           | Question mark shows greater uncertainty. |
+| Prose Description | Not-Before Date | Not-After Date | Notes |
+| ------------------ | --------------- | -------------- | -------|
+| 4th century | 0300 | 0400 | Full century. |
+| 4th century? | 0250 | 0450 | Question mark shows greater uncertainty. |
 | probably 4th century | 0250 | 0450 | "Probably" shows greater uncertainty. |
 
