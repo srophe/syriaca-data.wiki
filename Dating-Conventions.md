@@ -65,7 +65,7 @@ In general, approximate dates will be encoded into TEI using the @not-before and
 | ca. 13th century | 1150 | 1350 | |
 | between the 10th and beginning of the 13th cent. | 0900 | 1225 | Quite a range! |
 | around the end of the 16th and the first decades of the 17th cent. | 1575 | 1630 | |
-| 1864/5 | 1864 | 1865 | One year or the other. _Note: This only applies to consecutive dates._ |
+| 1864/5 | 1864 | 1865 | One year or the other. _Note: The omission of the first three digits of the date only applies to consecutive dates._ |
 | 1887/1890 | 1887 | 1890 | |
 | 200? | 2000 | 2009 | This use of the ? can be misleading. It does _not_ mean "perhaps 200" but rather "2000-something." This usage is rare, so contributors should consult with an editor on how to encode. |
 
