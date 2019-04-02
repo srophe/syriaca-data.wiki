@@ -188,7 +188,9 @@ Next within the `<titleStmt>` the funding bodies are identified by use of the `<
 <funder>The International Balzan Prize Foundation</funder>
 ```
 
-The general editors for this domain of Syriaca.org are then listed in successive `<editor>` elements, each with a @role attribute with value "general" and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the general editor is the content of the `<editor>` element.  The parties responsible for the creation of the initial TEI for this entry are then listed in `<editor>` elements similarly with a @role attribute having value "creator".  Editors who modify the TEI for a place after it has been created should be listed in `<editor>` elements with @role="entry-editor".  There may be duplicates between general editors and either creators or entry editors.  So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
+The general editors for this domain of Syriaca.org are then listed in successive `<editor>` elements, each with a @role attribute with value "general" and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the general editor is the content of the `<editor>` element.  Other editors are listed with @role attributes further delineating their precise roles. The following values can be used for the @role attribute: 1) “creator”:  the main author responsible for the document; 2) “code-author”: the person responsible for the creation of the XML encoding; 3) “content-author”: the person responsible for the content encoded in this document by another person; and 4) “contributor”: a person who contributed some data but is not the main person responsible for the document.
+
+There may be duplicates between general editors and editors labeled with the four roles above.  So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
 
 ```
 <editor role="general" ref="http://syriaca.org/editors.xml#tcarlson">
