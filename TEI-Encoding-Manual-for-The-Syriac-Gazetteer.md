@@ -453,6 +453,20 @@ As long as a `<ptr target>` with a Syriaca.org URI, e.g. "http://syriaca.org/bib
 	</bibl>
 ```
 
+Alternately, though _The Syriac Gazetteer_ does currently not employ this option, extended footnotes with multiple citations can be created by wrapping multiple `<bibl>` elements within a `<listBibl>` element. In this case, the `<listBibl>` is marked with the @xml:id attribute instead, since the footnote is generated from the whole list of `<bibl>` elements within. 
+
+Such a multi-reference footnote can be encoded as follows:
+
+```
+<listBibl xml:id="bib78-4">
+<bibl>...<ptr target=“http://syriaca.org/bibl/3”/></bibl>
+<bibl>...<ptr target=“http://syriaca.org/bibl/4”/></bibl>
+</listBibl>
+```
+
+The resulting footnote will format each citation contained in the `<bibl>` inside the `<listBibl>` as a chain of citations separated by semicolons, but otherwise use the same template for how to render `<bibl>` elements into prose.
+
+
 ### `<placeName>`
 Each `<placeName>` element will contain the text of a name for this place as recorded in the source from which the name is taken, with certain exceptions (see below). Each `<placeName>` element should have an @xml:id whose value is the concatenation of "name", the Syriaca.org ID number of this place (i.e. the last element of the URI), a ‘-’, and the number of this name element in order.  Thus the fourth `<placeName>` element for Edessa (place/78) will have @xml:id="name78-4".  This @xml:id will be used to indicate which names have attestations encoded in the TEI file or are marked as dubious in some way.
 
