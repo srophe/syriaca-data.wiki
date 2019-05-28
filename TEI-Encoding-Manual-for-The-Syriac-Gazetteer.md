@@ -439,18 +439,18 @@ As long as a `<ptr target>` with a Syriaca.org URI, e.g. "http://syriaca.org/bib
 
 ```
 <bibl xml:id="bib78-1">
-		<title xml:lang="en">
-			The Gorgias Encyclopedic Dictionary of the Syriac Heritage
-		</title>
-		<ptr target="http://syriaca.org/bibl/1"/>
-		<citedRange unit="pp">138-139</citedRange>
-	</bibl>
-	<bibl xml:id="bib78-3">
-		<title xml:lang="syr">ܒܪ̈ܘܠܐ ܒܕܝܪ̈ܐ ܕܥܠ ܡܪܕܘܬ ܝܘܠܦܢ̈ܐ ܣܘܪ̈ܝܝܐ ܗܕܝܪ̈ܐ
-		</title>
-		<ptr target="http://syriaca.org/bibl/3"/>
-		<citedRange unit="pp">556</citedRange>
-	</bibl>
+   <title xml:lang="en">
+   The Gorgias Encyclopedic Dictionary of the Syriac Heritage
+   </title>
+   <ptr target="http://syriaca.org/bibl/1"/>
+   <citedRange unit="pp">138-139</citedRange>
+</bibl>
+<bibl xml:id="bib78-3">
+   <title xml:lang="syr">ܒܪ̈ܘܠܐ ܒܕܝܪ̈ܐ ܕܥܠ ܡܪܕܘܬ ܝܘܠܦܢ̈ܐ ܣܘܪ̈ܝܝܐ ܗܕܝܪ̈ܐ
+   </title>
+   <ptr target="http://syriaca.org/bibl/3"/>
+   <citedRange unit="pp">556</citedRange>
+</bibl>
 ```
 
 Alternately, though _The Syriac Gazetteer_ does currently not employ this option, extended footnotes with multiple citations can be created by wrapping multiple `<bibl>` elements within a `<listBibl>` element. In this case, the `<listBibl>` is marked with the @xml:id attribute instead, since the footnote is generated from the whole list of `<bibl>` elements within. 
@@ -459,8 +459,8 @@ Such a multi-reference footnote can be encoded as follows:
 
 ```
 <listBibl xml:id="bib78-4">
-<bibl>...<ptr target=“http://syriaca.org/bibl/3”/></bibl>
-<bibl>...<ptr target=“http://syriaca.org/bibl/4”/></bibl>
+   <bibl>...<ptr target=“http://syriaca.org/bibl/3”/></bibl>
+   <bibl>...<ptr target=“http://syriaca.org/bibl/4”/></bibl>
 </listBibl>
 ```
 
