@@ -54,7 +54,7 @@ Please follow the steps below to install fonts locally. </p>
                 </dd>
                 <dd>Most versions of Windows come with Estrangelo Edessa preinstalled. If you would like to see Syriac text in other scripts (Serto or East Syriac), we recommend you install the Meltho family of Fonts available free from <a href="http://www.bethmardutho.org/index.php/resources/fonts.html">Beth Mardutho</a>.</dd>
                 <dt>Mobile (iOS and Android)</dt>
-                <dd>Common Solution: At this time users are reporting that our CSS allows Syriac text to display correctly on mobile devices. Please contact us using the link below if this is not the case for you.</dd>
+                <dd>Common Solution: At this time users are reporting that our CSS allows Syriac text to display correctly on mobile devices. Please contact us using the feedback link below if this is not the case for you.</dd>
                 <dt>Linux</dt>
                 <dd>Common Solution: Install <a href="http://www.bethmardutho.org/index.php/resources/fonts.html">fonts</a>
                 </dd>
