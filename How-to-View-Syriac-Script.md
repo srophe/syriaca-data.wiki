@@ -71,6 +71,5 @@ Please follow the steps below to install fonts locally. </p>
             <xi:include href="menu.html"/>
         </div>
     </div>
-
     </div>
-</div>
+
