@@ -60,6 +60,9 @@ Please follow the steps below to install fonts locally. </p>
                 </dd>
                 <dd>Syriac can be supported on some distributions of the Linux operating system. If you cannot view Syriac characters you likely need to install a unicode Syriac font. Syriaca.org recommends you install the Meltho family of Fonts available free from <a href="http://www.bethmardutho.org/index.php/resources/fonts.html">Beth Mardutho</a>. Notes: We recommend you install at least Estrangelo Edessa, though you may wish to install all the fonts.</dd>
             </dl>
+<dt>Viewing Syriac Script Data in XML Documents</dt>
+                <dd>All of the underlying TEI data from Syriaca.org can be downloaded as raw XML files. The following guidelines explain how to configure one application, the <a href="https://www.oxygenxml.com/">oXygen XML Editor</a> to display Syriac.</dd>
+<dd>The standard release of the oXygen XML Editor software employs Java 8, which does not support the right-to-left connecting characters necessary for typing Syriac. However, there is an alternate distribution of oXygen that employs OpenJDK instead of Java, and OpenJDK does support the use of Syriac scripts. The OpenJDK version of oXygen is available on the oXygen XML Editor downloads page underneath the standard release (look for the link that says “Includes OpenJDK...”). See the links for <a href="https://www.oxygenxml.com/xml_editor/download_oxygenxml_editor.html?os=Windows">Windows</a>, <a href="https://www.oxygenxml.com/xml_editor/download_oxygenxml_editor.html?os=MacOSX">MaOS</a>, and <a href="https://www.oxygenxml.com/xml_editor/download_oxygenxml_editor.html?os=Linux">Linux</a>.</dd>
             <div>
                 <a href="#feedback" data-toggle="modal">Feedback?</a>
                 <div data-template="app:contact-form"/>
