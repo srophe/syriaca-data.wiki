@@ -53,12 +53,8 @@ Please follow the steps below to install fonts locally. </p>
                 <dd>Common Solution: Install <a href="http://www.bethmardutho.org/index.php/resources/fonts.html">fonts</a>
                 </dd>
                 <dd>Most versions of Windows come with Estrangelo Edessa preinstalled. If you would like to see Syriac text in other scripts (Serto or East Syriac), we recommend you install the Meltho family of Fonts available free from <a href="http://www.bethmardutho.org/index.php/resources/fonts.html">Beth Mardutho</a>.</dd>
-                <dt>iOS</dt>
-                <dd>Common Solution: Syriac unavailable.</dd>
-                <dd>Unfortunately at this time Apple does not support Syriac unicode display on any iOS devices (such as the iPad or iPhone). Prospective users are encouraged to submit a feature request to Apple for "full unicode font support for world heritage languages including Syriac (U+0700–074F)." Apple is soliciting input <a href="http://www.apple.com/feedback/ipad.html">here</a>.</dd>
-                <dt>Android</dt>
-                <dd>Common Solution: Syriac unavailable.</dd>
-                <dd>Unfortunately at this time Android devices do not support Syriac unicode display without first being "rooted" which is recommended only for advanced users. Prospective users could submit a feature request to Google (or other Android providers) for "full unicode font support for world heritage languages including Syriac (U+0700–074F)." We are not aware of the best way to contact the Android development community at this time.</dd>
+                <dt>Mobile (iOS and Android)</dt>
+                <dd>Common Solution: At this time users are reporting that our CSS allows Syriac text to display correctly on mobile devices. Please contact us using the link below if this is not the case for you.</dd>
                 <dt>Linux</dt>
                 <dd>Common Solution: Install <a href="http://www.bethmardutho.org/index.php/resources/fonts.html">fonts</a>
                 </dd>
