@@ -886,82 +886,21 @@ The five URIs of Edessa (one from Syriaca.org, one from Pleiades, two different 
 ```
 
 ## Relationships using `<relation>`
-Relationships between places or between places and other entities can be represented both by RDF triples asserting a relationship given the two URIs, or within TEI using the `<relation>` element.  Any `<relation>` elements should be contained within a `<listRelation>` element.  The `<relation>` element cannot be contained within a `<place>` element, but may be contained within a `<listPlace>` element.  Since a TEI document’s `<body>` cannot directly contain a `<place>` element, a `<listPlace>` element will always be used as an intermediary between the `<body>` and the `<place>` elements within a document.  After the `<place>` element, a `<relation>` element may document this place’s relationship with other places or other entities.
+While the `<place>` element contains all the data defining, describing, and disambiguating the place, the `<listPlace>` element can also contain stand-off markup related to the conceptual place in a `<listRelation>` element which describes relationships between multiple places or between the primary place described in the TEI document and other Syriaca.org entities (e.g. persons). All `<relation>` elements must be contained within the same `<listRelation>` element. The `<relation>` should never occur within the `<place>` element. 
 
-The `<relation>` element is very general.  It has a mandatory @name attribute whose value is the relationship (it can be thought of as the "verb" in the sentence, but it is not allowed to contain any spaces).  If the relationship is mutual, then pointers to the entities among which this relationship holds are given as space separated values in a @mutual attribute, as follows:
+The `<relation>` element is generic, so Syriaca.org relies on the use of controlled vocabularies from outside the TEI to describe the relationship. The `<relation>` element has a mandatory @name attribute whose value should define relationship (it can be thought of as the “verb” in the sentence). The @name attribute value cannot contain any spaces, so Syriaca.org maintains a standardized list of allowed values. Currently the only allowed relationship is to describe two places which share an identical or similar name. This relationship receives a @name attribute with the value “share-a-name”. Future relationship names can be proposed to the editors as needed.
 
-```
-<relation name="share-a-name" mutual="#place-10  http://syriaca.org/place/995"/>
-```
-
-Otherwise, if there is a subject and object in this relationship, pointer(s) to the subject(s) are given as space separated values in the @active attribute and pointer(s) to the object(s) are given in the @passive attribute.  These pointers can be URIs for the entity in question, or pointers to @xml:id values from elsewhere in this document.  Finally, a human-readable sentence describing the relationship, which is useful for proofreading and for having something to display to other humans, can be encapsulated in a `<desc>` child element with the language specified by an @xml:lang.
-
-Example 1: according to GEDSH Map 1, Edessa was within the Roman province of Osrhoene (http://syriaca.org/place/145), within the Roman Empire (http://syriaca.org/place/166).  These relationships could be encoded as follows, in the file 78.xml, which identifies Edessa by the @xml:id "place-78":
+For example, the settlement Abnaye (http://syriaca.org/place/882) shares a name with Abnaye the diocese (http://syriaca.org/place/2276), so in the TEI for the settlement, the <relation> element appears as follows:
 
 ```
-<listRelation>
-<relation name="contains" 
-		active="http://syriaca.org/place/145" 
-		passive="#place-78"
-		source="#bib78-1">
-       <desc xml:lang="en">Another place contains this place.</desc>
-</relation>
-<relation name="contains" 
-		active="http://syriaca.org/place/166" 
-		passive="#place-78"
-		source="#bib78-1">
-       <desc xml:lang="en">Another place contains this place.</desc>
-</relation>
-</listRelation>
+<relation name="share-a-name" mutual="#place-882 http://syriaca.org/place/2276"/>
 ```
 
-On the other hand, because the relation is the same, these two `<relation>` elements could be condensed as follows:
+If the relationship is mutual, as in the example above, then pointers to the entities among which this relationship holds are given as space separated values in a @mutual attribute. Currently the only relationship in use is “share-a-name” which is considered a mutual relations. In future development of the mark up, if there is a subject and object in this relationship, pointer(s) to the subject(s) are given as space separated values in the @active attribute and pointer(s) to the object(s) are given in the @passive attribute.  These pointers can be URIs for the entity in question, or pointers to @xml:id values from elsewhere in this document.  
 
-```
-<relation name="contains" 
-		active="http://syriaca.org/place/145 http://syriaca.org/place/166" 
-		passive="#place-78"
-		source="#bib78-1">
-       <desc xml:lang="en">Other places contain this place.</desc>
-</relation>
-```
+Finally, a human-readable sentence describing the relationship, which is useful for proofreading and for having something to display to other humans, can be encapsulated in a `<desc>` child element with the language specified by an @xml:lang.
 
-Note that the value of the @name attribute on the <relation> element does not experience inflection to reflect the plural subject, i.e. the multiple values of the @active attribute.
-
-Example 2: in the TEI document describing Edessa, the relationship that Ephrem (http://syriaca.org/person/13) resided in Edessa might be represented as follows:
-
-```
-<relation name="resided" 
-		active="http://syriaca.org/person/13" 
-		passive="#place-78">
-       <desc xml:lang="en">A person resided at this place.</desc>
-</relation>
-```
-
-Relations can also be annotated with dates using the same attributes (@when, @notBefore, @notAfter, @from, and @to) used to indicate the dates of events, as described above under the `<event>` element.  Since Ephrem resided in Edessa from 363 until his death on June 9, 373, this information can be encoded as follows:
-
-```
-<relation name="resided" 
-		active="http://syriaca.org/person/13" 
-		passive="#place-78"
-		from="0363" to="0373-06-9">
-	<desc xml:lang="en">A person resided at this place.</desc>
-</relation>
-```
-
-Citations of the source of this asserted relationship can be encoded using the @source attribute with reference to the @xml:id attributes of `<bibl>` elements in the document.  Since `<bibl>` elements cannot be contained within the `<relation>` or `<listPlace>` elements, it makes sense to include all `<bibl>` elements within the `<place>` element which is a sibling to the `<relation>`.  Since the assertion that Ephrem resided in Edessa is derived from GEDSH, the total relation might look something like this:
-
-```
-<relation name="resided" 
-		active="http://syriaca.org/person/13" 
-		passive="#place-78"
-		from="0363" to="0373-06-9"
-		source="#bib78-1">
-	<desc xml:lang="en">A person resided at this place.</desc>
-</relation>
-```
-
-Although it is possible to express relationships between places and persons in the TEI markup for a place record, as a policy decision, Syriaca.org will include such relationships in the TEI markup for the person record instead.
+Although it is possible to express relationships between places and persons in the TEI markup for a place record, as a policy decision, Syriaca.org strongly prefers to document such relationships in the TEI document for the person record instead.
 
 # Attribution
 This encoding manual was originally written by Thomas A. Carlson. David A. Michelson made revisions and additions. Michelle M. Taylor fully revised the document and encoded it in Markdown.  This work is licensed under a Creative Commons Attribution 4.0 Unported License. Copyright Vanderbilt University and the Contributor(s), 2018. 
