@@ -890,7 +890,7 @@ While the `<place>` element contains all the data defining, describing, and disa
 
 The `<relation>` element is generic, so Syriaca.org relies on the use of controlled vocabularies from outside the TEI to describe the relationship. The `<relation>` element has a mandatory @name attribute whose value should define relationship (it can be thought of as the “verb” in the sentence). The @name attribute value cannot contain any spaces, so Syriaca.org maintains a standardized list of allowed values. Currently the only allowed relationship is to describe two places which share an identical or similar name. This relationship receives a @name attribute with the value “share-a-name”. Future relationship names can be proposed to the editors as needed.
 
-For example, the settlement Abnaye (http://syriaca.org/place/882) shares a name with Abnaye the diocese (http://syriaca.org/place/2276), so in the TEI for the settlement, the <relation> element appears as follows:
+For example, the settlement Abnaye (http://syriaca.org/place/882) shares a name with Abnaye the diocese (http://syriaca.org/place/2276), so in the TEI for the settlement, the `<relation>` element appears as follows:
 
 ```
 <relation name="share-a-name" mutual="#place-882 http://syriaca.org/place/2276"/>
