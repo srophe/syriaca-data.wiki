@@ -9,7 +9,7 @@ The editorial policies below also document how approximate dates, prose descript
 When editors are not able to provide a full ISO 8601 eight digit date (for example when month or day is not known), the Syriaca.org editorial guidelines require that editors should only encode as much of the date as is known. For example encoding only the year or year and month. At the same time, some xQuery calculations in the Srophé Application Framework may still require a full eight digit date in the YYYY-MM-DD format. For example if the application has to calculate the duration of an event it needs a precise end and start date. In these cases, the Srophé Application will add to the data a default encoding using the first day of the month in the format YYYY-01-01. These default dates are always encoded with an attribute of @syriaca-computed-start and @syriaca-computed-end so that users of the data will be aware that any dates in "syriaca-computed" attributes are only approximate. In every case where a "syriaca-computed" date has been aded, the original less-precise but more-accurate date is also preserved in a @when attribute or similar date attribute.
 
 ## Example
-```<event when="0201" source="#bib78-1" syriaca-computed-start="0201-01-01" syriaca-computed-end="0201-01-01">
+``` <event when="0201" source="#bib78-1" syriaca-computed-start="0201-01-01" syriaca-computed-end="0201-01-01">
 <p xml:lang="en">
 Flood of the river
 <placeName ref="http://syriaca.org/place/191">Daiṣan</placeName>
