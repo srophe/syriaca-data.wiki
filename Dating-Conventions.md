@@ -1,7 +1,7 @@
 # **Syriaca.org Dating Conventions**
 Syriaca.org (and the Srophé Application Framework in which it's digital publications are published) follows the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date and time format standards as available in 2012 when the project was begun. 
 
-Following ISO 8601, dates can be entered in the eight digit format YYYY-MM-DD. When only a year is available a four digit YYYY format is used. When an eight digit format is required but not available, the default encoding is YYYY-01-01, so dates in this format should be seen as ambiguous. Following ISO standards, dates before the current era (BCE) are encoded in the format "-YYYY", thus 304 B.C. is encoded as "-0304". As a reminder, there is no "year zero" so any quantitative analysis using ISO date data which cross between the current era and before the current era should take this missing year into account in their calculations.
+Following ISO 8601, dates can be entered in the eight digit format YYYY-MM-DD. Syriaca.org makes two departures from ISO standards. When only a year is available a four digit YYYY format is used. In the rare cases when an eight digit format is required but not available (for example in calculations), the default encoding is YYYY-01-01, so users of the data should note that dates in this format may be ambiguous. Following ISO standards, dates before the current era (BCE) are encoded in the format "-YYYY", thus 304 B.C. is encoded as "-0304". As a reminder, there is no "year zero" so any quantitative analysis using ISO date data which cross between the current era and before the current era should take this missing year into account in their calculations.
 
 The editorial policies below also document how approximate dates, prose descriptions of date or time, and other ambiguous date and time data are encoded. The ISO publication "ISO 8601-2:2019 Date and time -- Representations for information interchange -- Part 2: Extensions" was published after these editorial policies for Syriaca.org were drafted. A future revision may attempt to align these policies with ISO 8601-2.
 
@@ -140,3 +140,5 @@ And 10 June 500 A. Gr. as follows:
 <date when="0188-06-10" calendar="Gregorian">June 10, 188 A.D.</date>
 <date when-custom="0500-06-10" datingMethod="Seleucid-SyriacMonths">A. Gr. 500, in the month Ḥazirān, on the tenth day</date>
 ```
+### How to Cite this Page
+"Syriaca.org Dating Conventions," Syriaca.org: The Syriac Reference Portal, 
