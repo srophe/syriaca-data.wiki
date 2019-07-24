@@ -141,4 +141,4 @@ And 10 June 500 A. Gr. as follows:
 <date when-custom="0500-06-10" datingMethod="Seleucid-SyriacMonths">A. Gr. 500, in the month Ḥazirān, on the tenth day</date>
 ```
 ### How to Cite this Page
-"Syriaca.org Dating Conventions," Syriaca.org: The Syriac Reference Portal, 
+"Syriaca.org Dating Conventions," Syriaca.org: The Syriac Reference Portal, http://syriaca.org/documentation/wiki.html?wiki-page=/Dating-Conventions&wiki-uri=https://github.com/srophe/srophe-app-data/wiki
