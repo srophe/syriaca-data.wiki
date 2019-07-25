@@ -1,5 +1,5 @@
 # **Syriaca.org Dating Conventions**
-Syriaca.org (and the Srophé Application Framework in which it's digital publications are published) follows the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date and time format standards as available in 2012 when the project was begun. 
+Syriaca.org (and the Srophé Application Framework in which it's digital publications are published) follows the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date and time format standards with the extra adaptations for the year zero and dates before the common era published by the W3C in [XML Schema Part 2: Datatypes Second Edition](https://www.w3.org/TR/xmlschema-2/#dateTime)). The version of ISO 8601 was that available in 2012 when the project was begun. 
 
 Following ISO 8601, dates can be entered in the eight-digit format YYYY-MM-DD. In the case of dates with reduced precision, for example where only a year is available, the date is encoded in a four-digit YYYY format. Following ISO standards, dates before the current era (BCE) are encoded in the format "-YYYY", thus 304 B.C. is encoded as "-0304". As a reminder, there is no "year zero" so any quantitative analysis using ISO date data which cross between the current era and before the current era should take this missing year into account in their calculations.
 
