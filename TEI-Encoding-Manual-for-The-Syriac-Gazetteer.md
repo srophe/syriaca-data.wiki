@@ -521,7 +521,7 @@ Each place should have a brief (1-2 line) prose description which could be used 
 <desc type="abstract" xml:id="abstract78-1" xml:lang="en">
 ```
 
-If the abstract comes from a print source, then it should be encapsulated by a <quote> element within the <desc> element, just as for prose descriptions from Barsoum or GEDSH as described below.
+If the abstract comes from a print source, then it should be encapsulated by a `<quote>` element within the `<desc>` element, just as for prose descriptions from Barsoum or GEDSH as described below.
 
 
 If there are other prose descriptions (from Barsoum, for example, or the GEDSH entry heading), these are encapsulated within a `<quote>` element contained within a `<desc>` element.  The `<quote>` element should have a @source attribute whose value points to the bibliographic item from which this prose description is taken, while the `<desc>` element should have an @xml:lang attribute whose value identifies the language of the description.
