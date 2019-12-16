@@ -718,22 +718,12 @@ The `<bibl>` element for this edition of Abdisho’s Memra on Ecclesiastical Aut
 The attestation event could be indicated as follows:
 
 ```
-<event type="attestation" xml:id="attestation142-1" notBefore="1291"
-			notAfter="1318" source="#bib142-6">
-		<p>Attestation of name <foreign xml:lang="syr">ܨܘܒܐ</foreign> in Abdisho bar Brikha, <title level="m">Memra on
-		Ecclesiastical Authors</title></p>
-                <link target="#name142-5 #attestation142-1"/>
+<event type="attestation" xml:id="attestation142-1" notBefore="1291" notAfter="1318" source="#bib142-6">
+		<p>Attestation of name <foreign xml:lang="syr">ܨܘܒܐ</foreign> in Abdisho bar Brikha, <title level="m">Memra on Ecclesiastical Authors</title></p>
+<link target="#name142-5 #attestation142-1"/>
 </event>
 <event type="attestation" xml:id="attestation142-2" notBefore="1224" notAfter="1228" source="#bib142-8" syriaca-computed-start="1224-01-01" syriaca-computed-end="1228-01-01">
-<p xml:lang="en">
-Attestation of name
-<foreign xml:lang="ar">نَصِيبين</foreign>
-in the
-<title xml:lang="en" level="m">Muʿjam al-buldān</title>
-of
-<persName>Yāqūt al-Ḥamawī</persName>
-.
-</p>
+		<p xml:lang="en">Attestation of name <foreign xml:lang="ar">نَصِيبين</foreign> in the <title xml:lang="en" level="m">Muʿjam al-buldān</title> of <persName>Yāqūt al-Ḥamawī</persName>.</p>
 <link target="#name142-9 #attestation142-1"/>
 </event>
 ```
