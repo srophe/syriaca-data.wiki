@@ -724,7 +724,7 @@ The attestation event could be indicated as follows:
 </event>
 <event type="attestation" xml:id="attestation142-2" notBefore="1224" notAfter="1228" source="#bib142-8" syriaca-computed-start="1224-01-01" syriaca-computed-end="1228-01-01">
 		<p xml:lang="en">Attestation of name <foreign xml:lang="ar">نَصِيبين</foreign> in the <title xml:lang="en" level="m">Muʿjam al-buldān</title> of <persName>Yāqūt al-Ḥamawī</persName>.</p>
-<link target="#name142-9 #attestation142-1"/>
+<link target="#name142-9 #attestation142-2"/>
 </event>
 ```
 
