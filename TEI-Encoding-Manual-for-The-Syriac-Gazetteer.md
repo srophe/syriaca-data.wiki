@@ -557,7 +557,15 @@ If there is location information for this place, it should be encoded within one
    		 <geo>37.15 38.8</geo>
    	</location>
 ```
-In the event that the record encodes multiple latitude and longitude coordinates (for example from different sources), each set of coordinates should be encoded in a separate `<location>` element. To inform the app which coordinates to use for mapping, the preferred `<location>` element must be marked with @subtype = "preferred". Alternate co-ordinates should be marked as @subtype = "alternate". Only the "preferred" location will be displayed on map views. This is required whenever more than one `<location>` element has coordinate data. This does not apply to "relative" or prose location descriptions.
+If a record represents a place type that is not definable by a single GPS coordinate set, such as ‘region’, then associated GPS data should be encoded in a `<location` element and marked as @subtype="representative". For example, Pleiades will often include a ‘representative point’, usually the centroid of some more expansive geometry, with places of @type="region". The coordinates for Beth Aramaye, taken from Pleaides, would therefore be represented as follows:
+
+```
+<location type="gps" subtype="representative" source="#bib717-2">
+<geo>32.5 44.5</geo>
+</location>
+```
+In the event that the record encodes multiple latitude and longitude coordinates (for example from different sources), each set of coordinates should be encoded in a separate `<location>` element. To inform the app which coordinates to use for mapping, the preferred `<location>` element must be marked with @subtype = "preferred". Alternate co-ordinates should be marked as @subtype = "alternate". Only the "preferred" location will be displayed on map views. This is required whenever more than one `<location>` element has coordinate data. If the location is also a representative point, as described above, replace @subtype="preferred" with @subtype="representative". Do not change the locations of @subtype="alternate" as their representative nature is implied by the ‘preferred/representative’ coordinate. These stipulations do not apply to "relative" or prose location descriptions.
+
 
 If the location is relative to another location, for example contained in the description of the place given by Barsoum, then the location description should be marked up.  First, the place name relative to which this current place is located should be encapsulated within a `<placeName>` element; this `<placeName>` element should have a @ref attribute whose value is the Syriaca.org URI of the place.  A measured distance (both the number and the units) should be encapsulated within a `<measure>` element, which can also take @unit and @quantity attributes whose values match the encapsulated text.  An indication of direction or other terms of relative location (e.g. "near", "overlooking") should be encapsulated in an `<offset>` tag.  
 
