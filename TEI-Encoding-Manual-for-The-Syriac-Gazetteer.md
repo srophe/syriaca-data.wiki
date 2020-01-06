@@ -557,7 +557,7 @@ If there is location information for this place, it should be encoded within one
    		 <geo>37.15 38.8</geo>
    	</location>
 ```
-If a record represents a place type that is not definable by a single GPS coordinate set, such as ‘region’, then associated GPS data should be encoded in a `<location` element and marked as @subtype="representative". For example, Pleiades will often include a ‘representative point’, usually the centroid of some more expansive geometry, with places of @type="region". The coordinates for Beth Aramaye, taken from Pleaides, would therefore be represented as follows:
+If a record represents a place type that is not definable by a single GPS coordinate set, such as ‘region’, then associated GPS data should be encoded in a `<location>` element and marked as @subtype="representative". For example, Pleiades will often include a ‘representative point’, usually the centroid of some more expansive geometry, with places of @type="region". The coordinates for Beth Aramaye, taken from Pleaides, would therefore be represented as follows:
 
 ```
 <location type="gps" subtype="representative" source="#bib717-2">
