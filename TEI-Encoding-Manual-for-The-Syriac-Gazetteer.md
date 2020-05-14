@@ -193,13 +193,13 @@ The general editors for this domain of Syriaca.org are then listed in successive
 There may be duplicates between general editors and editors labeled with the four roles above.  So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
 
 ```
-<editor role="general" ref="http://syriaca.org/editors.xml#tcarlson">
+<editor role="general" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
 		Thomas A. Carlson</editor>
-<editor role="general" ref="http://syriaca.org/editors.xml#dmichelson">
+<editor role="general" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
 		David A. Michelson</editor>
-<editor role="creator" ref="http://syriaca.org/editors.xml#tcarlson">
+<editor role="creator" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
 		Thomas A. Carlson</editor>
-<editor role="creator" ref="http://syriaca.org/editors.xml#dmichelson">
+<editor role="creator" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
 		David A. Michelson</editor>
 ```
 
@@ -211,33 +211,33 @@ Other parties who are responsible for the creation of this TEI place record are 
      	<sponsor>Syriaca.org: The Syriac Reference Portal</sponsor>
      	<funder>The National Endowment for the Humanities</funder>
      	<funder>The International Balzan Prize Foundation</funder>
-     	<editor role="general" ref="http://syriaca.org/editors.xml#tcarlson">
+     	<editor role="general" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
 		Thomas A. Carlson</editor>
-        <editor role="general" ref="http://syriaca.org/editors.xml#dmichelson">
+        <editor role="general" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
 		David A. Michelson</editor>
-        <editor role="creator" ref="http://syriaca.org/editors.xml#tcarlson">
+        <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
 		Thomas A. Carlson</editor>
-        <editor role="creator" ref="http://syriaca.org/editors.xml#dmichelson">
+        <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
 		David A. Michelson</editor>
      <respStmt>
       	<resp>Initial Barsoum entry creation by</resp>
-      	<name ref="http://syriaca.org/editors.xml#dmichelson">
+      	<name ref="http://syriaca.org/documentation/editors.xml#dmichelson">
 			David A. Michelson</name>
      </respStmt>
      <respStmt>
        	<resp>Data merging, Pleiades and Wikipedia linking, and XML
 			by</resp>
-           <name ref="http://syriaca.org/editors.xml#tcarlson">
+           <name ref="http://syriaca.org/documentation/editors.xml#tcarlson">
 			Thomas A. Carlson</name>
      </respStmt>
      <respStmt>
        	<resp>Syriac description entry by</resp>
-        	<name ref="http://syriaca.org/editors.xml#raydin">
+        	<name ref="http://syriaca.org/documentation/editors.xml#raydin">
 			Robert Aydin</name>
      </respStmt>
      <respStmt>
           	<resp>Arabic description entry by</resp>
-        	<name  ref="http://syriaca.org/editors.xml#rakhrass">
+        	<name  ref="http://syriaca.org/documentation/editors.xml#rakhrass">
 			Dayroyo Roger-Youssef Akhrass</name>
      </respStmt>
 </titleStmt>
@@ -350,22 +350,22 @@ The class declaration contains one or more taxonomies defining any classificator
 ```
 
 ## `<revisionDesc>`
-The final part of the TEI header is the `<revisionDesc>` element, which is used to include a detailed log of which changes have been made to this file, when, and by whom.  The `<revisionDesc>` should have a @status which indicates the publication stage of the file. Possible values for this attribute include: “draft,” “incomplete,” “published,” and “underReview”.  Each revision is encapsulated in a `<change>` element, ordered from newest to oldest.  The `<change>` element takes attributes @when and @who which indicate the date of the change and the person who made the change.  The value of @when is a date in "yyyy-mm-dd" format, whereas @who will have the value of an @xml:id attribute from "http://syriaca.org/editors.xml" - the list of editors.  An optional @n attribute whose value is a version number can indicate that this change advanced the version number (given in the `<editionStmt>` within the `<fileDesc>` element).  The contents of the `<change>` element describe the revision that was made.  While there are no TEI requirements for the content, Syriaca.org could adopt a controlled vocabulary of what was done to the modified entry.  A fictional `<revisionDesc>` for Edessa might look as follows:
+The final part of the TEI header is the `<revisionDesc>` element, which is used to include a detailed log of which changes have been made to this file, when, and by whom.  The `<revisionDesc>` should have a @status which indicates the publication stage of the file. Possible values for this attribute include: “draft,” “incomplete,” “published,” and “underReview”.  Each revision is encapsulated in a `<change>` element, ordered from newest to oldest.  The `<change>` element takes attributes @when and @who which indicate the date of the change and the person who made the change.  The value of @when is a date in "yyyy-mm-dd" format, whereas @who will have the value of an @xml:id attribute from "http://syriaca.org/documentation/editors.xml" - the list of editors.  An optional @n attribute whose value is a version number can indicate that this change advanced the version number (given in the `<editionStmt>` within the `<fileDesc>` element).  The contents of the `<change>` element describe the revision that was made.  While there are no TEI requirements for the content, Syriaca.org could adopt a controlled vocabulary of what was done to the modified entry.  A fictional `<revisionDesc>` for Edessa might look as follows:
 
 ```
 <revisionDesc>
-   	<change when="2013-04-15" who="http://syriaca.org/editors.xml#ngibson"
+   	<change when="2013-04-15" who="http://syriaca.org/documentation/editors.xml#ngibson"
 		n="1.1">
 ADDED: Pleiades coordinates</change>
    	<change when="2013-04-01"
-		 who="http://syriaca.org/editors.xml#dmichelson">
+		 who="http://syriaca.org/documentation/editors.xml#dmichelson">
 FIXED: Ufra to Urfa</change>
-   	<change when="2013-03-16" who="http://syriaca.org/editors.xml#tcarlson"
+   	<change when="2013-03-16" who="http://syriaca.org/documentation/editors.xml#tcarlson"
 		 n="1.0">
 ADDED: teiHeader/revisionDesc</change>
-   	<change when="2013-03-15" who="http://syriaca.org/editors.xml#tcarlson">
+   	<change when="2013-03-15" who="http://syriaca.org/documentation/editors.xml#tcarlson">
 		ADDED: teiHeader</change>
-   	<change when="2013-03-01" who="http://syriaca.org/editors.xml#tcarlson"
+   	<change when="2013-03-01" who="http://syriaca.org/documentation/editors.xml#tcarlson"
 		 n="0.1">
 CREATED: place</change>
 </revisionDesc>
