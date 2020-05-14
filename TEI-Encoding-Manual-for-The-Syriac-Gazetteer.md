@@ -662,14 +662,14 @@ Both the `<region>` and `<settlement>` elements in this `<location>` element can
 ```
 
 ### `<event>` (optional)
-The `<event>` element is used to indicate events which happened to a place, such as being founded, being destroyed, or anything else.  The event can be described using a `<p>` element, within the `<event>` element.  The date of the event can be indicated by attributes (@when, @notBefore, @notAfter, @from, @to) all of which take values in the yyyy-mm-dd format of the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date and time format standards, with the extra adaptations for the year zero and dates before the common era published by the W3C in [XML Schema Part 2: Datatypes Second Edition](https://www.w3.org/TR/xmlschema-2/#dateTime)). Syriaca.org maintains an additional documentation page for [Dating Conventions](http://syriaca.org/documentation/wiki.html?wiki-page=/Dating-Conventions&wiki-uri=https://github.com/srophe/srophe-app-data/wiki) which should also be consulted by users and editors of _The Syriac Gazetteer_.
+The `<event>` element is used to indicate events which happened to a place, such as being founded, being destroyed, or anything else. To distinguish the use of `event` for historical events from the same `event` element for attestations (see below)the `event` must take @type of "other". The event can be described using a `<p>` element, within the `<event>` element.  The date of the event can be indicated by attributes (@when, @notBefore, @notAfter, @from, @to) all of which take values in the yyyy-mm-dd format of the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date and time format standards, with the extra adaptations for the year zero and dates before the common era published by the W3C in [XML Schema Part 2: Datatypes Second Edition](https://www.w3.org/TR/xmlschema-2/#dateTime)). Syriaca.org maintains an additional documentation page for [Dating Conventions](http://syriaca.org/documentation/wiki.html?wiki-page=/Dating-Conventions&wiki-uri=https://github.com/srophe/srophe-app-data/wiki) which should also be consulted by users and editors of _The Syriac Gazetteer_.
 
 As with other assertions in the place record, the source of date information must be given by including in a @source attribute a pointer to a `<bibl>` element later in the `<place>` element.
 
 For example, the flood of the river Daysan which destroyed part of Edessa in 201 CE could be represented by the following `<event>` element:
 
 ```
-<event when="0201" source="#bib78-1">
+<event type="other" when="0201" source="#bib78-1">
      <p xml:lang="en">
           Flood of the river
           <placeName ref="http://syriaca.org/place/191">Daiṣan</placeName>
@@ -681,7 +681,7 @@ For example, the flood of the river Daysan which destroyed part of Edessa in 201
 When specifying the date, @when is a simple date.  If the precise date of the event is unknown, its _terminus post quem_ can be represented by @notBefore and its _terminus ante quem_ by @notAfter.  Events that took place over a range of dates (e.g. ecclesiastical councils) can have that range specified by @from and @to, representing respectively the beginning and ending dates.  For example, we know that the Tigris river shifted its course some time between 79 and 116, so within the `<place>` for the Tigris river there could be the following `<event>` element:
 
 ```
-<event notBefore="0079" notAfter="0116">
+<event type="other" notBefore="0079" notAfter="0116">
 	<p xml:lang="en">Changed course to run between Kokhe and
 	Ctesiphon rather than between Kokhe and Seleucia</p>
 </event>
@@ -690,7 +690,7 @@ When specifying the date, @when is a simple date.  If the precise date of the ev
 On the other hand, the council of Chalcedon ran from Oct. 8 to Nov. 1, 451, so an `<event>` within the `<place>` for Chalcedon could read as follows:
 
 ```
-<event from="0451-10-08" to="0451-11-01">
+<event type="other" from="0451-10-08" to="0451-11-01">
 		<p xml:lang="en">Site of Ecumenical Council</p>
 </event>
 ```
@@ -698,7 +698,7 @@ On the other hand, the council of Chalcedon ran from Oct. 8 to Nov. 1, 451, so a
 If the event took place before the common era, a negative sign should precede the four-digit year (e.g. "-0304" for 304 BCE).  For example, according to GEDSH, in 304 BCE the Macedonian general turned Mesopotamian ruler Seleucus I Nicator renamed the city of Urhoy "Edessa" after a Macedonian city of that name.  This event could be encoded:
 
 ```
-<event when="-0304" source="#bib78-1">
+<event type="other" when="-0304" source="#bib78-1">
 	<p xml:lang="en">Renamed Edessa by Seleucus I Nicator.</p>
 </event>
 ```
