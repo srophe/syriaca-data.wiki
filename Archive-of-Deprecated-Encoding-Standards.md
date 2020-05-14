@@ -12,6 +12,18 @@ Next the principal researcher is identified using the `<principal>` element:
 <principal>David A. Michelson</principal>
 ```
 
+## `profileDesc/langUsage`
+Deprecated encoding was:
+```
+         <langUsage>
+		<language ident="syr">Unvocalized Syriac of any variety or period</language>
+           	<language ident="syr-Syrj">Vocalized West Syriac</language>
+           	<language ident="syr-Syrn">Vocalized East Syriac</language>
+            	<language ident="en">English</language>
+           	<language ident="ar">Arabic</language>
+         </langUsage>
+```
+
 ## `revisionDesc/change/@target`
 The `<change>` element was previously allowed an optional @target attribute can point to the @xml:id of the particular entry modified. A fictional `<revisionDesc>` for Edessa might look as follows:
 
