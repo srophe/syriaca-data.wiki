@@ -123,10 +123,10 @@ http://syriaca.org/documentation/headwords</ref>.</catDesc>
 			</taxonomy>
 		</classDecl>
 </encodingDesc>
-	<profileDesc>
-<p>
-Languages codes used in this record follow the Syriaca.org guidelines. Language usage documentation available at: <ref target="http://syriaca.org/documentation/isostandards.xml">http://syriaca.org/documentation/isostandards.xml</ref>
-</p>         
+	<profileDesc>         
+         <langUsage>
+		<p>Languages codes used in this record follow the Syriaca.org guidelines. Language usage documentation available at: <ref target="http://syriaca.org/documentation/isostandards.xml">http://syriaca.org/documentation/isostandards.xml</ref></p>
+         </langUsage>       
 	</profileDesc>
     	<revisionDesc>
 		...
