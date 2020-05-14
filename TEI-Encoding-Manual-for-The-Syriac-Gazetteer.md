@@ -820,16 +820,13 @@ Like with duration of place in `<state type=”existence”>`, a precision eleme
 All `<note>` elements, including those employed for the next three sections, must have an @xml:lang.
 
 ### Erroneous Names using `<note>` (optional)
-Certain names in our database are patently erroneous (e.g. ܛܘܪܳܐ ܕܩܰܐܣܒܘܢ for "Mount Qāsiyūn" [place/518] instead of ܛܘܪܳܐ ܕܩܰܐܣܝܘܢ, based on mis-reading an Arabic ba for ya).  We need to preserve these names in our data for historical reasons, so that the right place can come up as a search result if someone searches on the basis of the erroneous print resource, but we do not want to assert implicitly or explicitly that this is an "acceptable alternate" form of the name.  In order to mark the `<placeName>` element as erroneous, we create a `<note>` element with an @xml:id which is the same as the `<placeName>` @xml:id with "-deprecation" appended.  The `<note>` also has @type="deprecation".  The content of the `<note>` is then a detailed description why this name is considered problematic.  In order to link the `<note>` to the appropriate `<placeName>`, a `<link>` element is used with a @target attribute whose value is the @xml:id values for the deprecated `<placeName>` and the `<note>` separated by a space.  TEI does not allow `<note>` and `<link>` elements before `<desc>`, `<location>`, `<event>`, or `<state>` elements, so the `<note>` and `<link>` indicating the deprecation should occur immediately before the `<idno>` section.  In the event that multiple names need to be deprecated for the same reason, the same `<note>` can be linked to multiple `<placeName>` elements.
+Certain names in our database are patently erroneous (e.g. ܛܘܪܳܐ ܕܩܰܐܣܒܘܢ for "Mount Qāsiyūn" [place/518] instead of ܛܘܪܳܐ ܕܩܰܐܣܝܘܢ, based on mis-reading an Arabic ba for ya).  We need to preserve these names in our data for historical reasons, so that the right place can come up as a search result even if someone searches on the basis of the erroneous print resource or now deprecated name, but we do not want to assert implicitly or explicitly that this is an "acceptable alternate" form of the name.  In order to mark the `<placeName>` element as erroneous, we create a `<note>` element with an @xml:id which is the same as the `<placeName>` @xml:id with "-deprecation" appended.  The `<note>` also has @type="deprecation".  The content of the `<note>` is then a detailed description why this name is considered problematic.  In order to link the `<note>` to the appropriate `<placeName>`, an @target attribute whose value is the @xml:id values for the deprecated `<placeName>` is included in the `<note>` separated by whitespace if there are links to multiple names for the same reason in the note.  TEI does not allow `<note>` elements before `<desc>`, `<location>`, `<event>`, or `<state>` elements, so the `<note>` indicating the deprecation should occur immediately before the `<idno>` section. 
 
 Such names are visually marked in the html display of the place record, taken out of the list of names and instead listed in the Deprecations section at the bottom of the record, to warn users that these forms are problematic.
 
 Example Code:
 ```
-<note type="deprecation" xml:id="name518-3-deprecation">
-Dolabani's Syriac form was derived from Barsoum's Arabic, but reading a letter baʾ (with one dot) instead of the letter yaʾ (with two dots).
-</note>
-<link target="#name518-3 #name518-3-deprecation"/>
+<note type="deprecation" xml:id="name993-3-deprecation" target="#name993-3 #name993-4">Dolabani transcribed the name from Arabic rather than presenting a native Syriac form.</note>
 ```
 
 ### Erroneous and uncertain assertions using `<note>` (optional)
