@@ -124,14 +124,9 @@ http://syriaca.org/documentation/headwords</ref>.</catDesc>
 		</classDecl>
 </encodingDesc>
 	<profileDesc>
-         <langUsage>
-		<language ident="syr">
-			Unvocalized Syriac of any variety or period</language>
-           	<language ident="syr-Syrj">Vocalized West Syriac</language>
-           	<language ident="syr-Syrn">Vocalized East Syriac</language>
-           	<language ident="en">English</language>
-           	<language ident="ar">Arabic</language>
-         </langUsage>
+<p>
+Languages codes used in this record follow the Syriaca.org guidelines. Language usage documentation available at: <ref target="http://syriaca.org/documentation/isostandards.xml">http://syriaca.org/documentation/isostandards.xml</ref>
+</p>         
 	</profileDesc>
     	<revisionDesc>
 		...
