@@ -914,7 +914,7 @@ If the relationship is mutual, as in the example above, then pointers to the ent
 
 Finally, a human-readable sentence describing the relationship, which is useful for proofreading and for having something to display to other humans, can be encapsulated in a `<desc>` child element with the language specified by an @xml:lang.
 
-Although it is possible to express nested or containing relationships between places in the `<relation>` element, as a policy decision, Syriaca.org prefers to document such relationships in `<location type="nested">` element instead.
+Although it is possible to express nested or containing relationships between places in the `<relation>` element, as a policy decision, Syriaca.org prefers to document such relationships in `<location type="nested">` element instead. See [`<location>`](#location).
 
 Although it is possible to express relationships between places and persons in the TEI markup for a place record, as a policy decision, Syriaca.org strongly prefers to document such relationships in the TEI document for the person record instead.
 
