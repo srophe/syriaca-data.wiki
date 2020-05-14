@@ -1,10 +1,10 @@
-# Archive of Deprecated Encodings
+# Archive of Deprecated Encoding Standards
 This wiki documents previous TEI encoding practices adopted by Syriaca.org which were subsequently deprecated and (hopefully!) purged from the data. These encoding rules are archived here to assist with understanding or transforming old versions of the Syriaca.org data set.
 
 # Deprecated Encodings from the TEI Encoding Manual for The Syriac Gazetteer
 
 ## `titleStmt/principal`
-Previously, the title statement identified the principal researcher. 
+Previously, the title statement identified the principal researcher. The use of the `<principal>` element was deprecated on 5/14/2020.
 
 Next the principal researcher is identified using the `<principal>` element:
 
