@@ -906,6 +906,7 @@ The `<relation>` element is generic, so Syriaca.org relies on the use of control
 
 * “share-a-name” describes two or more places which share an identical or similar name.
 * "see-also" identifies a general or otherwise unspecificed relationship between two or more places. This relationship frequently reflects data derived from the indices of printed maps or gazetteers.
+
 Future relationship names can be proposed to the editors as needed.
 
 For example, the settlement Abnaye (http://syriaca.org/place/882) shares a name with Abnaye the diocese (http://syriaca.org/place/2276), so in the TEI for the settlement, the `<relation>` element appears as follows:
