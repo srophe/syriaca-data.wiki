@@ -665,9 +665,16 @@ For example, in data derived from geographic index of David Wilmshurst’s _The 
 </location>
 ```
 
-Note that the the Syriaca.org encoding guidelines require the order of the containing places to proceed from smallest to largest in document order, i.e. "arranged in ascending sequence according to their size or administrative importance" (as recommended in the TEI guidelines), which implies that the first `<region>` element (`<region>Ṣapnā</region>`)is smaller than the second, and contained therein.
+Note that the the Syriaca.org encoding guidelines require the order of the containing places to proceed from smallest to largest in document order, i.e. "arranged in ascending sequence according to their size or administrative importance" (as recommended in the TEI guidelines), which implies that the first `<region>` element (`<region>Ṣapnā</region>`)is smaller than the second, and contained therein. The order of usage should be:
+```
+<district>
+<settlement>
+<region>
+<country>
+<bloc>
+```
 
-Both the `<region>` and `<settlement>` elements in this `<location>` element can have a @ref attribute which points to the Syriaca.org URI for these places.  This is useful for indicating relationships between places, and helps quickly disambiguate places of the same name.  With the URIs added, this example looks like:
+These child elements in TEI:location/@type="nested" can take a @ref attribute which points to the Syriaca.org URI for the contextually related places.  This is useful for indicating relationships between places, and helps quickly disambiguate places of the same name.  With the URIs added, the example above looks like:
 
 ```
 <location type="nested" source="#bibX-1">
