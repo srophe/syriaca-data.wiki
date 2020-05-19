@@ -7,5 +7,5 @@ This wiki serves as the documentation for the data encoding for the publications
 * _Gateway to the Syriac Saints_
 * _The New Handbook of Syriac Literature_
 * _Bibliotheca Hagiographica Syriaca Electronica_
-* and
+ and
 * _SPEAR: Syriac Persons Events and Relations_
