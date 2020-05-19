@@ -114,6 +114,10 @@ Dolabani's Syriac form was derived from Barsoum's Arabic, but reading a letter b
 <link target="#name518-3 #name518-3-deprecation"/>
 ```
 
+## `listRelation/relation/@mutual`
+Previously the @mutual values in the TEI:relation element could containt pointers to @xml:id values from elsewhere in the file document. This usage (shown in examples in the next section) was deprecated in 2020 to allow only Syriaca.org URIS to facilitate the serialization of linked data triples out of the TEI:relation data.
+
+
 ## `listRelation/relation/@name`
 
 Previously, relationships between places were documented using `<relation type="contains">`, but now we use `<location type="nested">`. Similarly, `<relation type="resided">` was used to indicate that a person lived in a place, but that use is now deprecated as well.
