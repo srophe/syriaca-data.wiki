@@ -694,6 +694,17 @@ In addition, it is possible to add to the textnode a label, if this will assist 
 	</location>
 ```
 
+When the nested geographic relationship has temporal limits, then any of the TEI att.datable and related attributes (@when, @notBefore, etc.) can be used on the `<location>` element to indicate the dates of the relationship. For example the encoding below indicates that the settlement of Edessa was part of the Roman province of Osrhoene and the Roman Empire but only until 641 C.E.
+
+```
+<location type="nested" source="#bib78-1" to="0641">
+	<region ref="http://syriaca.org/place/145">Osrhoene</region>
+	<country ref="http://syriaca.org/place/166">Roman Empire</country>
+</location>
+```
+
+Note that dates should only be marked as attributes on the `<location>` element not in the child elements (`<region>`, `<country>`, etc.). In the event that contextual relationships have different end or start dates, a separate `<location>` element should be used to encode each different date, even if the source for this data is the same in each `<location>`.
+
 Finally, it should also be noted that the element names provided by the TEI guidelines may not always match the geo-political terminology as used in the field of Syriac Studies and thus some translation is required for encoding into TEI XML. For example, there is a `<district>` element in TEI, but this element is defined by the TEI guidelines as a portion of a city, i.e. contained by a settlement. In the example above from David Wilmshurst, the term "district" is used by Wilmshurst to refer to a sub-region surrounding a city. Accordingly, Wilmshurst's "district" has been encoded as a `<region>` in TEI but labelled with the technical term used in the original source.
 
 Similarly, in some cases the TEI's political terminology is perhaps too narrow for pre-modern history. For example, the TEI only provides `<country>` and `<bloc>` as entities larger than a region. In this case, the Syriac Gazetteer has chosen to view the TEI element `<country>` as equivalent to the "sovereign state" entity as defined by the Getty Art and Architecture Thesaurus and the "state (polity)" place type as defined in [_Pleiades: A Gazetteer of Past Places_](https://pleiades.stoa.org/vocabularies/place-types), even if the term "country" is an anachronistic label for the Roman Empire ([http://syriaca.org/place/166](http://syriaca.org/place/166)). A full list of the place type definitions used by Syriac.org is available [here](http://syriaca.org/documentation/place-types.html).
