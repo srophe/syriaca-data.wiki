@@ -655,7 +655,7 @@ from Aleppo, now called Urfa.</quote>
 
 In the TEI P5 Guidelines, section [13.2.3.1](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ND.html#NDPLGU) provides a hierarchy of generic element names for Geo-political Place Names which can be used to describe a location in terms of its context in "geo-political or administrative units". The Syriac Gazetteer adds an @type="nested" annotation to the location when using these element names to indicate contextual relationships.
 
-For example in data derived from geographic index of David Wilmshurst’s _The Ecclesiastical Organisation of the Church of the East, 1318-1913_, a place is often indicated in the context of larger places which contain it: "Beni Shmūni, Arāden, Ṣapnā district, ʿAmādīyā region, 138" in the list of churches indicates Arāden is the city containing this church of Beni Shmūni, Ṣapnā district is the name of the smaller region containing that city, and ʿAmādīyā region is the name of the larger region containing that city.  This information can be encoded in a `<location>` element of @type="nested" as follows:
+For example, in data derived from geographic index of David Wilmshurst’s _The Ecclesiastical Organisation of the Church of the East, 1318-1913_ a place is often indicated in the context of larger places which contain it. Thus "Beni Shmūni, Arāden, Ṣapnā district, ʿAmādīyā region, 138" in the index of churches indicates Arāden is the city containing this church of Beni Shmūni, Ṣapnā district is the name of the smaller region containing that city, and ʿAmādīyā region is the name of the larger region containing that city.  This information can be encoded in a `<location>` element of @type="nested" as follows:
 
 ```
 <location type="nested" source="#bibX-1">
