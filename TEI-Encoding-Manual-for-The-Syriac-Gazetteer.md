@@ -520,7 +520,6 @@ Each place should have a brief (1-2 line) prose description which could be used 
 
 If the abstract comes from a print source, then it should be encapsulated by a `<quote>` element within the `<desc>` element, just as for prose descriptions from Barsoum or GEDSH as described below.
 
-
 If there are other prose descriptions (from Barsoum, for example, or the GEDSH entry heading), these are encapsulated within a `<quote>` element contained within a `<desc>` element.  The `<quote>` element should have a @source attribute whose value points to the bibliographic item from which this prose description is taken, while the `<desc>` element should have an @xml:lang attribute whose value identifies the language of the description.
 
 Example 1: The GEDSH entry heading for Edessa:
@@ -547,7 +546,24 @@ Example 2: The description of Edessa on page 516 of the Arabic translation of Af
 In an actual place TEI file, other elements will come between this `<desc>` and this `<bibl>`, such as any locations and the URIs for this place, as well as the three earlier `<bibl>` elements in this place.
 
 ### `<location>`
-If there is location information for this place, it should be encoded within one or more `<location>` items.  Each `<location>` item should have a @source attribute whose value points to the bibliographic item from which this location information was taken.  Depending on the nature of the location description, the `<location>` item can have different contents.  If the location is specified as a latitude-longitude coordinate pair, these numbers should be separated by a space with the latitude preceding the longitude and the pair encapsulated within a `<geo>` element within the `<location>` element.  It is possible to use different earth-coordinate systems, but the default one is the typical latitude and longitude system WGS-1984.  For example, a latitude-longitude pair for Edessa, taken from the GEDSH map data, could be represented as follows:
+If there is location information for this place, it should be encoded within one or more `<location>` items.  Each `<location>` item should have a @source attribute whose value points to the bibliographic item from which this location information was taken.  Depending on the nature of the location description, the `<location>` item can have different contents. The schema currently permits three @types of `<location>`.
+
+* location/@type="gps" with `<geo>`
+
+This type is used for GPS coordinate data.
+* location/@type="relative" with `<measure>`
+
+This type is used for relative or prose location data.
+
+* location/@type="nested" with various TEI elements for Geo-political Place Names
+
+This type is used for contextual location data, e.g. to describe a location in terms of larger geographic or political entities.
+
+If the record has data from multiple sources, a separate `<location>` element should be created for each data type from each source. Thus it is possible for a record to have multiple `<location>` elements which reference the same source and also to have multiple `<location>` elements of the same @type ("gps", "relative", "nested") if each represents a different source or even a different piece of data in a source.
+
+#### location/@type="gps" with `<geo>`
+
+If the location is specified as a latitude-longitude coordinate pair, these numbers should be separated by a space with the latitude preceding the longitude and the pair encapsulated within a `<geo>` element within the `<location>` element.  It is possible to use different earth-coordinate systems, but the default one is the typical latitude and longitude system WGS-1984.  For example, a latitude-longitude pair for Edessa, taken from the GEDSH map data, could be represented as follows:
 
 ```
 <location type="gps" source="bib78-1">
@@ -561,8 +577,11 @@ If a record represents a place type that is not definable by a single GPS coordi
 <geo>32.5 44.5</geo>
 </location>
 ```
-In the event that the record encodes multiple latitude and longitude coordinates (for example from different sources), each set of coordinates should be encoded in a separate `<location>` element. To inform the app which coordinates to use for mapping, the preferred `<location>` element must be marked with @subtype = "preferred". Alternate co-ordinates should be marked as @subtype = "alternate". Only the "preferred" location will be displayed on map views. This is required whenever more than one `<location>` element has coordinate data. If the location is also a representative point, as described above, replace @subtype="preferred" with @subtype="representative". Do not change the `<location>` elements of @subtype="alternate" as their representative nature is implied by the ‘preferred/representative’ `<location>` element. These stipulations do not apply to "relative" or prose location descriptions.
+In the event that the record encodes multiple latitude and longitude coordinates (for example from different sources), each set of coordinates should be encoded in a separate `<location>` element. To inform the app which coordinates to use for mapping, the preferred `<location>` element must be marked with @subtype = "preferred". Alternate co-ordinates should be marked as @subtype = "alternate". Only the "preferred" location will be displayed on map views. This is required whenever more than one `<location>` element has coordinate data. If the location is also a representative point, as described above, replace @subtype="preferred" with @subtype="representative". Do not change the `<location>` elements of @subtype="alternate" as their representative nature is implied by the ‘preferred/representative’ `<location>` element. 
 
+Similarly, if there are different GPS coordinates based on different sources, these should be put in different `<location>` elements each with a different @source attribute, rather than in multiple `<geo>` elements within a single `<location>`
+
+#### location/@type="relative" with `<measure>` and `<offset>`
 
 If the location is relative to another location, for example contained in the description of the place given by Barsoum, then the location description should be marked up.  First, the place name relative to which this current place is located should be encapsulated within a `<placeName>` element; this `<placeName>` element should have a @ref attribute whose value is the Syriaca.org URI of the place.  A measured distance (both the number and the units) should be encapsulated within a `<measure>` element, which can also take @unit and @quantity attributes whose values match the encapsulated text.  An indication of direction or other terms of relative location (e.g. "near", "overlooking") should be encapsulated in an `<offset>` tag.  
 
@@ -632,7 +651,7 @@ from Aleppo, now called Urfa.</quote>
 </bibl>
 ```
 
-If there are different GPS coordinates based on different sources, these should be put in different `<location>` elements rather than in multiple `<geo>` elements within a single `<location>` (which would imply they are "really the same place in the universe, but with different systems used to refer to it" according to TEI Guidelines 13.3.4.1).  The TEI guidelines recommend using a @type attribute when multiple locations are different ways of describing the same place.
+
 
 In the data from Wilmshurst’s geographic index, a place is often indicated in the context of larger places which contain it.  For example, "Beni Shmūni, Arāden, Ṣapnā district, ʿAmādīyā region, 138" in the list of churches indicates the city containing this church of Beni Shmūni, the name of the smaller region containing that city, and the name of the larger region containing that city.  This information can be encoded in a `<location>` element of @type="nested" as follows:
 
