@@ -902,15 +902,19 @@ The five URIs of Edessa (one from Syriaca.org, one from Pleiades, two different 
 ## Relationships using `<relation>`
 While the `<place>` element contains all the data defining, describing, and disambiguating the place, the `<listPlace>` element can also contain stand-off markup related to the conceptual place in a `<listRelation>` element which describes relationships between multiple places or between the primary place described in the TEI document and other Syriaca.org entities (e.g. persons). All `<relation>` elements must be contained within the same `<listRelation>` element. The `<relation>` should never occur within the `<place>` element. 
 
-The `<relation>` element is generic, so Syriaca.org relies on the use of controlled vocabularies from outside the TEI to describe the relationship. The `<relation>` element has a mandatory @name attribute whose value should define relationship (it can be thought of as the “verb” in the sentence). The @name attribute value cannot contain any spaces, so Syriaca.org maintains a standardized list of allowed values. Currently the only allowed relationship is to describe two places which share an identical or similar name. This relationship receives a @name attribute with the value “share-a-name” or "see-also". Future relationship names can be proposed to the editors as needed.
+The `<relation>` element is generic, so Syriaca.org relies on the use of controlled vocabularies from outside the TEI to describe the relationship. The `<relation>` element has a mandatory @name attribute whose value should define relationship (it can be thought of as the “verb” in the sentence). The @name attribute value cannot contain any spaces, so Syriaca.org maintains a standardized list of allowed values. Currently the only allowed relationships “share-a-name” or "see-also". 
+
+* “share-a-name” describes two or more places which share an identical or similar name.
+* "see-also" identifies a general or otherwise unspecificed relationship between two or more places. This relationship frequently reflects data derived from the indices of printed maps or gazetteers.
+Future relationship names can be proposed to the editors as needed.
 
 For example, the settlement Abnaye (http://syriaca.org/place/882) shares a name with Abnaye the diocese (http://syriaca.org/place/2276), so in the TEI for the settlement, the `<relation>` element appears as follows:
 
 ```
-<relation name="share-a-name" mutual="#place-882 http://syriaca.org/place/2276"/>
+<relation name="share-a-name" mutual="http://syriaca.org/place/882 http://syriaca.org/place/2276"/>
 ```
 
-If the relationship is mutual, as in the example above, then pointers to the entities among which this relationship holds are given as space separated values in a @mutual attribute. Currently the only relationships in use are “share-a-name” and "see-also" which are considered mutual relations. In future development of the mark up, if there is a subject and object in this relationship, pointer(s) to the subject(s) are given as space separated values in the @active attribute and pointer(s) to the object(s) are given in the @passive attribute.  These pointers can be URIs for the entity in question, or pointers to @xml:id values from elsewhere in this document.  
+If the relationship is mutual, as in the example above, then pointers to the entities among which this relationship holds are given as space separated values in a @mutual attribute. Currently the only relationships in use are “share-a-name” and "see-also" which are considered mutual relations. In future development of the mark up, if there is a subject and object in this relationship, pointer(s) to the subject(s) are given as space separated values in the @active attribute and pointer(s) to the object(s) are given in the @passive attribute. To facilitate the serialization of linked data triples from the TEI file, these pointers must be Syriaca.org URIs for the entities in question.
 
 Finally, a human-readable sentence describing the relationship, which is useful for proofreading and for having something to display to other humans, can be encapsulated in a `<desc>` child element with the language specified by an @xml:lang.
 
