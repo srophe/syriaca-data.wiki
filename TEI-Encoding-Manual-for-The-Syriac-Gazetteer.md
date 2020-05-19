@@ -551,7 +551,7 @@ If there is location information for this place, it should be encoded within one
 * location/@type="gps" with `<geo>`
 
 This type is used for GPS coordinate data.
-* location/@type="relative" with `<measure>`
+* location/@type="relative" with `<measure>` and `<offset>`
 
 This type is used for relative or prose location data.
 
@@ -651,9 +651,11 @@ from Aleppo, now called Urfa.</quote>
 </bibl>
 ```
 
+#### location/@type="nested" with various TEI elements for Geo-political Place Names
 
+In the TEI P5 Guidelines, section [13.2.3.1](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ND.html#NDPLGU) provides a hierarchy of generic element names for Geo-political Place Names which can be used to describe a location in terms of its context in "geo-political or administrative units". The Syriac Gazetteer adds an @type="nested" annotation to the location when using these element names to indicate contextual relationships.
 
-In the data from Wilmshurst’s geographic index, a place is often indicated in the context of larger places which contain it.  For example, "Beni Shmūni, Arāden, Ṣapnā district, ʿAmādīyā region, 138" in the list of churches indicates the city containing this church of Beni Shmūni, the name of the smaller region containing that city, and the name of the larger region containing that city.  This information can be encoded in a `<location>` element of @type="nested" as follows:
+For example in data derived from geographic index of David Wilmshurst’s _The Ecclesiastical Organisation of the Church of the East, 1318-1913_, a place is often indicated in the context of larger places which contain it: "Beni Shmūni, Arāden, Ṣapnā district, ʿAmādīyā region, 138" in the list of churches indicates Arāden is the city containing this church of Beni Shmūni, Ṣapnā district is the name of the smaller region containing that city, and ʿAmādīyā region is the name of the larger region containing that city.  This information can be encoded in a `<location>` element of @type="nested" as follows:
 
 ```
 <location type="nested" source="#bibX-1">
@@ -663,7 +665,9 @@ In the data from Wilmshurst’s geographic index, a place is often indicated in 
 </location>
 ```
 
-Note that the `<district>` element in TEI is defined to be a portion of a city, not a small region surrounding a city, as the term is used by Wilmshurst.  Note also that the order of the containing places is from smallest to largest, which implies that the first `<region>` element is smaller than the second, and contained therein.
+Note that the the Syriaca.org encoding guidelines require the order of the containing places to proceed from smallest to largest in document order, i.e. "arranged in ascending sequence according to their size or administrative importance" (as recommended in the TEI guidelines), which implies that the first `<region>` element (`<region>Ṣapnā</region>`)is smaller than the second, and contained therein.
+
+It should also be noted that the element names provided by the TEI guidelines may not match `<district>` element in TEI is defined to be a portion of a city, not a small region surrounding a city, as the term is used by Wilmshurst.  Note also that 
 
 Both the `<region>` and `<settlement>` elements in this `<location>` element can have a @ref attribute which points to the Syriaca.org URI for these places.  This is useful for indicating relationships between places, and helps quickly disambiguate places of the same name.  With the URIs added, this example looks like:
 
@@ -672,6 +676,16 @@ Both the `<region>` and `<settlement>` elements in this `<location>` element can
 		<settlement ref="http://syriaca.org/place/256">Arāden</settlement>
 		<region ref="http://syriaca.org/place/783">Ṣapnā</region>
 		<region ref="http://syriaca.org/place/703">ʿAmādīyā</region>
+	</location>
+```
+
+In addition, it is possible to add to the textnode a label, if this will assist the user:
+
+```
+<location type="nested" source="#bibX-1">
+		<settlement ref="http://syriaca.org/place/256">Arāden settlement</settlement>
+		<region ref="http://syriaca.org/place/783">Ṣapnā district</region>
+		<region ref="http://syriaca.org/place/703">ʿAmādīyā region</region>
 	</location>
 ```
 
