@@ -667,8 +667,6 @@ For example, in data derived from geographic index of David Wilmshurst’s _The 
 
 Note that the the Syriaca.org encoding guidelines require the order of the containing places to proceed from smallest to largest in document order, i.e. "arranged in ascending sequence according to their size or administrative importance" (as recommended in the TEI guidelines), which implies that the first `<region>` element (`<region>Ṣapnā</region>`)is smaller than the second, and contained therein.
 
-It should also be noted that the element names provided by the TEI guidelines may not match `<district>` element in TEI is defined to be a portion of a city, not a small region surrounding a city, as the term is used by Wilmshurst.  Note also that 
-
 Both the `<region>` and `<settlement>` elements in this `<location>` element can have a @ref attribute which points to the Syriaca.org URI for these places.  This is useful for indicating relationships between places, and helps quickly disambiguate places of the same name.  With the URIs added, this example looks like:
 
 ```
@@ -689,6 +687,9 @@ In addition, it is possible to add to the textnode a label, if this will assist 
 	</location>
 ```
 
+Finally, it should also be noted that the element names provided by the TEI guidelines may not always match the geo-political terminology as used in the field of Syriac Studies and thus some translation is required for encoding into TEI XML. For example, there is a `<district>` element in TEI, but this element is defined by the TEI guidelines as a portion of a city, i.e. contained by a settlement. In the example above from David Wilmshurst, the term "distric" is used by Wilmshurst to refer to a sub-region surrounding a city. Accordingly, Wilmshurst's "district" has been encoded as a `<region>` in TEI but labelled with the technical term used in the original source.
+
+Similarly, in some cases the TEI's political terminology is perhaps too narrow for pre-modern history. For example, the TEI only provides `<country>` and `<bloc>` as entities larger than a region. In this case, the Syriac Gazetteer has chosen to view the TEI element `<country>` as equivalent to the "sovereign state" entity as defined by the Getty Art and Architecture Thesaurus and the "state (polity)" place type as defined in [_Pleiades: A Gazetteer of Past Places_](https://pleiades.stoa.org/vocabularies/place-types), even if the term "country" it is slightly anachronistic label for the Roman Empire ([http://syriaca.org/place/166])(http://syriaca.org/place/166).
 ### `<event>` (optional)
 The `<event>` element is used to indicate events which happened to a place, such as being founded, being destroyed, or anything else. To distinguish the use of `event` for historical events from the same `event` element for attestations ([see below](#attestations-using-event-optional)) the `event` must take @type of "other". The event can be described using a `<p>` element, within the `<event>` element.  The date of the event can be indicated by attributes (@when, @notBefore, @notAfter, @from, @to) all of which take values in the yyyy-mm-dd format of the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date and time format standards, with the extra adaptations for the year zero and dates before the common era published by the W3C in [XML Schema Part 2: Datatypes Second Edition](https://www.w3.org/TR/xmlschema-2/#dateTime)). Syriaca.org maintains an additional documentation page for [Dating Conventions](http://syriaca.org/documentation/wiki.html?wiki-page=/Dating-Conventions&wiki-uri=https://github.com/srophe/srophe-app-data/wiki) which should also be consulted by users and editors of _The Syriac Gazetteer_.
 
