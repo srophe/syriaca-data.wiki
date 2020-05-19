@@ -1,6 +1,6 @@
 Welcome to the srophe-app-data wiki!
 
-This wiki serves as the documentation for the data encoding for the publications of Syriaca.org, including:
+This wiki serves as the documentation of the data encoding for the publications of Syriaca.org, including:
 
 * _The Syriac Gazetteer_
 * _The Syriac Biographical Dictionary_
