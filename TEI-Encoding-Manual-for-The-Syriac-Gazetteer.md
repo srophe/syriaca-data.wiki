@@ -178,7 +178,7 @@ At present there are three attributes attached to the https://srophe.app namespa
 This attribute is used to provide additional annotation in cases where the TEI attribute classes were insufficient. @srophe:tags="#syriaca-headword" is used to mark the headword in each place xml file. [See examples below](#srophetagssyriaca-headword).
 
 ### @srophe:computed-start & @srophe:computed-end
-This attribute is used to provide additional precision on chronological data in cases where the Srophé App's functions require a greater level of precision than available in the historical sources. See [See examples below]()
+This attribute is used to provide additional precision on chronological data in cases where the Srophé App's functions require a greater level of precision than available in the historical sources. See [See examples below](#srophecomputed-start--srophecomputed-end-1)
 
 ## `<fileDesc>`
 Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
