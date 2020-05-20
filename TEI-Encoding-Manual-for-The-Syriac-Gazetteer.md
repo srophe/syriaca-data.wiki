@@ -878,7 +878,7 @@ As evident from the examples above, ancient and medieval chronological data can 
 	<precision match="@to" notBefore="0605" srophe:computed-start="0605-01-01"/>
 </state>
 ```
-The values provided in @srophe:computed-start and @srophe:computed-end are an approximation for the use of the Srophé App only. These dates will not appear in the HTML view of the record, nor should human users consider them to be anything other than heuristic values to permit calculations. The dates are intentionally set to January 1 (the earliest possible date possible) because the actual date is unknown.
+The values provided in @srophe:computed-start and @srophe:computed-end are an approximation for the use of the Srophé App only. These dates will not appear in the HTML view of the record, nor should human users consider them to be anything other than heuristic values to permit calculations. The dates are intentionally set to January 1 (the earliest possible date possible) because the actual date is unknown. In the even that a month was specified in the source but not a day, the first of that month is the computed date used in @srophe:computed-start and @srophe:computed-end.
 
 ### Confessions using `<state type="confession">` (optional)
 Some places, such as churches or monasteries, have declared religious identities.  Other places, such as cities, may be home to representatives of multiple different religions.  Still other places, such as rivers or mountains, have no particular confessional identity in themselves, although they may be venerated particularly by adherents to one or more religions.
