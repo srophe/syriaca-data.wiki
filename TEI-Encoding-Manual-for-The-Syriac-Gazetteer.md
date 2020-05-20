@@ -175,7 +175,10 @@ At present there are three attributes attached to the https://srophe.app namespa
 * @srophe:computed-end
 
 ### @srophe:tags
-This attribute is used to provide additional annotation in cases where the TEI attribute classes were insufficient. @srophe:tags="#syriaca-headword" is used to mark the headword in each place xml file (see examples below []().
+This attribute is used to provide additional annotation in cases where the TEI attribute classes were insufficient. @srophe:tags="#syriaca-headword" is used to mark the headword in each place xml file. [See examples below](#srophetagssyriaca-headword).
+
+### @srophe:computed-start & @srophe:computed-end
+This attribute is used to provide additional precision on chronological data in cases where the Srophé App's functions require a greater level of precision than available in the historical sources. See [See examples below]()
 
 ## `<fileDesc>`
 Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
@@ -861,7 +864,18 @@ For a third example, Karka d-Ledan (place/656) was a diocese of the Church of th
 </state>
 ```
 
-As a final example, the Tigris (place/202), as a natural feature, `<state type="existence"/>` without any temporal attributes, because it is presumed to have always existed throughout recorded history.
+As another example, the Tigris (place/202), as a natural feature, `<state type="existence"/>` without any temporal attributes, because it is presumed to have always existed throughout recorded history.
+
+#### @srophe:computed-start & @srophe:computed-end
+As evident from the examples above ancient and medieval chronological data can often be imprecise in terms of dates. It is quite common for an historical source to indicate only the year of an event rather than a specific month or day. The Srophé App has several tools and functions for sorting data by date, such as a timeline function. For these functions to calculate a date range, however, it is necessary to provide an ISO month and day even when one is not known. Accordingly, Syriaca.org has established a two-part encoding process to both maintain the original imprecision of the source (i.e no date, no month) and to also provide the Srophé App with precise dates that can be used for calculations. The encoding policy is as follows. All dates should be encoded with only the precision available from the historical sources following the patterns above. After this data has been entered but before finalization of the xml file, a data maintenance script is run on the data to create a second set of date encodings uinsg the @srophe:computed-start and @srophe:computed-end attributes attached to the https://srophe.app namespace. These encodings are always machine-generated and updated and should not be encoded by hand. The result (based on the example above from Karka d-Ledan (place/656)) is:
+
+```
+<state type="existence" from="0410" to="0605" srophe:computed-end="0605-01-01" srophe:computed-start="0410-01-01">
+	<precision match="@from" notAfter="0410" srophe:computed-end="0410-01-01"/>
+	<precision match="@to" notBefore="0605" srophe:computed-start="0605-01-01"/>
+</state>
+```
+The values provided in @srophe:computed-start and @srophe:computed-end are an approximation for the use of the Srophé App only. These dates will not appear in the HTML view of the record, nor should human users consider them to be anything other than heuristic values to permit calculations. The dates are intentionally set to January 1 (the earliest possible date possible) because the actual date is unknown.
 
 **Note:** This use of the `<precision>` element was added to the TEI guidelines by the TEI consortium at the request of Syriaca.org for the specific use cases described above. Additional documentation can be found (as of 2018) at [TEI Feature Request #519](https://sourceforge.net/p/tei/feature-requests/519/) and [The TEI-L discussion list](https://listserv.brown.edu/archives/cgi-bin/wa?A2=tei-l;fc2bf4f.1307).
 
