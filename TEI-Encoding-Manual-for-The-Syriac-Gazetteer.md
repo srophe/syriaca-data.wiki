@@ -3,6 +3,8 @@
 
 [The TEI Header](#the-tei-header)
 
+[Namespace Declaration](#namespace-declaration-of-sroph%C3%A9-app-attributes)
+
 [`<fileDesc>`](#filedesc)
 
 [`<titleStmt>`](#titlestmt)
