@@ -1001,7 +1001,9 @@ The five URIs of Edessa (one from Syriaca.org, one from Pleiades, two different 
 ```
 
 ## Relationships using `<relation>`
-While the `<place>` element contains all the data defining, describing, and disambiguating the place, the `<listPlace>` element can also contain stand-off markup related to the conceptual place in a `<listRelation>` element which describes relationships between multiple places or between the primary place described in the TEI document and other Syriaca.org entities (e.g. persons). All `<relation>` elements must be contained within the same `<listRelation>` element. The `<relation>` should never occur within the `<place>` element. 
+While the `<place>` element contains all the data defining, describing, and disambiguating the place, the `<listPlace>` element can also contain stand-off markup related to the conceptual place in a `<listRelation>` element which describes relationships between multiple places or between the primary place described in the TEI document and other Syriaca.org entities (e.g. persons). 
+
+There is only one `<listRelation>` element per xml file and it should contain all the `<relation>` elements. The `<relation>` should never occur within the `<place>` element. 
 
 The `<relation>` element is generic, so Syriaca.org relies on the use of controlled vocabularies from outside the TEI to describe the relationship. The `<relation>` element has a mandatory @name attribute whose value should define relationship (it can be thought of as the “verb” in the sentence). The @name attribute value cannot contain any spaces, so Syriaca.org maintains a standardized list of allowed values. Currently the only allowed relationships “share-a-name” or "see-also". 
 
