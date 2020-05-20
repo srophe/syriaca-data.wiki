@@ -47,7 +47,7 @@
 
 [Attestations using `<event>` (optional)](#attestations-using-event-optional)
 
-[Duration of place using `<state>` (optional)](#duration-of-place-using-state)
+[Duration of place using `<state>` (optional)](#duration-of-place-using-state-optional)
 
 [Confessions using `<state type="confession">` (optional)](#confessions-using-state-typeconfession-optional)
 
