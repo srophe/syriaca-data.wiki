@@ -155,7 +155,7 @@ In addition to the core elements described above, a place record may optionally 
 The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a namespace declaration, a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).
 
 ## Namespace Declaration of Srophé App Attributes
-_The Syriac Gazetteer_ is deployed using a customization of the Srophé App (https://srophe.app). The Srophé App includes a few modifications of the TEI schema to create new attributes specific to the domains of digital cultural heritage or Syriac Studies. Following the recommendations of section [23.3.2](https://tei-c.org/release/doc/tei-p5-doc/en/html/USE.html#MDNS) of the TEI P5 guidelines, these non-TEI attributes are attached to the https://srophe.app namespace in a namespace declaration in the TEI:header. Specifically, this namespaces is declared in the `<TEI>` root element as an alternate (not default) namespace.
+_The Syriac Gazetteer_ is deployed using a customization of the Srophé App (https://srophe.app). The Srophé App includes a few modifications of the TEI schema to create new attributes specific to the scholarly needs of the fields of digital cultural heritage and Syriac Studies. Following the recommendations of section [23.3.2](https://tei-c.org/release/doc/tei-p5-doc/en/html/USE.html#MDNS) of the TEI P5 guidelines, these non-TEI attributes are attached to the https://srophe.app namespace in a namespace declaration in the TEI:header. Specifically, this namespaces is declared in the `<TEI>` root element as an alternate (not default) namespace.
 
 Here is an example:
 ```
@@ -175,7 +175,7 @@ At present there are three attributes attached to the https://srophe.app namespa
 * @srophe:computed-end
 
 ### @srophe:tags
-This attribute is used to provide additional annotation in cases where the TEI attribute classes were insufficient. Currently it is used for two purposes. @srophe:tags="#syriaca-headword" is used to mark the headword in each place xml file (see examples below in  @srophe:tags="#syriaca-simplified-script" is used to indicagte
+This attribute is used to provide additional annotation in cases where the TEI attribute classes were insufficient. @srophe:tags="#syriaca-headword" is used to mark the headword in each place xml file (see examples below []().
 
 ## `<fileDesc>`
 Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
@@ -514,7 +514,7 @@ If an identical name is contained in multiple sources, the value of the @source 
 </placeName>
 ```
 
-#### srophe:tags="#syriaca-headword"
+#### @srophe:tags="#syriaca-headword"
 Using a feature native to the Srophé App, Syriaca.org designates one English name and (where available) one Syriac name as preferred name forms for use in headers, alphabetizing search result lists, etc. These Syriaca.org preferred name forms are indicated by the use of a non-TEI attribute on the `<placeName>` element whose value is "#syriaca-headword". This attribute is attached to the namespace https://srophe.app associated with the Srophé App.
 
 Here is an example where "Edessa" is the Syriaca.org headword for a place:
