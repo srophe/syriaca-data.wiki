@@ -169,6 +169,14 @@ Here is an example:
    <teiHeader>
 ```
 
+At present there are three attributes attached to the https://srophe.app namespace. They are:
+* @srophe:tags
+* @srophe:computed-start
+* @srophe:computed-end
+
+### @srophe:tags
+This attribute is used to provide additional annotation in cases where the TEI attribute classes were insufficient. Currently it is used for two purposes. @srophe:tags="#syriaca-headword" is used to mark the headword in each place xml file (see examples below in  @srophe:tags="#syriaca-simplified-script" is used to indicagte
+
 ## `<fileDesc>`
 Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
 
@@ -328,7 +336,7 @@ The `<sourceDesc>` element is also a mandatory component of the `<fileDesc>` ele
 ```
 
 ## `<encodingDesc>`
-The `<encodingDesc>` element of the `<teiHeader>` is used for indicating aspects of the process of encoding the text.  Although our person and place data are "born digital," they nevertheless have certain editorial decisions regarding how they have used data derived from print resources, and certain tags available for use in our @syriaca-tags attribute.  Those sorts of details are encoded here.
+The `<encodingDesc>` element of the `<teiHeader>` is used for indicating aspects of the process of encoding the text.  Although our person and place data are "born digital," they nevertheless have certain editorial decisions regarding how they have used data derived from print resources, and certain tags available for use in our @srophe:tags attribute.  Those sorts of details are encoded here.
 
 ### `<editorialDecl>`
 The first element within an `<encodingDesc>` is the `<editorialDecl>`, which indicates editorial decisions regarding how the source documents were handled.  An `<editorialDecl>` cannot directly contain prose, so a prose description of each editorial decision should be wrapped in a `<p>` element.  References to particular bibliographic entries can have their Syriaca.org URIs wrapped in an `<idno>` for specificity.  The first `<p>` element should contain a pointer to the Syriaca.org documentation.  For example:
@@ -349,7 +357,7 @@ http://syriaca.org/documentation</ref>.</p>
 ```
 
 ### `<classDesc>`
-The class declaration contains one or more taxonomies defining any classificatory codes used elsewhere in the text. There are various tags which Syriaca.org uses to mark elements for a variety of purposes.   Syriaca.org’s preferred name forms are tagged with "syriaca-headword", for example.  These tags are represented by `<category>` elements within a `<taxonomy>` element within a `<classDecl>` element after the `<editorialDecl>` element within the `<encodingDesc>`.  Each `<category>` has an @xml:id attribute whose value is the tag.  Within the `<category>` element is a `<catDesc>` element which contains a brief prose description of the category’s purpose.
+The class declaration contains one or more taxonomies defining any classificatory codes used elsewhere in the text. There are various @srophe:tags values which Syriaca.org uses to mark elements for a variety of purposes.   Syriaca.org’s preferred name forms are tagged with "syriaca-headword", for example.  These tags are represented by `<category>` elements within a `<taxonomy>` element within a `<classDecl>` element after the `<editorialDecl>` element within the `<encodingDesc>`.  Each `<category>` has an @xml:id attribute whose value is the tag.  Within the `<category>` element is a `<catDesc>` element which contains a brief prose description of the category’s purpose.
 	For example, the encoding of "syriaca-headword" might look as follows:
 
 ```
@@ -506,7 +514,10 @@ If an identical name is contained in multiple sources, the value of the @source 
 </placeName>
 ```
 
-Syriaca.org designates one English name and (where available) one Syriac name as preferred name forms for use in headers, search result lists, etc.  These Syriaca.org preferred name forms are indicated by an attribute @syriaca-tags of the `<placeName>` element whose value is "#syriaca-headword".  Since "Edessa" is also the Syriaca.org headword for this place, the markup for this place name looks as follows:
+#### srophe:tags="#syriaca-headword"
+Using a feature native to the Srophé App, Syriaca.org designates one English name and (where available) one Syriac name as preferred name forms for use in headers, alphabetizing search result lists, etc. These Syriaca.org preferred name forms are indicated by the use of a non-TEI attribute on the `<placeName>` element whose value is "#syriaca-headword". This attribute is attached to the namespace https://srophe.app associated with the Srophé App.
+
+Here is an example where "Edessa" is the Syriaca.org headword for a place:
 
 ```
 <placeName xml:id="name78-1" xml:lang="en"
@@ -515,6 +526,10 @@ Syriaca.org designates one English name and (where available) one Syriac name as
 	Edessa
 </placeName>
 ```
+
+To facilitate sorting and browsing, the srophe:tags="#syriaca-headword" can be used only once per language (as indicated in the @xml:lang value). Accordingly, each record must have one and only one `<placeName>` element with the combination of @srophe:tags="#syriaca-headword" and @xml:lang="en". The use of an English headword is required, but the use of Syriac headword is only recommended because a Syriac name form may not exist for all entities (for example Nashville, TN). In addition to English and Syriac, the @srophe:tags="#syriaca-headword" may also be used to indicate preferred forms in other languages such as Arabic or French at the discretion of editors.
+
+#### @resp
 
 It sometimes happens that a place name was generated by Syriaca.org for consistency of transcription, without having been derived from a print resource.  In that case alone, no @source attribute may be given.  Instead, a @resp attribute should be included with the value "http://syriaca.org".  For example, the English headword of http://syriaca.org/place/518 is "Mount Qāsiyūn", which was not found in any of the reference sources so far consulted.  This place name is therefore marked up as follows:
 
