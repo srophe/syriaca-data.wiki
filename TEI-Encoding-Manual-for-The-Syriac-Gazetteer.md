@@ -520,7 +520,7 @@ If an identical name is contained in multiple sources, the value of the @source 
 #### @srophe:tags="#syriaca-headword"
 Using a feature native to the Srophé App, Syriaca.org designates one English name and (where available) one Syriac name as preferred name forms for use in headers, alphabetizing search result lists, etc. These Syriaca.org preferred name forms are indicated by the use of a non-TEI attribute on the `<placeName>` element whose value is "#syriaca-headword". This attribute is attached to the namespace https://srophe.app associated with the Srophé App.
 
-Here is an example where "Edessa" is the Syriaca.org headword for a place:
+Here is an example where "Edessa" is the Syriaca.org English headword for a place:
 
 ```
 <placeName xml:id="name78-1" xml:lang="en"
