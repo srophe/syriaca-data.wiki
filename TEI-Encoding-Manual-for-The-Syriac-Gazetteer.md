@@ -70,10 +70,10 @@ _The Syriac Gazetteer_ is a geographical reference work of [Syriaca.org](http://
 <?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
 <TEI
 	xml:lang="en"
+	xmlns="http://www.tei-c.org/ns/1.0"
 	xmlns:xi="http://www.w3.org/2001/XInclude"
 	xmlns:svg="http://www.w3.org/2000/svg"
 	xmlns:math="http://www.w3.org/1998/Math/MathML"
-	xmlns="http://www.tei-c.org/ns/1.0"
 	xmlns:srophe="https://srophe.app">
    <teiHeader>
     	<fileDesc>
@@ -161,10 +161,10 @@ Here is an example:
 ```
 <TEI
 	xml:lang="en"
+	xmlns="http://www.tei-c.org/ns/1.0"
 	xmlns:xi="http://www.w3.org/2001/XInclude"
 	xmlns:svg="http://www.w3.org/2000/svg"
 	xmlns:math="http://www.w3.org/1998/Math/MathML"
-	xmlns="http://www.tei-c.org/ns/1.0"
 	xmlns:srophe="https://srophe.app">
    <teiHeader>
 ```
