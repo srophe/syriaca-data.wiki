@@ -71,7 +71,8 @@ _The Syriac Gazetteer_ is a geographical reference work of [Syriaca.org](http://
 	xmlns:xi="http://www.w3.org/2001/XInclude"
 	xmlns:svg="http://www.w3.org/2000/svg"
 	xmlns:math="http://www.w3.org/1998/Math/MathML"
-	xmlns="http://www.tei-c.org/ns/1.0">
+	xmlns="http://www.tei-c.org/ns/1.0"
+	xmlns:srophe="https://srophe.app">
    <teiHeader>
     	<fileDesc>
         	<titleStmt>
@@ -149,7 +150,22 @@ http://syriaca.org/documentation/headwords</ref>.</catDesc>
 In addition to the core elements described above, a place record may optionally contain additional information indicating events which happened in or to that place, religious affiliations, attestations of a name in a primary source, indications that a name is erroneous, or relationships to other places.  Confessional affiliations and events will be indicated by elements within a `<place>` element, respectively by `<state>` and `<event>` elements.  Attestations will be encapsulated within an `<event>` which is linked to the `<placeName>` by a `<link>` element, while erroneous names will be indicated by a `<note>` which is linked to the name.  Relationships can be encoded using a sibling of the `<place>` element within the `<listPlace>` element, namely `<relation>`.
 
 # The TEI Header
-The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).  
+The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a namespace declaration, a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).
+
+## Namespace Declaration of Srophé App Attributes
+_The Syriac Gazetteer_ is deployed using a customization of the Srophé App (https://srophe.app). The Srophé App includes a few modifications of the TEI schema to create new attributes specific to the domains of digital cultural heritage or Syriac Studies. Following the recommendations of section [23.3.2](https://tei-c.org/release/doc/tei-p5-doc/en/html/USE.html#MDNS) of the TEI P5 guidelines, these non-TEI attributes are attached to the https://srophe.app namespace in a namespace declaration in the TEI:header. Specifically, this namespaces is declared in the `<TEI>` root element as an alternate (not default) namespace.
+
+Here is an example:
+```
+<TEI
+	xml:lang="en"
+	xmlns:xi="http://www.w3.org/2001/XInclude"
+	xmlns:svg="http://www.w3.org/2000/svg"
+	xmlns:math="http://www.w3.org/1998/Math/MathML"
+	xmlns="http://www.tei-c.org/ns/1.0"
+	xmlns:srophe="https://srophe.app">
+   <teiHeader>
+```
 
 ## `<fileDesc>`
 Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
