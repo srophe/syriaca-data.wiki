@@ -843,7 +843,10 @@ For example, Kashkar ([place/111](http://syriaca.org/place/111.html)) is an anci
 </state>
 ```
 
-The interpretation of this element varies with the type of place.  A settlement, (city) quarter, or fortification "exists" when it is inhabited, i.e. occupied by a population, not when its ruins are dug up by archaeologists.  A church, monastery, or building "exists" when it is functioning as such, not when its ruins are all that remain, although some re-purposing is permitted.  A state or a province "exists" when it is an administrative or governmental unit, while a region "exists" in those periods in which it is considered a culturally recognizable geographic marker.  If the period of "existence" continues to the present, it does not need a @to attribute.
+
+**Note:** This use of the `<precision>` element was added to the TEI guidelines by the TEI consortium at the request of Syriaca.org for the specific use cases described above. Additional documentation can be found (as of 2018) at [TEI Feature Request #519](https://sourceforge.net/p/tei/feature-requests/519/) and [The TEI-L discussion list](https://listserv.brown.edu/archives/cgi-bin/wa?A2=tei-l;fc2bf4f.1307).
+
+The interpretation of state/@type="existence" varies with the type of place.  A settlement, (city) quarter, or fortification "exists" when it is inhabited, i.e. occupied by a population, not when its ruins are dug up by archaeologists.  A church, monastery, or building "exists" when it is functioning as such, not when its ruins are all that remain, although some re-purposing is permitted.  A state or a province "exists" when it is an administrative or governmental unit, while a region "exists" in those periods in which it is considered a culturally recognizable geographic marker.  If the period of "existence" continues to the present, it does not need a @to attribute.
 
 For another example, Barsoum says that Mor Behnam Hermitage (place/658) was inhabited until the beginnings of the 17th century, which we have interpreted to mean it was abandoned by 1625:
 
@@ -876,8 +879,6 @@ As evident from the examples above ancient and medieval chronological data can o
 </state>
 ```
 The values provided in @srophe:computed-start and @srophe:computed-end are an approximation for the use of the Srophé App only. These dates will not appear in the HTML view of the record, nor should human users consider them to be anything other than heuristic values to permit calculations. The dates are intentionally set to January 1 (the earliest possible date possible) because the actual date is unknown.
-
-**Note:** This use of the `<precision>` element was added to the TEI guidelines by the TEI consortium at the request of Syriaca.org for the specific use cases described above. Additional documentation can be found (as of 2018) at [TEI Feature Request #519](https://sourceforge.net/p/tei/feature-requests/519/) and [The TEI-L discussion list](https://listserv.brown.edu/archives/cgi-bin/wa?A2=tei-l;fc2bf4f.1307).
 
 ### Confessions using `<state type="confession">` (optional)
 Some places, such as churches or monasteries, have declared religious identities.  Other places, such as cities, may be home to representatives of multiple different religions.  Still other places, such as rivers or mountains, have no particular confessional identity in themselves, although they may be venerated particularly by adherents to one or more religions.
