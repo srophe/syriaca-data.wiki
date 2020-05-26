@@ -212,7 +212,13 @@ Next within the `<titleStmt>` the funding bodies are identified by use of the `<
 <funder>The International Balzan Prize Foundation</funder>
 ```
 
-The general editors for this domain of Syriaca.org are then listed in successive `<editor>` elements, each with a @role attribute with value "general" and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the general editor is the content of the `<editor>` element.  Other editors are listed with @role attributes further delineating their precise roles. The following values can be used for the @role attribute: 1) “creator”:  the main author responsible for the document; 2) “code-author”: the person responsible for the creation of the XML encoding; 3) “content-author”: the person responsible for the content encoded in this document by another person; and 4) “contributor”: a person who contributed some data but is not the main person responsible for the document.
+The general editors for this domain of Syriaca.org are then listed in successive `<editor>` elements, each with a @role attribute with value "general" and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the general editor is the content of the `<editor>` element.  Other editors are listed with @role attributes further delineating their precise roles. 
+
+The following values can be used for the @role attribute: 
+1) “creator”:  the main author responsible for the document; 
+2) “code-author”: the person responsible for the creation of the XML encoding; 
+3) “content-author”: the person responsible for the content encoded in this document by another person;
+4) “contributor”: a person who contributed some data but is not the main person responsible for the document.
 
 There may be duplicates between general editors and editors labeled with the four roles above.  So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
 
@@ -227,7 +233,7 @@ There may be duplicates between general editors and editors labeled with the fou
 		David A. Michelson</editor>
 ```
 
-Both the editors and otehr parties who are responsible for the creation of this TEI place record are then identified individually in `<respStmt>` elements (`<resp>` stands for "responsibility"). The schema requires teh record have at least one `<respStmt>` which would describe the contribution of the `<editor role="creator">`. Most records will have multiple `<respStmt>` elements, especially in cases where there were contributions made by persons who do not fall into the available @role values. The contents of the `<respStmt>` element are the description of the responsibility wrapped in a `<resp>` element followed by the name of the responsible party contained in a `<name>` element.  The `<name>` element should take a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  Additional participants in the creation of the file, for example by entering Syriac or Arabic text, can be given additional `<respStmt>` entries.  In this case, the full `<titleStmt>` of the TEI file containing Edessa might look as follows:
+Both the editors and other parties who are responsible for the creation of this TEI place record are then identified individually in `<respStmt>` elements (`<resp>` stands for "responsibility"). The schema requires the record have at least one `<respStmt>` which would describe the contribution of the `<editor role="creator">`. Most records will have multiple `<respStmt>` elements, especially in cases where there were contributions made by persons who do not fall into the available @role values. The contents of the `<respStmt>` element are the description of the responsibility wrapped in a `<resp>` element followed by the name of the responsible party contained in a `<name>` element.  The `<name>` element should take a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  Additional participants in the creation of the file, for example by entering Syriac or Arabic text, can be given additional `<respStmt>` entries.  In this case, the full `<titleStmt>` of the TEI file containing Edessa might look as follows:
 
 ```
 <titleStmt>
