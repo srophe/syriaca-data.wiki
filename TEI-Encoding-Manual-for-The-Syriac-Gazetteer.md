@@ -47,7 +47,7 @@
 
 [Attestations using `<event>` (optional)](#attestations-using-event-optional)
 
-[Duration of place using `<state>` /@type=”existence” (optional)](#duration-of-place-using-state-optional)
+[Duration of place using `<state type=”existence”>` (optional)](#duration-of-place-using-state-optional)
 
 [Confessions using `<state type="confession">` (optional)](#confessions-using-state-typeconfession-optional)
 
@@ -824,7 +824,7 @@ The attestation event could be indicated as follows:
 
 Note the `<link>` element within the `<event>`, which points to the `<placeName>`.
 
-### Duration of place using `<state>` (optional)
+### Duration of place using `<state type=”existence”>` (optional)
 In order to permit users to search for places by centuries, each place may have one or more `<state>` elements whose @type attribute has the value "existence", with temporal attributes (@from, @to) indicating what we know of this place’s period of existence.  The value of these attributes needs to be a four-digit year (e.g. 0033 for 33), preceded by a ‘-’ if BCE, and optionally allowing month and day information to be appended in "-mm-dd" format.  
 
 ```
