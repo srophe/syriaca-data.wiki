@@ -215,7 +215,7 @@ Next within the `<titleStmt>` the funding bodies are identified by use of the `<
 The general editors for this domain of Syriaca.org are then listed in successive `<editor>` elements, each with a @role attribute with value "general" and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the general editor is the content of the `<editor>` element.  Other editors are listed with @role attributes further delineating their precise roles. 
 
 The following values can be used for the @role attribute: 
-1) “creator”:  the main author responsible for the document; 
+1) “creator”: the main author responsible for the document; 
 2) “code-author”: the person responsible for the creation of the XML encoding; 
 3) “content-author”: the person responsible for the content encoded in this document by another person;
 4) “contributor”: a person who contributed some data but is not the main person responsible for the document.
