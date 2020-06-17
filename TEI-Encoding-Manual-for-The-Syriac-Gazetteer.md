@@ -350,7 +350,7 @@ Finally, the date of the record indicates its most recent modification, giving t
 ```
 
 ### `<seriesStmt>`
-#### `seriesStmt/title/@level="s"
+#### `seriesStmt/title/@level="s"`
 The `<seriesStmt>` element in the `<fileDesc>` encodes the title and editor information for _The Syriac Gazetteer_ as a whole (as opposed to the `<titleStmt>` which encodes information about the individual entry). The `<seriesStmt>` must contain a `<title>` element with an attribute @level with value "s" to indicate that it refers to the whole series of records (e.g. _The Syriac Gazetteer_).
 
 #### `seriesStmt/editor`
