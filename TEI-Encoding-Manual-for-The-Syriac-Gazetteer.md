@@ -353,14 +353,16 @@ Finally, the date of the record indicates its most recent modification, giving t
 #### `seriesStmt/title/@level="s"
 The `<seriesStmt>` element in the `<fileDesc>` encodes the title and editor information for _The Syriac Gazetteer_ as a whole (as opposed to the `<titleStmt>` which encodes information about the individual entry). The `<seriesStmt>` must contain a `<title>` element with an attribute @level with value "s" to indicate that it refers to the whole series of records (e.g. _The Syriac Gazetteer_).
 
-#### `seriesStmt/editor
+#### `seriesStmt/editor`
 The `<seriesStmt>` element also encodes the general editors for _The Syriac Gazetteer_ in successive `<editor>` elements, each with a @role attribute value and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the editor is the content of the `<editor>` element. Our schema defines the following types of general editors:
-* General Editor (`editor/role="general"`): One or more editors collectively responsible for all of the intellectual content of _The Syriac Gazetteer_. These editors engage in the review, revision, and approval of all entries. They may also author entries, in which case they would also be separately credited in the `<titleStmt>` (`titleStmt/editor/@role="creator"`).
-* Past-General Editor (`editor/role="past-general"`): Same as the General Editors above, but for a fixed (and not completed) term of time which must be indicated with a child element of `<date>`
-* Associate Editor (`editor/role="associate"`): An editor who assisted with reviewing or revising portions of the _The Syriac Gazetteer_ but who is not responsible for the whole publication. (Note: At present _The Syriac Gazetteer_ has not Associate Editors).
-* Past-Associate (`editor/role="past-associate"`) Same as the Associate Editors above, but for a fixed (and not completed) term of time which must be indicated with a child element of `<date>`
-* Technical Editor (`editor/role="technical"`): An editor who created or assisted in the creation of the technical design of the _The Syriac Gazetteer_ or the curation of its data in digital formats.
-* Past-Technical (`editor/role="past-technical"`) Same as the Technical Editors above, but for a fixed (and not completed) term of time which must be indicated with a child element of `<date>`
+* **General Editor** (`editor/role="general"`): One or more editors collectively responsible for all of the intellectual content of _The Syriac Gazetteer_. These editors engage in the review, revision, and approval of all entries. They may also author entries, in which case they would also be separately credited in the `<titleStmt>` (`titleStmt/editor/@role="creator"`).
+* **Past-General Editor** (`editor/role="past-general"`): Same as the General Editors above, but for a fixed (and not completed) term of time which must be indicated with a child element of `<date>`
+* **Associate Editor** (`editor/role="associate"`): An editor who assisted with reviewing or revising portions of the _The Syriac Gazetteer_ but who is not responsible for the whole publication. (Note: At present _The Syriac Gazetteer_ has not Associate Editors).
+* **Past-Associate** (`editor/role="past-associate"`) Same as the Associate Editors above, but for a fixed (and not completed) term of time which must be indicated with a child element of `<date>`
+* **Technical Editor** (`editor/role="technical"`): An editor who created or assisted in the creation of the technical design of the _The Syriac Gazetteer_ or the curation of its data in digital formats.
+* **Past-Technical** (`editor/role="past-technical"`) Same as the Technical Editors above, but for a fixed (and not completed) term of time which must be indicated with a child element of `<date>`
+
+As is the case with `titleStmt/editor`, the contents of the `seriesStmt/editor` (excluding past-editors) is also included in the citation constructed in the HTML in the section "How to Cite This Entry". All editors, including past-editors, are also listed in the subsection "Authorial and Editorial Responsibility" where they are grouped by kind.
 
 ### `<sourceDesc>`
 The `<sourceDesc>` element is also a mandatory component of the `<fileDesc>` element.  Its purpose is to indicate the source of the text which is encoded in this file, for library cataloging among other uses.  For _The Gazetteer_, which is not marking up text from a source, the option of indicating that this TEI is "born digital," should be used:
