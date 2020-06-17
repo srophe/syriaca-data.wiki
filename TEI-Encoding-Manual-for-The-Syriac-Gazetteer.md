@@ -491,6 +491,7 @@ As long as a `ptr/@target` with a Syriaca.org URI, e.g. "http://syriaca.org/bibl
 </bibl>
 ```
 
+#### `listBibl/bibl`
 Alternately, though _The Syriac Gazetteer_ does currently not employ this option, extended footnotes with multiple citations can be created by wrapping multiple `<bibl>` elements within a `<listBibl>` element. In this case, the `<listBibl>` is marked with the @xml:id attribute instead, since the footnote is generated from the whole list of `<bibl>` elements within. 
 
 Such a multi-reference footnote can be encoded as follows:
