@@ -937,7 +937,7 @@ Like with duration of place in `<state type=”existence”>`, a precision eleme
 
 ### General rules for use of `<note>` element
 #### `note/@xml:lang`
-All `<note>` elements, including those employed for the next three sections, must have an @xml:lang. This facilitates the display of the notes by language in the Srophé application.
+All `<note>` elements, including those employed for the next three sections, must have an @xml:lang value. This facilitates the display of the notes by language in the Srophé application.
 #### `note/@type`
 All `<note>` element must have an @type value. The current list of allowed values for `note/@type` are:
 * "corrigenda"
@@ -947,7 +947,7 @@ All `<note>` element must have an @type value. The current list of allowed value
 * "incerta"
 * "license"
 
-The Srophé application displays the note/@type value as a label on the note in most cases. For example, note/@type="deprecation" will be labelled as "Deprecation" in the HTML view. In one casea, note/@type="license" in the `<teiHeader>`, the @type label does not display. 
+The Srophé application displays the note/@type value as a label on the note in most cases. For example, note/@type="deprecation" will be labelled as "Deprecation" in the HTML view. In the case of note/@type="license" in the `<teiHeader>`, the @type label is not displayed. 
 
 ### Erroneous Names using note/@type="deprecation" (optional)
 Certain names in our database are patently erroneous (e.g. ܛܘܪܳܐ ܕܩܰܐܣܒܘܢ for "Mount Qāsiyūn" [place/518] instead of ܛܘܪܳܐ ܕܩܰܐܣܝܘܢ, based on mis-reading an Arabic ba for ya).  We need to preserve these names in our data for historical reasons, so that the right place can come up as a search result even if someone searches on the basis of the erroneous print resource or now deprecated name, but we do not want to assert implicitly or explicitly that this is an "acceptable alternate" form of the name.  In order to mark the `<placeName>` element as erroneous, we create a `<note>` element with an @xml:id which is the same as the `<placeName>` @xml:id with "-deprecation" appended.  The `<note>` also has @type="deprecation".  The content of the `<note>` is then a detailed description why this name is considered problematic.  In order to link the `<note>` to the appropriate `<placeName>`, an @target attribute whose value is the @xml:id values for the deprecated `<placeName>` is included in the `<note>` separated by whitespace if there are links to multiple names for the same reason in the note.  TEI Guidelines do not allow `<note>` elements before `<desc>`, `<location>`, `<event>`, or `<state>` elements, so the `<note>` indicating the deprecation should occur immediately before the `<idno>` section. 
