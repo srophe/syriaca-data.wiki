@@ -456,8 +456,8 @@ Contained within the `<bibl>` element is a `<ptr>` element whose @target attribu
 </bibl>
 ```
 
-#### Note: Exception to bibl/ptr
-There is one exception to the rule that each `<bibl>` element at the end of the document must have a child `<ptr>` element. At present the Srophé App does not have a separate module for the citation of manuscripts. This feature is planned for future development. Until then, the schema permits
+> #### Note: Exception to bibl/ptr
+> There is one exception to the rule that each `<bibl>` element at the end of the document must have a child `<ptr>` element. At present the Srophé App does not have a separate module for the citation of manuscripts. This feature is planned for future development. Until then, the schema permits the omission of a `<ptr>` element when the refernce is directly to a manuscript rather than to a printed source. These cases must mark the `<bibl>` element with @type="syriaca:Manuscript"
 
 If a page number is included in the citation, it is contained in a `<citedRange>` element whose mandatory @unit attribute has the value "pp".  If the third `<bibl>` element in the place record for Edessa represents a reference to page 556 of the Syriac translation of Afram Barsoum’s Scattered Pearls, it could be encoded like this:
 
