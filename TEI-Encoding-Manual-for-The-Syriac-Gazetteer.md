@@ -441,20 +441,23 @@ Within each `<place>` element will be:
 7. one or more `<idno>` elements
 8. one or more `<bibl>` elements
 
-Each category of elements will be described in order with the exception of the `<bibl>` elements, which will be discussed first so that they can be referenced by other elements.
+Each category of elements will be described in document order of occurance with the exception of the `<bibl>` elements. Our manual will discuss the use of `<bibl>` elements first because of its central place in the way that the Srophé app facilitates the citation of bibliographic references. `<bibl>` elements are placed at the end of each record as the TEI equivalent of a series of bibliographic endnotes. References to these citations can be made from any other element in the XML file, effectively creating a universal format for citations throughout the document.
 
 ### `<bibl>`
 The `<bibl>` elements are used to indicate bibliographic items cited elsewhere within this record.  These `<bibl>` elements will be referred to by @source attributes in the `<placeName>`, `<quote>`, and `<location>` elements contained in the same `<place>` element.
 
 Each `<bibl>` element will have an attribute @xml:id whose value is set to bib{\d+}-{\d+}, where the first number is the SRP id # for the place (i.e. the final element in the URI) and the second number is the consecutive number of this `<bibl>` element in the series of `<bibl>` elements contained in this place, counting from 1.  For example, the first `<bibl>` element within the place record describing Edessa (http://syriaca.org/place/78) will be `<bibl xml:id="bib78-1"/>`.
 
-Contained within the `<bibl>` element is a `<ptr>` element whose @target attribute has the value of a URI pointing to the bibliographic item.  URIs for bibliographic items have been assigned in [this document](https://docs.google.com/spreadsheets/d/1R-UKFuEAqH2TIsWEC7sAOT5gbd-INc9vsH5axZiiDPg/edit#gid=0).  For example, if the first `<bibl>` element in the place record for Edessa encodes a reference to GEDSH, it might look like the following:
+Contained within the `<bibl>` element is a `<ptr>` element whose @target attribute has the value of a URI pointing to the record for the bibliographic item in the separate Syriaca.org bibliography module.  URIs for bibliographic items have been assigned in [this document](https://docs.google.com/spreadsheets/d/1R-UKFuEAqH2TIsWEC7sAOT5gbd-INc9vsH5axZiiDPg/edit#gid=0).  For example, if the first `<bibl>` element in the place record for Edessa encodes a reference to _The Gorgias Encyclopedic Dictionary of the Syriac Heritage_, it might look like the following:
 
 ```
 <bibl xml:id="bib78-1">
      <ptr target="http://syriaca.org/bibl/1"/>
 </bibl>
 ```
+
+#### Note: Exception to bibl/ptr
+There is one exception to the rule that each `<bibl>` element at the end of the document must have a child `<ptr>` element. At present the Srophé App does not have a separate module for the citation of manuscripts. This feature is planned for future development. Until then, the schema permits
 
 If a page number is included in the citation, it is contained in a `<citedRange>` element whose mandatory @unit attribute has the value "pp".  If the third `<bibl>` element in the place record for Edessa represents a reference to page 556 of the Syriac translation of Afram Barsoum’s Scattered Pearls, it could be encoded like this:
 
