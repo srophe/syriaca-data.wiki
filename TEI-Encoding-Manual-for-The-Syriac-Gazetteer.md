@@ -327,8 +327,7 @@ The `<license>` element within the `<availability>` element is used to specify t
 			<ptr target="#bib78-5"/>
 		</bibl>
 	</listBibl>
-	<note>used under a Creative Commons Attribution license
-		<ref target="http://creativecommons.org/licenses/by/3.0/"/>
+	<note type="license">used under a Creative Commons Attribution license <ref target="http://creativecommons.org/licenses/by/3.0/"/></note>
 	</note>
   </p>
 </license>
@@ -349,6 +348,13 @@ Finally, the date of the record indicates its most recent modification, giving t
 	<date>2014-01-14-05:00</date>
 </publicationStmt>
 ```
+
+### `<seriesStmt>`
+#### `seriesStmt/title/@level="s"
+The `<seriesStmt>` element in the `<fileDesc>` encodes the title and editor information for _The Syriac Gazetteer_ as a whole (as opposed to the `<titleStmt>` which encodes information about the individual entry). The `<seriesStmt>` must contain a `<title>` element with an attribute @level with value "s" to indicate that it refers to the whole series of records (e.g. _The Syriac Gazetteer_).
+
+#### `seriesStmt/editor
+The `<seriesStmt>` element also encodes the general editors for _The Syriac Gazetteer_ in successive `<editor>` elements, each with a @role attribute value and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the editor is the content of the `<editor>` element. Our schema permits 
 
 ### `<sourceDesc>`
 The `<sourceDesc>` element is also a mandatory component of the `<fileDesc>` element.  Its purpose is to indicate the source of the text which is encoded in this file, for library cataloging among other uses.  For _The Gazetteer_, which is not marking up text from a source, the option of indicating that this TEI is "born digital," should be used:
