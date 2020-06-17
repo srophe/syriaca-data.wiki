@@ -218,10 +218,10 @@ The creators and contributors for each specific entry in _The Syriac Gazetteer_ 
 Our usage of the term "creator" follows that of the [Dublin Core Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) where a creator is "An entity responsible for making the resource." For our purposes the creator is analogous to the "author" of an entry in a print reference work (e.g. the contributor of an encyclopedia article).
 
 The following distinctions can be used in `editor/@role` for greater nuance in attribution:
-1) “creator”: the main author responsible for the XML document both in its intellectual content and its XML encoding;
-2) “contributor”: a person who contributed some data but is not the main person responsible for the document (e.g. less attribution of responsibility than a "creator")
-3) “content-author”: a person responsible for the intellectual content encoded in this document (but by implication the content-author is not responsible for the XML encoding);
-4) “code-author”: a person responsible for the creation of the XML encoding in the document based on the intellectual content created by the "content-author".
+1) **“creator”**: the main author responsible for the XML document both in its intellectual content and its XML encoding;
+2) **“contributor”**: a person who contributed some data but is not the main person responsible for the document (e.g. less attribution of responsibility than a "creator")
+3) **“content-author”**: a person responsible for the intellectual content encoded in this document (but by implication the content-author is not responsible for the XML encoding);
+4) **“code-author”**: a person responsible for the creation of the XML encoding in the document based on the intellectual content created by the "content-author".
 
 The distinction between "creator" and "contributor" is useful for giving partial credit to contributors who may have augmented an entry written primarly by someone else.
 
