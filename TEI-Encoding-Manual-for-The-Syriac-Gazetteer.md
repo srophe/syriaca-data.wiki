@@ -463,16 +463,16 @@ Contained within the `<bibl>` element is a `<ptr>` element whose @target attribu
 There is one exception to the rule that each `<bibl>` element at the end of the document must have a child `<ptr>` element. At present the Srophé App does not have a separate module for the citation of manuscripts. This feature is planned for future development. Until then, the schema permits the omission of a `<ptr>` element when the refernce is directly to a manuscript rather than to a printed source. These cases must mark the `<bibl>` element with @type="syriaca:Manuscript"
 
 #### `bibl/citedRange`
-If a page number is included in the citation, it is contained in a `<citedRange>` element whose mandatory @unit attribute has the value "pp".  If the third `<bibl>` element in the place record for Edessa represents a reference to page 556 of the Syriac translation of Afram Barsoum’s Scattered Pearls, it could be encoded like this:
+If a page number is included in the citation, it is contained in a `<citedRange>` element whose mandatory @unit attribute has the value "p".  If the third `<bibl>` element in the place record for Edessa represents a reference to page 556 of the Syriac translation of Afram Barsoum’s Scattered Pearls, it could be encoded like this:
 
 ```
 <bibl xml:id="bib78-3">
    <ptr target="http://syriaca.org/bibl/3"/>
-   <citedRange unit="pp">556</citedRange>
+   <citedRange unit="p">556</citedRange>
 </bibl>
 ```
 
-Allowed values for @unit in a `<citedRange>` are "column", "entry", "line", "map", "part", "pp" or "section.
+Allowed values for @unit in a `<citedRange>` are "col" (for column), "entry", "fol" (for folio), "line", "map", "part", "p" (for page), "section", or "vol" (for volume). These values remain the same even if the cited range is plural, thus `<citedRange unit="p">556</citedRange>` and <citedRange unit="p">556-558</citedRange>. When multiple page numbers are cited, they should be entered in full and never be abbreviated (thus `556-558` not `556-8`).
 
 #### `bibl/title`
 As long as a `ptr/@target` with a Syriaca.org URI, e.g. "http://syriaca.org/bibl/3" is present, such a short citation is sufficient to allow the Srophé app to generate complete footnotes for every citation in the XML place record based on the TEI record in the [bibliography module](http://syriaca.org/bibl/index.html), e.g. http://syriaca.org/bibl/3/tei.  This short citation is, however, opaque to human editors of the XML place record.  To aid human readability, therefore, each record sould add a `<title>` element to each `<bibl>` with an @xml:lang attribute indicating the language of the title. This `<title>` can be added by the human editor or if it is not, it must be added by an automated script after creation of the record but before publication. Thus the previous two examples of `<bibl>` usage in the record for Edessa would be completed as follows:
@@ -483,13 +483,13 @@ As long as a `ptr/@target` with a Syriaca.org URI, e.g. "http://syriaca.org/bibl
    The Gorgias Encyclopedic Dictionary of the Syriac Heritage
    </title>
    <ptr target="http://syriaca.org/bibl/1"/>
-   <citedRange unit="pp">138-139</citedRange>
+   <citedRange unit="p">138-139</citedRange>
 </bibl>
 <bibl xml:id="bib78-3">
    <title xml:lang="syr">ܒܪ̈ܘܠܐ ܒܕܝܪ̈ܐ ܕܥܠ ܡܪܕܘܬ ܝܘܠܦܢ̈ܐ ܣܘܪ̈ܝܝܐ ܗܕܝܪ̈ܐ
    </title>
    <ptr target="http://syriaca.org/bibl/3"/>
-   <citedRange unit="pp">556</citedRange>
+   <citedRange unit="p">556</citedRange>
 </bibl>
 ```
 
@@ -595,7 +595,7 @@ Example 2: The description of Edessa on page 516 of the Arabic translation of Af
    	</desc>
 <bibl xml:id="bib78-4">
    		 <ptr target="http://syriaca.org/bibl/2"/>
-   		 <citedRange unit="pp">516</citedRange>
+   		 <citedRange unit="p">516</citedRange>
 </bibl>
 ```
 
@@ -703,7 +703,7 @@ from Aleppo, now called Urfa.</quote>
 </location>
 <bibl xml:id="bib78-2">
 	<ptr target="http://syriaca.org/bibl/4"/>
-	<citedRange unit="pp">553</citedRange>
+	<citedRange unit="p">553</citedRange>
 </bibl>
 ```
 
@@ -825,7 +825,7 @@ The `<bibl>` element for this edition of Abdisho’s Memra on Ecclesiastical Aut
 	<title xml:lang="syr-Syrn">
 	ܟܬܵܒܵܐ ܕܡܸܬܩܪܸܐ ܡܪܓܢܝܬܐ ܕܥܲܠ ܫܪܵܪܵܐ ܕܲܟܪܸܣܛܝܵܢܘܼܬܵܐ</title>
 	<ptr target="http://syriaca.org/bibl/6"/>
-	<citedRange unit="pp">83</citedRange>
+	<citedRange unit="p">83</citedRange>
 </bibl>
 ```
 
