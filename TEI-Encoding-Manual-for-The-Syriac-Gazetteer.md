@@ -82,7 +82,6 @@ _The Syriac Gazetteer_ is a geographical reference work of [Syriaca.org](http://
 			<title level="m" xml:lang="en">The Syriac Gazetteer</title>
             		<sponsor>Syriaca.org: The Syriac Reference Portal</sponsor>
             		<funder>...</funder>
-            		<editor role="general" ref="...">...</editor>
 			<editor role="creator" ref="...">...</editor>
 			...
           		<respStmt>
@@ -186,49 +185,55 @@ The namespace declaration also include xmlns:syriaca="http://syriaca.org" and xm
 Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
 
 ### `<titleStmt>`
-The purpose of the title statement `<titleStmt>` is not only to provide the title of the place, but also to identify parties responsible for the creation of a file.  The `<titleStmt>` must contain a `<title>` element which contains the title for this place, with an @xml:lang attribute specifying the language of the title.  The title for each individual place record also has an attribute @level with value "a" to distinguish it from the title of the entire project (e.g. _The Syriac Gazetteer_). The "a" value stands for analytic, which means that the title is part of a larger publication. Every place entry should have a title which includes an English and Syriac place name as a headword. (Headwords are discussed in detail below. These headwords are not necessarily a preferred name for the place. Syriaca.org designates one Syriac and one English "headword" for each place, as a convention to allow users to browse and search entries by alphabetical order.)  This title will not always be unique (e.g. multiple cities named "Seleucia," multiple monasteries of "Mor Zakkay"), but that will not matter since the filename is based on the unique URI.  Thus, the `<title>` for Edessa would be:
+The purpose of the title statement `<titleStmt>` is not only to provide the title of the place, but also to identify parties responsible for the creation of the file for a specific entry.  
+
+#### `titleStmt/title`
+The `<titleStmt>` must contain a `<title>` element which contains the title for this place, with an @xml:lang attribute specifying the language of the title.  The title for each individual place record also has an attribute @level with value "a" to distinguish it from the title of the entire project (e.g. _The Syriac Gazetteer_). The "a" value stands for analytic, which means that the record is part of a larger publication. Every place entry should have a title which includes an English and Syriac place name as a headword. (Headwords are discussed in detail below. These headwords are not necessarily a preferred name for the place. Syriaca.org designates one Syriac and one English "headword" for each place, as a convention to allow users to browse and search entries by alphabetical order.)  This title will not always be unique (e.g. multiple cities named "Seleucia," multiple monasteries of "Mor Zakkay"), but that will not matter since the filename is based on the unique URI.  Thus, the `<title>` for Edessa would be:
 
 ```
 <title level="a" xml:lang="en">Edessa — 
        <foreign xml:lang="syr">ܐܘܪܗܝ</foreign></title>
 ```
 
-Every place record should also have a title specifying that it is part of _The Syriac Gazetteer_, which should look as follows:
-
-```
-<title level="m" xml:lang="en">The Syriac Gazetteer</title>
-```
-
-The "m" value indicates that this level is monographic (at the level of the entire project).
-
-The TEI guidelines recommend that the `<titleStmt>` element also indicate who is responsible for this TEI file.  Since `<author>` is typically used for the author of a print or manuscript text which was then encoded in TEI, we avoid the use of the `<author>` element.  Instead, we identify Syriaca.org as the sponsoring institution, as follows:
+#### `titleStmt/sponsor`
+The TEI guidelines recommend that the `<titleStmt>` element also indicate who is responsible for this specific TEI file.  Since `<author>` is typically used for the author of a print or manuscript text which was then encoded in TEI, we avoid the use of the `<author>` element and use `<editor>` with @role as indicated further below.  In addition, we identify Syriaca.org as the sponsoring institution, as follows:
 
 ```
 <sponsor>Syriaca.org: The Syriac Reference Portal</sponsor>
 ```
-
-Next within the `<titleStmt>` the funding bodies are identified by use of the `<funder>` element.  If multiple funding bodies are relevant, then each one gets a separate `<funder>` element, which are simply listed.  For example, the initial entries of _The Syriac Gazetteer_ were funded by the National Endowment for the Humanities and the International Balzan Prize Foundation, so the funding section looks like this:
+#### `titleStmt/funder`
+Next within the `<titleStmt>` the funding bodies are identified by use of the `<funder>` element.  If multiple funding bodies are relevant, then each one gets a separate `<funder>` element, which are simply listed.  For example, the creation of some entries of _The Syriac Gazetteer_ were funded by both the National Endowment for the Humanities and the International Balzan Prize Foundation, so the funding section looks like this:
 
 ```
 <funder>The National Endowment for the Humanities</funder>  
 <funder>The International Balzan Prize Foundation</funder>
 ```
+The list of funders here refers to the funding of the specific entry, not the entire _Syriac Gazetteer_.
 
-The general editors for this domain of Syriaca.org are then listed in successive `<editor>` elements, each with a @role attribute with value "general" and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the general editor is the content of the `<editor>` element.  Other editors are listed with @role attributes further delineating their precise roles. 
+Our schema for _The Syriac Gazetteer_ does not currently use `<principle>`. In addition, because the Srophé app uses the `<titleStmt>` to primarily encode information about the specific entry, information about the general, associate, and technical editors responsible for _The Syriac Gazetteer_ as a whole are encoded in the `<seriesStmt>` (see below) not in the `<titleStmt>`.
 
-The following values can be used for the @role attribute: 
-1) “creator”: the main author responsible for the document; 
-2) “code-author”: the person responsible for the creation of the XML encoding; 
-3) “content-author”: the person responsible for the content encoded in this document by another person;
-4) “contributor”: a person who contributed some data but is not the main person responsible for the document.
+#### Attribution of Entry Creator or Author using `titleStmt/editor/@role`
+The creators and contributors for each specific entry in _The Syriac Gazetteer_ are listed in successive `<editor>` elements, each with a @role attribute and a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  The name of the creator or contributor is the content of the `<editor>` element.
 
-There may be duplicates between general editors and editors labeled with the four roles above.  So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
+Our usage of the term "creator" follows that of the [Dublin Core Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) where a creator is "An entity responsible for making the resource." For our purposes the creator is analogous to the "author" of an entry in a print reference work (e.g. the contributor of an encyclopedia article).
+
+The following distinctions can be used in `editor/@role` for greater nuance in attribution:
+1) “creator”: the main author responsible for the XML document;
+2) “contributor”: a person who contributed some data but is not the main person responsible for the document (e.g. less attribution of responsibility than a "creator")
+3) “content-author”: the person responsible for the intellectual content encoded in this document (but by implication the content-author is not responsible for the encoding);
+4) “code-author”: the person responsible for the creation of the XML encoding of the document based on the intellectual content created by the "content-author".
+
+The distinction between "creator" and "contributor" is useful for giving partial credit to contributors who may have augmented an entry written primarly by someone else.
+
+The distinction between “content-author” and "code-author" is useful in cases where the entry was drafted in a format other than TEI by the "content-author" and then encoded according to ourschema by someone other than the "content-author".
+
+Every TEI file must have at either at least one titleStmt/editor/@role="creator" or at least one pair of titleStmt/editor/@role="content author" and titleStmt/editor/@role="code-author"
+
+There may be duplicates `<editor>` elements if the same person in multiple roles.  
+
+So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
 
 ```
-<editor role="general" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
-		Thomas A. Carlson</editor>
-<editor role="general" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
-		David A. Michelson</editor>
 <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
 		Thomas A. Carlson</editor>
 <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
