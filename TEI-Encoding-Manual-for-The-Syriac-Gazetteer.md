@@ -231,52 +231,49 @@ Every TEI file must have at either at least one titleStmt/editor/@role="creator"
 
 There may be duplicates `<editor>` elements if the same person in multiple roles.  
 
-So the editors for the place record for Edessa (http://syriaca.org/place/78) would look as follows:
+So the editors for the place record for [Dunaysar (http://syriaca.org/place/401)](http://syriaca.org/place/401) would look as follows:
 
 ```
-<editor role="creator" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
-		Thomas A. Carlson</editor>
-<editor role="creator" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
-		David A. Michelson</editor>
+<editor role="creator" ref="http://syriaca.org/documentation/editors.xml#tcarlson">Thomas A. Carlson</editor>
+<editor role="creator" ref="http://syriaca.org/documentation/editors.xml#dmichelson">David A. Michelson</editor>
+<editor role="contributor" ref="http://syriaca.org/documentation/editors.xml#lyarbrough">Luke Yarbrough</editor>
 ```
 
-Both the editors and other parties who are responsible for the creation of this TEI place record are then identified individually in `<respStmt>` elements (`<resp>` stands for "responsibility"). The schema requires the record have at least one `<respStmt>` which would describe the contribution of the `<editor role="creator">`. Most records will have multiple `<respStmt>` elements, especially in cases where there were contributions made by persons who do not fall into the available @role values. The contents of the `<respStmt>` element are the description of the responsibility wrapped in a `<resp>` element followed by the name of the responsible party contained in a `<name>` element or the name of the responsible organization in an `<orgName>` element.  The `<name>` element should take a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  Additional participants in the creation of the file, for example by entering Syriac or Arabic text, can be given additional `<respStmt>` entries.  In this case, the full `<titleStmt>` of the TEI file containing Edessa might look as follows:
+Both the editors and any other parties who are responsible for the creation of this TEI place record are then identified individually in `<respStmt>` elements (`<resp>` stands for "responsibility"). The schema requires the record have at least one `<respStmt>` (which would describe the contribution of the `<editor role="creator">` if there were only one `<editor.` in the `<titleStmt>`). Most records will have multiple `<respStmt>` elements, especially in cases where there were additional contributions made by persons which did not rise to the level of authorship implied by the four available `editor/@role` values. The contents of the `<respStmt>` element are the description of the responsibility wrapped in a `<resp>` element followed by the name of the responsible party contained in a `<name>` element or the name of the responsible organization in an `<orgName>` element.  The `<name>` element should take a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  Additional participants in the creation of the file, for example by entering Syriac or Arabic text, can be given additional `<respStmt>` entries.  In this case, the full `<titleStmt>` of the TEI file for the entry on Dunaysar might look as follows:
 
 ```
-<titleStmt>
-	<title xml:lang="en">Edessa</title>
-     	<sponsor>Syriaca.org: The Syriac Reference Portal</sponsor>
-     	<funder>The National Endowment for the Humanities</funder>
-     	<funder>The International Balzan Prize Foundation</funder>
-     	<editor role="general" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
-		Thomas A. Carlson</editor>
-        <editor role="general" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
-		David A. Michelson</editor>
-        <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#tcarlson">
-		Thomas A. Carlson</editor>
-        <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#dmichelson">
-		David A. Michelson</editor>
-     <respStmt>
-      	<resp>Initial Barsoum entry creation by</resp>
-      	<name ref="http://syriaca.org/documentation/editors.xml#dmichelson">
-			David A. Michelson</name>
-     </respStmt>
-     <respStmt>
-       	<resp>Data merging, Pleiades and Wikipedia linking, and XML
-			by</resp>
-           <name ref="http://syriaca.org/documentation/editors.xml#tcarlson">
-			Thomas A. Carlson</name>
-     </respStmt>
-     <respStmt>
-       	<resp>Syriac description entry by</resp>
-        	<name ref="http://syriaca.org/documentation/editors.xml#raydin">
-			Robert Aydin</name>
-     </respStmt>
-     <respStmt>
-          	<resp>Arabic description entry by</resp>
-        	<name  ref="http://syriaca.org/documentation/editors.xml#rakhrass">
-			Dayroyo Roger-Youssef Akhrass</name>
-     </respStmt>
+            <titleStmt>
+                <title level="a" xml:lang="en">Dunaysar
+                                        — <foreign xml:lang="syr">ܕܢܝܣܪ</foreign>
+                </title>
+                <sponsor>Syriaca.org: The Syriac Reference Portal</sponsor>
+                <funder>The National Endowment for the Humanities</funder>
+                <funder>The International Balzan Prize Foundation</funder>
+                <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#tcarlson">Thomas A. Carlson</editor>
+                <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#dmichelson">David A. Michelson</editor>
+                <editor role="contributor" ref="http://syriaca.org/documentation/editors.xml#lyarbrough">Luke Yarbrough</editor>
+                <respStmt>
+                    <resp>Initial Barsoum entry creation by</resp>
+                    <name ref="http://syriaca.org/documentation/editors.xml#dmichelson">David A. Michelson</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Data merging, Pleiades and Wikipedia linking, and XML by</resp>
+                    <name ref="http://syriaca.org/documentation/editors.xml#tcarlson">Thomas A. Carlson</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Syriac description entry by</resp>
+                    <name ref="http://syriaca.org/documentation/editors.xml#raydin">Robert Aydin</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Arabic description entry by</resp>
+                    <name ref="http://syriaca.org/documentation/editors.xml#rakhrass">Dayroyo Roger-Youssef Akhrass</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Citation of al-Dunaysarī's Kitāb Taʾrīkh Dunaysar provided by</resp>
+                    <name ref="http://syriaca.org/documentation/editors.xml#lyarbrough">Luke Yarbrough</name>
+                </respStmt>
+            </titleStmt>
+
 </titleStmt>
 ```
 
