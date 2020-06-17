@@ -472,6 +472,7 @@ If a page number is included in the citation, it is contained in a `<citedRange>
 
 Allowed values for @unit in a `<citedRange>` are "column", "entry", "line", "map", "part", "pp" or "section.
 
+#### `bibl/title`
 As long as a `ptr/@target` with a Syriaca.org URI, e.g. "http://syriaca.org/bibl/3" is present, such a short citation is sufficient to allow the Srophé app to generate complete footnotes for every citation in the XML place record based on the TEI record in the [bibliography module](http://syriaca.org/bibl/index.html), e.g. http://syriaca.org/bibl/3/tei.  This short citation is, however, opaque to human editors of the XML place record.  To aid human readability, therefore, each record sould add a `<title>` element to each `<bibl>` with an @xml:lang attribute indicating the language of the title. This `<title>` can be added by the human editor or if it is not, it must be added by an automated script after creation of the record but before publication. Thus the previous two examples of `<bibl>` usage in the record for Edessa would be completed as follows:
 
 ```
