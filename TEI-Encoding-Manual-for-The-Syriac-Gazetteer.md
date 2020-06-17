@@ -162,10 +162,9 @@ Here is an example:
 <TEI
 	xml:lang="en"
 	xmlns="http://www.tei-c.org/ns/1.0"
-	xmlns:xi="http://www.w3.org/2001/XInclude"
-	xmlns:svg="http://www.w3.org/2000/svg"
-	xmlns:math="http://www.w3.org/1998/Math/MathML"
-	xmlns:srophe="https://srophe.app">
+	xmlns:srophe="https://srophe.app"
+	xmlns:syriaca="http://syriaca.org"
+	xmlns:svg="http://www.w3.org/2000/svg">
    <teiHeader>
 ```
 
@@ -179,6 +178,9 @@ This attribute is used to provide additional annotation in cases where the TEI a
 
 ### @srophe:computed-start & @srophe:computed-end
 This attribute is used to provide additional precision on chronological data in cases where the Srophé App's functions require a greater level of precision than available in the historical sources. See [See examples below](#srophecomputed-start--srophecomputed-end-1)
+
+#### Note on Other Namespaces
+The namespace declaration also include xmlns:syriaca="http://syriaca.org" and xmlns:svg="http://www.w3.org/2000/svg. These have been declared in anticipation of their future use in _The Syriac Gazetteer_ but these tag sets are not used at present.
 
 ## `<fileDesc>`
 Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
