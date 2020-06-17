@@ -218,20 +218,20 @@ The creators and contributors for each specific entry in _The Syriac Gazetteer_ 
 Our usage of the term "creator" follows that of the [Dublin Core Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) where a creator is "An entity responsible for making the resource." For our purposes the creator is analogous to the "author" of an entry in a print reference work (e.g. the contributor of an encyclopedia article).
 
 The following distinctions can be used in `editor/@role` for greater nuance in attribution:
-1) “creator”: the main author responsible for the XML document;
+1) “creator”: the main author responsible for the XML document both in its intellectual content and its XML encoding;
 2) “contributor”: a person who contributed some data but is not the main person responsible for the document (e.g. less attribution of responsibility than a "creator")
-3) “content-author”: the person responsible for the intellectual content encoded in this document (but by implication the content-author is not responsible for the encoding);
-4) “code-author”: the person responsible for the creation of the XML encoding of the document based on the intellectual content created by the "content-author".
+3) “content-author”: a person responsible for the intellectual content encoded in this document (but by implication the content-author is not responsible for the XML encoding);
+4) “code-author”: a person responsible for the creation of the XML encoding in the document based on the intellectual content created by the "content-author".
 
 The distinction between "creator" and "contributor" is useful for giving partial credit to contributors who may have augmented an entry written primarly by someone else.
 
-The distinction between “content-author” and "code-author" is useful in cases where the entry was drafted in a format other than TEI by the "content-author" and then encoded according to ourschema by someone other than the "content-author".
+The distinction between “content-author” and "code-author" is useful in cases where the entry was drafted in a format other than TEI by the "content-author" and then encoded according to our schema by someone other than the "content-author".
 
-Every TEI file must have at either at least one titleStmt/editor/@role="creator" or at least one pair of titleStmt/editor/@role="content author" and titleStmt/editor/@role="code-author"
+Every TEI file must have at either at least one titleStmt/editor/@role="creator" or at least one pair of titleStmt/editor/@role="content author" and titleStmt/editor/@role="code-author". Many entries will have multiple editors of various types.
 
-There may be duplicates `<editor>` elements if the same person in multiple roles.  
+There may also be duplicates `<editor>` elements if the same person performed multiple roles.  
 
-So the editors for the place record for [Dunaysar (http://syriaca.org/place/401)](http://syriaca.org/place/401) would look as follows:
+Accordingly the editors for the place record for [Dunaysar (http://syriaca.org/place/401)](http://syriaca.org/place/401) is as follows:
 
 ```
 <editor role="creator" ref="http://syriaca.org/documentation/editors.xml#tcarlson">Thomas A. Carlson</editor>
@@ -239,7 +239,17 @@ So the editors for the place record for [Dunaysar (http://syriaca.org/place/401)
 <editor role="contributor" ref="http://syriaca.org/documentation/editors.xml#lyarbrough">Luke Yarbrough</editor>
 ```
 
-Both the editors and any other parties who are responsible for the creation of this TEI place record are then identified individually in `<respStmt>` elements (`<resp>` stands for "responsibility"). The schema requires the record have at least one `<respStmt>` (which would describe the contribution of the `<editor role="creator">` if there were only one `<editor.` in the `<titleStmt>`). Most records will have multiple `<respStmt>` elements, especially in cases where there were additional contributions made by persons which did not rise to the level of authorship implied by the four available `editor/@role` values. The contents of the `<respStmt>` element are the description of the responsibility wrapped in a `<resp>` element followed by the name of the responsible party contained in a `<name>` element or the name of the responsible organization in an `<orgName>` element.  The `<name>` element should take a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  Additional participants in the creation of the file, for example by entering Syriac or Arabic text, can be given additional `<respStmt>` entries.  In this case, the full `<titleStmt>` of the TEI file for the entry on Dunaysar might look as follows:
+In the Srophé App, all names encoded in the path `titleStmt/editor/@role="creator" or `titleStmt/editor/@role="content-author"` are used by the app to construct the citation for the entry in the section at the bottom of the HTML page: "How to Cite This Entry"
+
+Thus the example above results in the following citation:
+```
+Thomas A. Carlson et al., “Dunaysar — ܕܢܝܣܪ ” in The Syriac Gazetteer last modified July 18, 2014, http://syriaca.org/place/401.
+```
+
+In addition, the contents of every titleStmt/editor element is listed (grouped by type) in the subsection: "Authorial and Editorial Responsibility" of the HTML page. In these cases, all four @roles are labels as "entry contributors"
+
+#### Additional Attribution of Credit using `titleStmt/respStmt`
+Both the editors and any other parties who are responsible for the creation of this TEI place record are then also identified individually in `<respStmt>` elements (`<resp>` stands for "responsibility"). The schema requires the record have at least one `<respStmt>` (which would describe the contribution of the `<editor role="creator">` if there were only one `<editor>` in the `<titleStmt>`). Most records will have multiple `<respStmt>` elements, especially in cases where there were additional contributions made by persons which did not rise to the level of authorship implied by the four available `editor/@role` values. The contents of the `<respStmt>` element are the description of the responsibility wrapped in a `<resp>` element followed by the name of the responsible party contained in a `<name>` element or the name of the responsible organization in an `<orgName>` element.  The `<name>` element should take a @ref attribute which points to the @xml:id of the editor within the "editors.xml" document.  Additional participants in the creation of the file, for example by entering Syriac or Arabic text, can be given additional `<respStmt>` entries.  In this case, the full `<titleStmt>` of the TEI file for the entry on Dunaysar might look as follows:
 
 ```
             <titleStmt>
@@ -276,6 +286,7 @@ Both the editors and any other parties who are responsible for the creation of t
 
 </titleStmt>
 ```
+In the HTML view of the record, the contents of the `<respStmt>` elements are listed in the subsection: "Additional Credit". Because the `<respStmt>` elements offer a very flexible prose form for attribution, encoders are encouraged to use it extensively to give detailed credit for each record.
 
 ### `<editionStmt>`
 The `<editionStmt>` allows the specification of an edition or version number.  When a TEI file is first published online, that edition should be "1.0".  Subsequent revisions may bump the revision number, either by a whole new version (i.e. to "2.0") or by a minor version (i.e. to "1.1").  This is encoded as follows:
