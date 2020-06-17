@@ -850,14 +850,14 @@ In order to permit users to search for places by centuries, each place may have 
 </state>
 ```
 
-Our schema does not permit @notBefore and @notAfter on the `<state>` element. In the many cases where the precise beginning or ending dates are not known, the range of possible beginning dates or ending dates must be given within a `<precision>` element within the `<state>`. . This precision element will have a @match attribute whose value is either "@from" or "@to" or both (depending on whether the beginning or ending date is uncertain). This precision element can take @notBefore to indicate the _terminus post quem_ and @notAfter to indicate the _terminus ante quem_ of the range of uncertainty.  If, as is not uncommon, **both** the beginning and the end of the place’s existence are uncertain, these uncertainties should be represented by separate `<precision>` elements.  When a `<precision>` element is used, the value of the @from or @to elements on the parent `<state>` should be within the range specified by the `<precision>` element but should be interpreted as imprecise. **Note**: The dates indicated in the `<precision>` element(s) are used for search but do not currently display in the HTML.
+Our schema does not permit @notBefore and @notAfter on the `<state>` element. In the many cases where the precise beginning or ending dates are not known, the range of possible beginning dates or ending dates must be given within a `<precision>` element within the `<state>`. This `<precision>` element will have a @match attribute whose value is either "@from" or "@to" (depending on whether the beginning or ending date of the existence is uncertain). This `<precision>` element can take @notBefore to indicate the _terminus post quem_ and @notAfter to indicate the _terminus ante quem_ of the range of uncertainty. If, as is not uncommon, **both** the beginning and the end of the place’s existence are uncertain, these uncertainties should be represented by the use of two separate `<precision>` elements.  When a `<precision>` element is used, the value of the @from or @to elements on the parent `<state>` should be within the range specified by the `<precision>` element but should be interpreted as imprecise. **Note**: The dates indicated in the `<precision>` element(s) are used for search but do not currently display in the HTML.
 
 For example, Kashkar ([place/111](http://syriaca.org/place/111.html)) is an ancient town in southern Iraq which disappeared sometime after 694 and is documented as abandoned by 1200.  We do not know when it ceased to exist other than this _terminus ante quem_.  We also do not know when the town was founded, but it was in existence by 270.  This information could be represented as follows (note that the @from and @to values are thus imprecise):
 
 ```
 <state type="existence" from="0270" to="0694">
 <precision match="@from" notAfter="0270"/>
-<precision match="@to" notAfter="1200" notBefore="0694"/>
+<precision match="@to" notBefore="0694" notAfter="1200"/>
 </state>
 ```
 
