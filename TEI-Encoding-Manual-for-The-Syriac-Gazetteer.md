@@ -360,9 +360,9 @@ Our schema defines the following types of general editors:
 * **General Editor** (`editor/role="general"`): One or more editors collectively responsible for all of the intellectual content of _The Syriac Gazetteer_. These editors engage in the review, revision, and approval of all entries.
 * **Past-General Editor** (`editor/role="past-general"`): Same as the General Editors above, but for a fixed (and now completed) term of time which must be indicated with a child element of `<date>`
 * **Associate Editor** (`editor/role="associate"`): An editor who assisted with reviewing or revising portions of the _The Syriac Gazetteer_ but who is not responsible for the whole publication. (Note: At present _The Syriac Gazetteer_ has not Associate Editors).
-* **Past-Associate** (`editor/role="past-associate"`) Same as the Associate Editors above, but for a fixed (and now completed) term of time which must be indicated with a child element of `<date>`
+* **Past-Associate Editor** (`editor/role="past-associate"`) Same as the Associate Editors above, but for a fixed (and now completed) term of time which must be indicated with a child element of `<date>`
 * **Technical Editor** (`editor/role="technical"`): An editor who created or assisted in the creation of the technical design of the _The Syriac Gazetteer_ or the curation of its data in digital formats.
-* **Past-Technical** (`editor/role="past-technical"`) Same as the Technical Editors above, but for a fixed (and now completed) term of time which must be indicated with a child element of `<date>`
+* **Past-Technical Editor** (`editor/role="past-technical"`) Same as the Technical Editors above, but for a fixed (and now completed) term of time which must be indicated with a child element of `<date>`
 
 As is the case with `titleStmt/editor`, the contents of the `seriesStmt/editor` (excluding past-editors) is also included in the citation constructed in the HTML in the section "How to Cite This Entry". All editors, including past-editors, are also listed in the subsection "Authorial and Editorial Responsibility" where they are grouped by kind.
 
