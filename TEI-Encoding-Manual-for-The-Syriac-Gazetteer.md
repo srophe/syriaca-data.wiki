@@ -959,7 +959,7 @@ Example Code:
 <note type="deprecation" xml:id="name993-3-deprecation" target="#name993-3 #name993-4">Dolabani transcribed the name from Arabic rather than presenting a native Syriac form.</note>
 ```
 
-### Erroneous and uncertain assertions using `<note>` (optional)
+### Erroneous and uncertain assertions using note/@type="incerta|corrigenda|errata" (optional)
 Sometimes it is necessary to report in a place record information which is either known to be incorrect or which is contested.  In these cases it is good to signal this information with a `<note>` element before the `<idno>` element(s).  The content of the `<note>` is the description of the problematic assertion, using as non-combative a formulation as possible and avoiding naming living scholars who might be offended.  The `<note>` can have @type="incerta" if it is reporting scholarly uncertainty or disagreement about an assertion, or @type="corrigenda" for typographical errors or other equally mechanistic problems which can be easily fixed.  The @type="errata" should only be used for `<note>` elements if there is a clear and undisputed error whose solution is not obvious.  Consider the examples below, drawn from different places:
 
 ```
@@ -1002,7 +1002,7 @@ Sometimes it is necessary to report in a place record information which is eithe
 </note>
 ```
  
-### Disambiguation using `<note>` (optional)
+### Disambiguation using note/@type="disambiguation" (optional)
 If the encoder knows that two place entries which otherwise looks similar (for example due to a shared unusual name) are distinct, it is useful to insert a disambiguation note asserting this fact, to prevent the two places from being erroneously merged.  It is far easier to prevent a merge of records than to undo one.  A `<note type="disambiguation">` may be inserted, preferably containing a link to the URI of the other place which is known to be different.  For example:
 
 ```
