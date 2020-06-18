@@ -16,9 +16,6 @@ Syriaca.org's research goals have also required the development of the [Srophé 
 
 The various needs of Syriaca.org and users of the Srophé App have required the creation of a series of customized schemas that can be applied to different data types and different projects. This project is very much a work in progress. This wiki documents the current state of this customization work.
 
-For a more detailed discussion of TEI schema customization, see the chapters on 
-["Documentation Elements"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TD.html) and 
-["Using the TEI"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/USE.html)
-in the TEI Guidelines.
+[For a more detailed discussion of TEI schema customization, see the chapters on ["Documentation Elements"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TD.html) and ["Using the TEI"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/USE.html) in the TEI Guidelines.]
 
 # ODD Chaining
