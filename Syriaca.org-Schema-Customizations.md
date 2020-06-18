@@ -9,6 +9,8 @@
 
 [The Syriaca Places ODD](#the-syriaca-Places-ODD)
 
+[Schematron](#schematron)
+
 # Overview
 [Syriaca.org](http://syriaca.org) is a Linked Open Data (LOD) oriented project using the Text Encoding Initiative (TEI) standard of XML to encode data about core entities (persons, places, works, manuscripts, and bibliography) relevant to the field of Syriac Studies. Syriaca.org uses the TEI because it offers a widely-used standard for humanities projects and because it allows us to capture the nuances of the textual source base we draw upon when encoding data. The LOD-oriented nature of the project, especially the fact that Syriaca.org does not focus on the encoding of texts but rather focuses on the encoding of LOD derived from texts, means that Syriaca.org's use of the TEI is somewhat idiosyncratic. 
 
@@ -34,3 +36,5 @@ As of June 2020, only the Syriaca Places ODD is in use and the other data types 
 
 
 # The Syriaca Places ODD
+
+# Schematron
