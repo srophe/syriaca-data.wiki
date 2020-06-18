@@ -16,14 +16,14 @@ Syriaca.org's research goals have also required the development of the [Srophé 
 
 The various needs of Syriaca.org and users of the Srophé App have required the creation of a series of customized schemas that can be applied to different data types and different projects. This project is very much a work in progress. This wiki documents the current state of this customization work.
 
-[For a more detailed discussion of TEI schema customization, see the chapters on ["Documentation Elements"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TD.html) and ["Using the TEI"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/USE.html) in the TEI Guidelines.]
+[For more on TEI schema customization, see the chapters on ["Documentation Elements"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TD.html) and ["Using the TEI"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/USE.html) in the TEI Guidelines.]
 
 # ODD Chaining
 Out of the various processes available for producing TEI customizations, Syriaca.org writes ODD files (a distinctive type of TEI XML file) that can be used to produce a RelaxNG schema against which a TEI file can be validated. Given the need to have schema customizations that apply to different data types and can offer some assistance to projects outside Syriaca.org, we have taken the approach of producing a series of chained ODD files. When generating a schema out of a single (i.e. un-chained) ODD, the source for that file is the TEI (generally TEI P5 All but any TEI subset, i.e. TEILite, could be the source). ODD chaining entails having an initial ODD with the TEI as its source followed by subsequent ODD files that use an earlier ODD customization as their source. 
 
 Syriaca.org has produced an initial ODD customization for all Srophé projects. This customization takes a subset of TEI P5 All elements and attributes, constrains how these can be used in different contexts, and introduces a customized attribute in the Srophé namespace. That customization then becomes the source for a Syriaca All ODD that constrains the Srophé ODD for features common to most Syriaca.org data types: persons, places, manuscripts, works, bibliography. The final link in the chain is separate customized ODD files for each of these data types. Each of these ODD files uses the Syriaca All ODD as its source.
 
-[For additional information on ODD chaining see Lou Bernard's [ODD Chaining for Beginners](https://teic.github.io/TCW/howtoChain.html)]
+[For more on ODD chaining see Lou Bernard's [ODD Chaining for Beginners](https://teic.github.io/TCW/howtoChain.html).]
 
 # The Srophé ODD
 
