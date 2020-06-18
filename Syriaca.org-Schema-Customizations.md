@@ -38,7 +38,7 @@ As of June 2020, only the Syriaca Places ODD is in use and the other data types 
 # The Syriaca Places ODD
 
 # Schematron
-As discussed in the Srophé ODD, we have created the @srophe:tags attribute. Schematron can handle paths and rules that include a prefix designation (in this case "srophe:") but an ODD files with embedded schematron rules cannot properly render those rules in the RelaxNG schema. As a result, Syriaca.org uses a [stand-alone schematron file](https://github.com/srophe/srophe-eXist-app/blob/master/documentation/schemas/uniqueLangHW.sch) for validation rules that contain the @srophe:tags attribute. 
+As discussed in the [Srophé ODD](#the-srophé-ODD) section, we have created the @srophe:tags attribute. Schematron can handle paths and rules that include a prefix designation (in this case "srophe:") but an ODD files with embedded schematron rules cannot properly render those rules in the RelaxNG schema. As a result, Syriaca.org uses a [stand-alone schematron file](https://github.com/srophe/srophe-eXist-app/blob/master/documentation/schemas/uniqueLangHW.sch) for validation rules that contain the @srophe:tags attribute. 
 
 Syriaca.org indicates that certain name variants are "headwords." We do not consider these to be canonical forms of the name. Rather they are variants that appear in headings for each entity. The schematron rules in this stand-alone file ensure that there is one and only one headword in English (@xml:lang="en") and that no language contains more than one headword.
 
