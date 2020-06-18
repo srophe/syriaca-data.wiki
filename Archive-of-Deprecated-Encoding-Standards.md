@@ -115,7 +115,11 @@ Example: For name attestations, the contents of the `<event>` element should sim
 
 Previously we used `<link>` to link deprecation notes to names, now the linking is done in the `<note>` elements attributes.
 
-In order to link the `<note>` to the appropriate `<placeName>`, a `<link>` element is used with a @target attribute whose value is the @xml:id values for the deprecated `<placeName>` and the `<note>` separated by a space.  TEI does not allow `<note>` and `<link>` elements before `<desc>`, `<location>`, `<event>`, or `<state>` elements, so the `<note>` and `<link>` indicating the deprecation should occur immediately before the `<idno>` section.  In the event that multiple names need to be deprecated for the same reason, the same `<note>` can be linked to multiple `<placeName>` elements.
+In order to mark the `<placeName>` element as erroneous, we create a `<note>` element with an @xml:id which is the same as the `<placeName>` @xml:id with "-deprecation" appended.
+
+In order to link the `<note>` to the appropriate `<placeName>`, a `<link>` element is used with a @target attribute whose value is the @xml:id values for the deprecated `<placeName>` and the `<note>` separated by a space. 
+
+TEI does not allow `<note>` and `<link>` elements before `<desc>`, `<location>`, `<event>`, or `<state>` elements, so the `<note>` and `<link>` indicating the deprecation should occur immediately before the `<idno>` section.  In the event that multiple names need to be deprecated for the same reason, the same `<note>` can be linked to multiple `<placeName>` elements.
 
 Such names are visually marked in the html display of the place record, taken out of the list of names and instead listed in the Deprecations section at the bottom of the record, to warn users that these forms are problematic.
 
