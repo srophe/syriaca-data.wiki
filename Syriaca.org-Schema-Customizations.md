@@ -3,7 +3,7 @@
 
 [ODD Chaining](#ODD-Chaining)
 
-[The Srophé ODD](#the-srophe-ODD)
+[The Srophé ODD](#the-srophé-ODD)
 
 [The Syriaca All ODD](#the-syriaca-All-ODD)
 
@@ -19,3 +19,14 @@ The various needs of Syriaca.org and users of the Srophé App have required the 
 [For a more detailed discussion of TEI schema customization, see the chapters on ["Documentation Elements"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TD.html) and ["Using the TEI"](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/USE.html) in the TEI Guidelines.]
 
 # ODD Chaining
+Out of the various processes available for producing TEI customizations, Syriaca.org writes ODD files (a distinctive type of TEI XML file) that can be used to produce a RelaxNG schema against which a TEI file can be validated. Given the need to have schema customizations that apply to different data types and can offer some assistance to projects outside Syriaca.org, we have taken the approach of producing a series of chained ODD files. When generating a schema out of a single (i.e. un-chained) ODD, the source for that file is the TEI (generally TEI P5 All but any TEI subset, i.e. TEILite, could be the source). ODD chaining entails having an initial ODD with the TEI as its source followed by subsequent ODD files that use an earlier ODD customization as their source. 
+
+Syriaca.org has produced an initial ODD customization for all Srophé projects. This customization takes a subset of TEI P5 All elements and attributes, constrains how these can be used in different contexts, and introduces a customized attribute in the Srophé namespace. That customization then becomes the basis for a 
+
+# The Srophé ODD
+
+
+# The Syriaca All ODD
+
+
+# The Syriaca Places ODD
