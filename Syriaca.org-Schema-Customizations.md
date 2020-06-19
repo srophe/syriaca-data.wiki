@@ -60,7 +60,7 @@ Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>
 #### `<titleStmt>`
 The `<titleStmt>` provides the title of the TEI document and identify the people and institutions responsible for the creation of the document. The `<titleStmt>` must contain a `<title>` and an `<editor>`. It may also contain `<sponsor>`, `<funder>`, `<principal>`, and `<respStmt>`.
 
-#### `<respStmt>`
+##### `titleStmt/respStmt`
 If the document includes one or more `<respStmt>` element, they must include a `<resp>` followed by either an `<orgName>` element indicating the organization responsible or a `<name>` element indicating the person responsible. 
 
 #### `<editionStmt>`
