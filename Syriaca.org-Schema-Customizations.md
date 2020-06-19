@@ -7,7 +7,7 @@
 
 [The Syriaca All ODD](#the-syriaca-All-ODD)
 
-[The Syriaca Places ODD](#the-syriaca-Places-ODD)
+[Final Syriaca ODDs](#final-syriaca-ODDs)
 
 [Schematron](#schematron)
 
@@ -51,19 +51,24 @@ It includes select elements from the following modules
 * textcrit: [all elements]
 * textstructure: `<back>`, `<body>`, `<div>`, `<front>`, `<TEI>`, `<text>`
 
-
-
-
-
 ## The TEI Header
 The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a namespace declaration, a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).
+
+### `<fileDesc>`
+Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
+
+### `<titleStmt>`
+The `<titleStmt>` provides the title of the TEI document and identify the people and institutions responsible for the creation of the document. The `<titleStmt>` must contain a `<title>` and an `<editor>`. It may also contain `<sponsor>`, `<funder>`, `<principal>`, and `<respStmt>`.
+
+### 
+
 
 # The Syriaca All ODD
 The Syriaca All ODD customization builds on the Srophé ODD to established a TEI customization that applies to most of the Syriaca.org data types: persons, places, works, manuscripts, and bibliography. 
 
 ## 
 
-# The Syriaca Places ODD
+# Final Syriaca.org ODDs
 
 # Schematron
 As discussed in the [Srophé ODD](#the-srophé-ODD) section, we have created the @srophe:tags attribute. Schematron can handle paths and rules that include a prefix designation (in this case "srophe:") but an ODD files with embedded schematron rules cannot properly render those rules in the RelaxNG schema. As a result, Syriaca.org uses a [stand-alone schematron file](https://github.com/srophe/srophe-eXist-app/blob/master/documentation/schemas/uniqueLangHW.sch) for validation rules that contain the @srophe:tags attribute. 
