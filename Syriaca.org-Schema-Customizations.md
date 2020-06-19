@@ -63,18 +63,23 @@ The `<titleStmt>` provides the title of the TEI document and identify the people
 #### `<respStmt>`
 If the document includes one or more `<respStmt>` element, they must include a `<resp>` followed by either an `<orgName>` element indicating the organization responsible or a `<name>` element indicating the person responsible. 
 
-### `<editionStmt>`
+#### `<editionStmt>`
 The `<editionStmt>` contains an `<edition>` element indicating an edition number for the TEI file. As the document goes through revisions, editors can apply different edition numbers to the file.
 
-### `<publicationStmt>`
+#### `<publicationStmt>`
 The `<publicationStmt>` contains information on the publication of the TEI file. It must contain (in order) an `<authority>`, an `<idno>`, an `<availability>`, and a `<date>`. 
 
-### `<seriesStmt>`
+#### `<seriesStmt>`
 The `<seriesStmt>` contains a `<title>`, an `<editor>`, an optional `<respStmt>`, an `<idno>`, and an optional `<biblScope>`.
 
-### `<sourceDesc>`
+#### `<sourceDesc>`
 The `<sourceDesc>` must contain one and only one of the following: `<biblStruct>` for the encoding of a published work, `<msDesc>` for the encoding of a manuscript, or `<p>` for a prose description of the source. The `<p>` element is used for a born digital project.
 
+### `<encodingDesc>`
+
+### `<profileDesc>`
+
+### `<revisionDesc>`
 
 # The Syriaca All ODD
 The Syriaca All ODD customization builds on the Srophé ODD to established a TEI customization that applies to most of the Syriaca.org data types: persons, places, works, manuscripts, and bibliography. 
