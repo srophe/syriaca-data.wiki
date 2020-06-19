@@ -86,10 +86,16 @@ The `<encodingDesc>` contains information about the practices used in encoding t
 The `<editorialDecl>` is used to describe the editorial practices followed in the encoding of the document. The `<editorialDecl>` must contain at least one `<p>` element and may contain an option `<interpretation>` element.
 
 #### `<classDecl>`
+The optional `<classDecl>` can contain a `<taxonomy>` used to define classifications used elsewhere in the document. 
 
 ### `<profileDesc>`
+The `<profileDesc>` is used to describe aspects of a text not included in normal bibliographic information. The TEI has a particular focus on languages used in the text.
 
 ### `<revisionDesc>`
+The `<revisionDesc>` is used for tracking revisions made to the TEI file. An optional @status attribute takes the values: "draft", "incomplete", "published", or "underReview". It may contain a `<change>` element.
+
+#### `<change>`
+The `<change>` element is used to describe the changes made to the document. It must take a @when attribute and a @who attribute indicating the date and person responsible for changes to the file. It may also take an optional @n attribute.
 
 # The Syriaca All ODD
 The Syriaca All ODD customization builds on the Srophé ODD to established a TEI customization that applies to most of the Syriaca.org data types: persons, places, works, manuscripts, and bibliography. 
