@@ -1,11 +1,11 @@
 # Table of Contents
-# [Overview](#overview)
+[Overview](#overview)
 
-# [ODD Chaining](#ODD-Chaining)
+[ODD Chaining](#ODD-Chaining)
 
-# [The Srophé ODD](#the-srophé-ODD)
+[The Srophé ODD](#the-srophé-ODD)
 
-## [Element Modules](#element-modules)
+[Element Modules](#element-modules)
 
 [The Syriaca All ODD](#the-syriaca-All-ODD)
 
@@ -17,6 +17,8 @@
 [Syriaca.org](http://syriaca.org) is a Linked Open Data (LOD) oriented project using the Text Encoding Initiative (TEI) standard of XML to encode data about core entities (persons, places, works, manuscripts, and bibliography) relevant to the field of Syriac Studies. Syriaca.org uses the TEI because it offers a widely-used standard for humanities projects and because it allows us to capture the nuances of the textual source base we draw upon when encoding data. The LOD-oriented nature of the project, especially the fact that Syriaca.org does not focus on the encoding of texts but rather focuses on the encoding of LOD derived from texts, means that Syriaca.org's use of the TEI is somewhat idiosyncratic. 
 
 Syriaca.org's research goals have also required the development of the [Srophé Application](https://srophe.app/), an open source eXist-DB application for TEI projects dealing with Cultural Heritage Information. As more and more projects begin to use the Srophé App, users have expressed interest in having a customized TEI schema that will facilitate the encoding of data in ways that the Srophé App expects.
+
+Please note that the aim of this document is not to provide comprehensive documentation on the use of each element and attribute discussed. Rather, the aim is to outline the customizations made to the TEI. This will be sufficient for uses familiar with the TEI. For those less familiar with the TEI, we recommend that you consult the [TEI Guidelines](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/index.html) for a fuller discussion of the elements and attributes mentioned below.
 
 The various needs of Syriaca.org and users of the Srophé App have required the creation of a series of customized schemas that can be applied to different data types and different projects. This project is very much a work in progress. This wiki documents the current state of this customization work.
 
@@ -44,7 +46,7 @@ It includes select elements from the following modules
 * certainty: `<precision>` 
 * core: `<abbr>`, `<author>`, `<biblScope>`, `<choice>`, `<citedRange>`, `<corr>`, `<date>`, `<desc>`, `<editor>`, `<expan>`, `<foreign>`, `<label>`, `<listBibl>`, `<measure>`, `<name>`, `<note>`, `<orig>`, `<p>`, `<ptr>`, `<quote>`, `<reg>`, `<ref>`, `<resp>`, `<respStmt>`, `<sic>`, `<title>`
 * dictionaries: `<entryFree>`
-* header: `<authority>`, `<availability>`, `<catDesc>`, `<category>`, `<change>`, `<classDecl>`, `<edition>`, `<editionStmt>`, `<editorialDecl>`, `<encodingDesc>`, `<fileDesc>`, `<funder>`, `<idno>`, `<langUsage>`, `<license>`, `<principal>`, `<profileDesc>`, `<publicationStmt>`, `<revisionDesc>`, `<seriesStmt>`, `<sourceDesc>`, `<sponsor>`, `<taxonomy>`, `<teiHeader>`, `<titleStmt>`  
+* header: `<authority>`, `<availability>`, `<catDesc>`, `<category>`, `<change>`, `<classDecl>`, `<edition>`, `<editionStmt>`, `<editorialDecl>`, `<encodingDesc>`, `<fileDesc>`, `<funder>`, `<idno>`, `<interpretation>`, `<langUsage>`, `<license>`, `<principal>`, `<profileDesc>`, `<publicationStmt>`, `<revisionDesc>`, `<seriesStmt>`, `<sourceDesc>`, `<sponsor>`, `<taxonomy>`, `<teiHeader>`, `<titleStmt>`  
 * linking: `<link>`
 * msdescription: [all elements]
 * namesdates: `<addName>`, `<bloc>`, `<country>`, `<death>`, `<district>`, `<event>`, `<forename>`, `<geo>`, `<listPerson>`, `<listPlace>`, `<listRelation>`, `<location>`, `<offset>`, `<persName>`, `<person>`, `<place>`, `<placeName>`, `<region>`, `<relation>`, `<roleName>`, `<settlement>`, `<sex>`, `<state>`, `<surname>`
@@ -78,7 +80,12 @@ The `<seriesStmt>` contains a `<title>`, an `<editor>`, an optional `<respStmt>`
 The `<sourceDesc>` must contain one and only one of the following: `<biblStruct>` for the encoding of a published work, `<msDesc>` for the encoding of a manuscript, or `<p>` for a prose description of the source. The `<p>` element is used for a born digital project.
 
 ### `<encodingDesc>`
-The `<encodingDesc>` contains information about the editorial guidelines used in encoding the document. It must contain an `<editorialDecl>` and it may also contain a `<classDecl>`.
+The `<encodingDesc>` contains information about the practices used in encoding the document. It must contain an `<editorialDecl>` and it may also contain a `<classDecl>`.
+
+#### `<editorialDecl>`
+The `<editorialDecl>` is used to describe the editorial practices followed in the encoding of the document. The `<editorialDecl>` must contain at least one `<p>` element and may contain an option `<interpretation>` element.
+
+#### `<classDecl>`
 
 ### `<profileDesc>`
 
