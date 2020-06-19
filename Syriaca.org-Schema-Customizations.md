@@ -42,4 +42,4 @@ As discussed in the [Srophé ODD](#the-srophé-ODD) section, we have created the
 
 Syriaca.org indicates that certain name variants are "headwords." We do not consider these to be canonical forms of the name. Rather they are variants that appear in headings for each entity. The schematron rules in this stand-alone file ensure that there is one and only one headword in English (@xml:lang="en") and that no language contains more than one headword.
 
-For more on headwords in Syriaca.org place data, see the [Encoding Manual](https://github.com/srophe/srophe-app-data/wiki/TEI-Encoding-Manual-for-The-Syriac-Gazetteer#srophetagssyriaca-headword) for the Syriac Gazetteer. 
+For more on Syriaca.org headwords in the context of place data, see the [Encoding Manual for the Syriac Gazetteer](https://github.com/srophe/srophe-app-data/wiki/TEI-Encoding-Manual-for-The-Syriac-Gazetteer#srophetagssyriaca-headword). 
