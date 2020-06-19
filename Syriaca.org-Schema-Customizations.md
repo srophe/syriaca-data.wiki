@@ -55,12 +55,25 @@ It includes select elements from the following modules
 The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a namespace declaration, a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).
 
 ### `<fileDesc>`
-Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
+Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, an optional `<seriesStmt>`and a `<sourceDesc>`.
 
-### `<titleStmt>`
+#### `<titleStmt>`
 The `<titleStmt>` provides the title of the TEI document and identify the people and institutions responsible for the creation of the document. The `<titleStmt>` must contain a `<title>` and an `<editor>`. It may also contain `<sponsor>`, `<funder>`, `<principal>`, and `<respStmt>`.
 
-### 
+#### `<respStmt>`
+If the document includes one or more `<respStmt>` element, they must include a `<resp>` followed by either an `<orgName>` element indicating the organization responsible or a `<name>` element indicating the person responsible. 
+
+### `<editionStmt>`
+The `<editionStmt>` contains an `<edition>` element indicating an edition number for the TEI file. As the document goes through revisions, editors can apply different edition numbers to the file.
+
+### `<publicationStmt>`
+The `<publicationStmt>` contains information on the publication of the TEI file. It must contain (in order) an `<authority>`, an `<idno>`, an `<availability>`, and a `<date>`. 
+
+### `<seriesStmt>`
+The `<seriesStmt>` contains a `<title>`, an `<editor>`, an optional `<respStmt>`, an `<idno>`, and an optional `<biblScope>`.
+
+### `<sourceDesc>`
+The `<sourceDesc>` must contain one and only one of the following: `<biblStruct>` for the encoding of a published work, `<msDesc>` for the encoding of a manuscript, or `<p>` for a prose description of the source. The `<p>` element is used for a born digital project.
 
 
 # The Syriaca All ODD
