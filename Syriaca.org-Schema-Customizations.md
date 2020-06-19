@@ -68,7 +68,7 @@ The Syriaca All ODD customization builds on the Srophé ODD to established a TEI
 
 ## 
 
-# Final Syriaca.org ODDs
+# Final Syriaca ODDs
 
 # Schematron
 As discussed in the [Srophé ODD](#the-srophé-ODD) section, we have created the @srophe:tags attribute. Schematron can handle paths and rules that include a prefix designation (in this case "srophe:") but an ODD files with embedded schematron rules cannot properly render those rules in the RelaxNG schema. As a result, Syriaca.org uses a [stand-alone schematron file](https://github.com/srophe/srophe-eXist-app/blob/master/documentation/schemas/uniqueLangHW.sch) for validation rules that contain the @srophe:tags attribute. 
