@@ -30,10 +30,20 @@ As of June 2020, only the Syriaca Places ODD is in use and the other data types 
 [For more on ODD chaining see Lou Bernard's [ODD Chaining for Beginners](https://teic.github.io/TCW/howtoChain.html).]
 
 # The Srophé ODD
+The Srophé ODD customization constrains the TEI P5 All to remove certain elements, to constrain where certain elements may nest, and to require attributes on certain elements. What follows is a summary of these customizations. 
 
+## Element Modules
+
+### Excluded Modules
+Customization requires the inclusion of some of all of the elements available in the TEI. The Srophé ODD begins by including only select TEI modules. [The Guidelines contain a discussion of [TEI Modules](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ST.html#STMA) and [Appendix C](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html) allows you to organize elements according to modules.]: certainty, core, header, linking, msdescription, namesdates, tagdocs, tei, textcrit, and textstructure. This excludes the following TEI modules and all of their constituent elements: analysis, corpus, dictionaries, drama, figures, gaiji, iso-fs, nets, spoken, and verse. 
+
+## The TEI Header
+The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a namespace declaration, a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).
 
 # The Syriaca All ODD
+The Syriaca All ODD customization builds on the Srophé ODD to established a TEI customization that applies to most of the Syriaca.org data types: persons, places, works, manuscripts, and bibliography. 
 
+## 
 
 # The Syriaca Places ODD
 
