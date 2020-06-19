@@ -97,14 +97,16 @@ The `<revisionDesc>` is used for tracking revisions made to the TEI file. An opt
 #### `<change>`
 The `<change>` element is used to describe the changes made to the document. It must take a @when attribute and a @who attribute indicating the date and person responsible for changes to the file. It may also take an optional @n attribute.
 
-# The Syriaca All ODD
-The Syriaca All ODD customization builds on the Srophé ODD to established a TEI customization that applies to most of the Syriaca.org data types: persons, places, works, manuscripts, and bibliography. 
-
 ## The TEI Text
 Where the `<teiHeader>` is used for metadata about the file, the next major division in a TEI file shifts to the data and begins with the `<text>` element.
 
 ### text//@source
 Given the Srophé Application's focus on the production of linked open data, it expects certain data standards throughout the text of the file. A schematron rule in the Srophé ODD requires that all @source attributes within `<text>` point to the @xml:id attribute on a `<bibl>` or `<listBibl>` element.
+
+
+# The Syriaca All ODD
+The Syriaca All ODD customization builds on the Srophé ODD to established a TEI customization that applies to most of the Syriaca.org data types: persons, places, works, manuscripts, and bibliography. 
+
 
 
 # Final Syriaca ODDs
