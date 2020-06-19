@@ -40,7 +40,7 @@ The Srophé ODD excludes the following TEI modules and all of their constituent 
 
 It includes select elements from the following modules
 * certainty: `<precision>` 
-* core
+* core: `<abbr>`, `<author>`, `<biblScope>`, `<choice>`, `<citedRange>`, `<corr>`, `<date>`, `<desc>`, `<editor>`, `<expan>`, `<foreign>`, `<label>`, `<listBibl>`, `<measure>`, `<name>`, `<note>`, `<orig>`, `<p>`, `<ptr>`, `<quote>`, `<reg>`, `<ref>`, `<resp>`, `<respStmt>`, `<sic>`, `<title>`
 * header
 * linking
 * msdescription
