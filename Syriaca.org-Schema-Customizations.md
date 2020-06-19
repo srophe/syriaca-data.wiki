@@ -34,8 +34,11 @@ The Srophé ODD customization constrains the TEI P5 All to remove certain elemen
 
 ## Element Modules
 
-### Excluded Modules
-Customization requires the inclusion of some of all of the elements available in the TEI. The Srophé ODD begins by including only select TEI modules. [The Guidelines contain a discussion of [TEI Modules](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ST.html#STMA) and [Appendix C](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html) allows you to organize elements according to modules.]: certainty, core, header, linking, msdescription, namesdates, tagdocs, tei, textcrit, and textstructure. This excludes the following TEI modules and all of their constituent elements: analysis, corpus, dictionaries, drama, figures, gaiji, iso-fs, nets, spoken, and verse. 
+Customization requires the inclusion of some of all of the elements available in the TEI. The Srophé ODD begins by including only select TEI modules. If you are unfamiliar with TEI Modules, the TEI Guidelines contain a discussion of [ Modules](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ST.html#STMA) and [Appendix C](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html) allows you to organize elements according to modules.
+
+The Srophé ODD includes some elements from the following modules: certainty, core, header, linking, msdescription, namesdates, tagdocs, tei, textcrit, and textstructure. 
+
+It excludes the following TEI modules and all of their constituent elements: analysis, corpus, dictionaries, drama, figures, gaiji, iso-fs, nets, spoken, and verse. 
 
 ## The TEI Header
 The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a namespace declaration, a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).
