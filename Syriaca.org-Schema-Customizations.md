@@ -100,7 +100,12 @@ The `<change>` element is used to describe the changes made to the document. It 
 # The Syriaca All ODD
 The Syriaca All ODD customization builds on the Srophé ODD to established a TEI customization that applies to most of the Syriaca.org data types: persons, places, works, manuscripts, and bibliography. 
 
-## 
+## The TEI Text
+Where the `<teiHeader>` is used for metadata about the file, the next major division in a TEI file shifts to the data and begins with the `<text>` element.
+
+### text//@source
+Given the Srophé Application's focus on the production of linked open data, it expects certain data standards throughout the text of the file. A schematron rule in the Srophé ODD requires that all @source attributes within `<text>` point to the @xml:id attribute on a `<bibl>` or `<listBibl>` element.
+
 
 # Final Syriaca ODDs
 Each Syriaca.org data type (persons, places, manuscripts, works, bibliography, and taxonomy) will eventually have a unique ODD that uses the Syriaca All ODD as its source. Each of these will have an encoding manual describing how that type of data is encoded by Syriaca.org researchers. Readers interested in the final stage of these chained TEI customizations are encouraged to consult the individual encoding manuals. As of June 2020, the only one currently available is the [TEI Encoding Manual for The Syriac Gazetteer](https://github.com/srophe/srophe-app-data/wiki/TEI-Encoding-Manual-for-The-Syriac-Gazetteer). 
