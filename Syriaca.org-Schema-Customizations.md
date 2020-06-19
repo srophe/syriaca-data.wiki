@@ -1,11 +1,11 @@
 # Table of Contents
-#[Overview](#overview)
+# [Overview](#overview)
 
-#[ODD Chaining](#ODD-Chaining)
+# [ODD Chaining](#ODD-Chaining)
 
-#[The Srophé ODD](#the-srophé-ODD)
+# [The Srophé ODD](#the-srophé-ODD)
 
-##[Element Modules](#element-modules)
+## [Element Modules](#element-modules)
 
 [The Syriaca All ODD](#the-syriaca-All-ODD)
 
