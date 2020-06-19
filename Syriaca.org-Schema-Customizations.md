@@ -1,9 +1,11 @@
 # Table of Contents
-[Overview](#overview)
+#[Overview](#overview)
 
-[ODD Chaining](#ODD-Chaining)
+#[ODD Chaining](#ODD-Chaining)
 
-[The Srophé ODD](#the-srophé-ODD)
+#[The Srophé ODD](#the-srophé-ODD)
+
+##[Element Modules](#element-modules)
 
 [The Syriaca All ODD](#the-syriaca-All-ODD)
 
@@ -76,6 +78,7 @@ The `<seriesStmt>` contains a `<title>`, an `<editor>`, an optional `<respStmt>`
 The `<sourceDesc>` must contain one and only one of the following: `<biblStruct>` for the encoding of a published work, `<msDesc>` for the encoding of a manuscript, or `<p>` for a prose description of the source. The `<p>` element is used for a born digital project.
 
 ### `<encodingDesc>`
+The `<encodingDesc>` contains information about the editorial guidelines used in encoding the document. It must contain an `<editorialDecl>` and it may also contain a `<classDecl>`.
 
 ### `<profileDesc>`
 
