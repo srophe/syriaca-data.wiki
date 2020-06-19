@@ -36,19 +36,20 @@ The Srophé ODD customization constrains the TEI P5 All to remove certain elemen
 
 Customization requires the inclusion of some of all of the elements available in the TEI. The Srophé ODD begins by including only select TEI modules. If you are unfamiliar with TEI Modules, the TEI Guidelines contain a discussion of [ Modules](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ST.html#STMA) and [Appendix C](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html) allows you to organize elements according to modules.
 
-The Srophé ODD excludes the following TEI modules and all of their constituent elements: analysis, corpus, dictionaries, drama, figures, gaiji, iso-fs, nets, spoken, and verse. 
+The Srophé ODD excludes the following TEI modules and all of their constituent elements: analysis, corpus, drama, figures, gaiji, iso-fs, nets, spoken, and verse. 
 
 It includes select elements from the following modules
 * certainty: `<precision>` 
 * core: `<abbr>`, `<author>`, `<biblScope>`, `<choice>`, `<citedRange>`, `<corr>`, `<date>`, `<desc>`, `<editor>`, `<expan>`, `<foreign>`, `<label>`, `<listBibl>`, `<measure>`, `<name>`, `<note>`, `<orig>`, `<p>`, `<ptr>`, `<quote>`, `<reg>`, `<ref>`, `<resp>`, `<respStmt>`, `<sic>`, `<title>`
-* header
-* linking
-* msdescription
-* namesdates
-* tagdocs
-* tei
-* textcrit
-* textstructure
+* dictionaries: `<entryFree>`
+* header: `<authority>`, `<availability>`, `<catDesc>`, `<category>`, `<change>`, `<classDecl>`, `<edition>`, `<editionStmt>`, `<editorialDecl>`, `<encodingDesc>`, `<fileDesc>`, `<funder>`, `<idno>`, `<langUsage>`, `<license>`, `<principal>`, `<profileDesc>`, `<publicationStmt>`, `<revisionDesc>`, `<seriesStmt>`, `<sourceDesc>`, `<sponsor>`, `<taxonomy>`, `<teiHeader>`, `<titleStmt>`  
+* linking: `<link>`
+* msdescription: [all elements]
+* namesdates: `<addName>`, `<bloc>`, `<country>`, `<death>`, `<district>`, `<event>`, `<forename>`, `<geo>`, `<listPerson>`, `<listPlace>`, `<listRelation>`, `<location>`, `<offset>`, `<persName>`, `<person>`, `<place>`, `<placeName>`, `<region>`, `<relation>`, `<roleName>`, `<settlement>`, `<sex>`, `<state>`, `<surname>`
+* tagdocs: `<gi>`
+* tei: [all elements]
+* textcrit: [all elements]
+* textstructure: `<back>`, `<body>`, `<div>`, `<front>`, `<TEI>`, `<text>`
 
 
 
