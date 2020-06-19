@@ -18,7 +18,7 @@
 
 Syriaca.org's research goals have also required the development of the [Srophé Application](https://srophe.app/), an open source eXist-DB application for TEI projects dealing with Cultural Heritage Information. As more and more projects begin to use the Srophé App, users have expressed interest in having a customized TEI schema that will facilitate the encoding of data in ways that the Srophé App expects.
 
-Please note that the aim of this document is not to provide comprehensive documentation on the use of each element and attribute discussed. Rather, the aim is to outline the customizations made to the TEI. This will be sufficient for uses familiar with the TEI. For those less familiar with the TEI, we recommend that you consult the [TEI Guidelines](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/index.html) for a fuller discussion of the elements and attributes mentioned below.
+Please note that the aim of this document is not to provide comprehensive documentation on the use of each element and attribute discussed. Rather, the aim is to outline the customizations made to the TEI. This will be sufficient for users familiar with the TEI. For those less familiar with the TEI, we recommend that you also consult the [TEI Guidelines](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/index.html) for a fuller discussion of the elements and attributes mentioned below.
 
 The various needs of Syriaca.org and users of the Srophé App have required the creation of a series of customized schemas that can be applied to different data types and different projects. This project is very much a work in progress. This wiki documents the current state of this customization work.
 
