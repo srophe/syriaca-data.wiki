@@ -104,7 +104,7 @@ Where the `<teiHeader>` is used for metadata about the file, the next major divi
 Given the Srophé Application's focus on the production of linked open data, it expects certain data standards throughout the text of the file. A schematron rule in the Srophé ODD requires that all @source attributes within `<text>` point to the @xml:id attribute on a `<bibl>` or `<listBibl>` element.
 
 
-# The Syriaca All ODD
+# The Syriaca All ODD -- DETAILS FORTHCOMING
 The Syriaca All ODD customization builds on the Srophé ODD to established a TEI customization that applies to most of the Syriaca.org data types: persons, places, works, manuscripts, and bibliography. 
 
 
